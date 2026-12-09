@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: linear-gradient(135deg, #FFF5F9 0%, #F6F2FF 50%, #EEFCFF 100%);
+  background-attachment: fixed;
+  color: #2D223C;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #E5D9F8;
+}
+
+.brand-k {
+  background: linear-gradient(135deg, #C084FC 0%, #F472B6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.clean-checkbox {
+  appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1.5px solid #B79CED;
+  border-radius: 0.35rem;
+  background-color: #FFFFFF;
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.clean-checkbox:hover {
+  border-color: #2D223C;
+}
+
+.clean-checkbox:checked {
+  background: linear-gradient(135deg, #FFA6CE 0%, #CBB2FE 100%);
+  border-color: #2D223C;
+}
+
+.clean-checkbox:checked::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.32rem;
+  border-left: 2px solid #2D223C;
+  border-bottom: 2px solid #2D223C;
+  transform: rotate(-45deg) translateY(-1px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8C7F8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B79CED;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab {
+  animation: fadeSlide 0.22s ease-out forwards;
+}
