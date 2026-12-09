@@ -11,15 +11,19 @@ export default async function WorkspacePage({
   searchParams: Promise<{ mode?: string }>;
 }) {
   const params = await searchParams;
-  const forceLocal = params?.mode === 'local' || !isSupabaseConfigured();
 
-  if (forceLocal) {
+  // Enter local mode ONLY when explicitly requested via ?mode=local
+  if (params?.mode === 'local') {
     return (
       <WorkspaceApp
         mode="local"
         user={{ name: 'Modo Local', email: 'local@work.space' }}
       />
     );
+  }
+
+  if (!isSupabaseConfigured()) {
+    redirect('/login');
   }
 
   const supabase = await createClient();

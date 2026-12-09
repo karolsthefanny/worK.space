@@ -1,14 +1,18 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { Lock, Mail, User, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
+import { Lock, Mail, User, ShieldCheck, ArrowRight, Sparkles, AlertTriangle } from 'lucide-react';
 import {
   signInAsDemo,
   signInWithEmail,
   signUpWithEmail,
 } from '@/app/actions/auth';
 
-export default function LoginForm() {
+export default function LoginForm({
+  supabaseConfigured = true,
+}: {
+  supabaseConfigured?: boolean;
+}) {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -74,6 +78,19 @@ export default function LoginForm() {
         <p className="text-xs text-y2k-muted mb-5">
           Central unificada de rotina academica, gestao de trabalho e visao estrategica.
         </p>
+
+        {!supabaseConfigured && (
+          <div className="mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <div>
+              <strong className="block font-display">Variaveis do Supabase ausentes no deploy</strong>
+              <span>
+                Adicione <code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code> e{' '}
+                <code className="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> em Environment Variables na Vercel e clique em <strong>Redeploy</strong>.
+              </span>
+            </div>
+          </div>
+        )}
 
         {error && (
           <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">

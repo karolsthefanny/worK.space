@@ -293,7 +293,7 @@ export default function ProfilePanel({
                 <span>Limpar Dados Locais</span>
               </button>
 
-              {mode === 'supabase' && (
+              {mode === 'supabase' ? (
                 <button
                   type="button"
                   onClick={() => signOut()}
@@ -302,6 +302,14 @@ export default function ProfilePanel({
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Encerrar Sessao</span>
                 </button>
+              ) : (
+                <a
+                  href="/login"
+                  className="w-full py-2 px-4 rounded-xl bg-white border border-y2k-border text-y2k-ink font-display font-semibold text-xs inline-flex items-center justify-center gap-2 hover:bg-y2k-lilacSoft transition"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Ir para Login (Supabase Auth)</span>
+                </a>
               )}
             </div>
           </div>
