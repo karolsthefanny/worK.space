@@ -1,0 +1,147 @@
+{
+  "anchors": [
+    { "weekday": 1, "start_time": "08:00", "end_time": "12:00", "title": "Trabalho Presencial", "domain": "work", "tone": "lilac", "notes": "Bloco principal de entregas fiscais" },
+    { "weekday": 1, "start_time": "17:00", "end_time": "19:00", "title": "Bloco Ouro de Projeto", "domain": "academic", "tone": "amber", "notes": "Segunda sem aula a noite" },
+    { "weekday": 2, "start_time": "08:00", "end_time": "12:00", "title": "Home Office + Microdose", "domain": "work", "tone": "lilac", "notes": "Disponivel para demandas + 30 min estudo" },
+    { "weekday": 2, "start_time": "13:30", "end_time": "22:00", "title": "Aulas UFS", "domain": "academic", "tone": "cyan", "notes": "Tarde e noite no campus" },
+    { "weekday": 3, "start_time": "08:00", "end_time": "12:00", "title": "Trabalho Presencial", "domain": "work", "tone": "lilac", "notes": "Rotina contabil" },
+    { "weekday": 3, "start_time": "18:30", "end_time": "20:30", "title": "Estudo Dirigido", "domain": "academic", "tone": "cyan", "notes": "Teoria e revisao ativa" },
+    { "weekday": 4, "start_time": "13:30", "end_time": "22:00", "title": "Aulas UFS", "domain": "academic", "tone": "cyan", "notes": "Tarde e noite + audio no trajeto" },
+    { "weekday": 5, "start_time": "08:00", "end_time": "12:00", "title": "Fechamento Semanal Trabalho", "domain": "work", "tone": "lilac", "notes": "Revisar pendencias da semana" },
+    { "weekday": 5, "start_time": "19:00", "end_time": "22:00", "title": "Noite Livre", "domain": "personal", "tone": "emerald", "notes": "Descanso sem culpa" },
+    { "weekday": 7, "start_time": "20:00", "end_time": "20:15", "title": "Ritual Semanal (15 min)", "domain": "personal", "tone": "pink", "notes": "Planejar proxima semana" }
+  ],
+  "subjects": [
+    { "key": "lfc", "name": "Linguagens Formais e Computabilidade", "code": "LFC", "priority": "critical", "color": "pink", "notes": "Microdoses de 30 min + audio de revisao" },
+    { "key": "ed", "name": "Engenharia de Dados", "code": "ENG-D", "priority": "high", "color": "cyan", "notes": "Modelagem e pipelines praticos" },
+    { "key": "ia", "name": "Fundamentos de IA", "code": "FIA", "priority": "medium", "color": "lilac", "notes": "Acompanhar listas semanais" }
+  ],
+  "tasks": [
+    {
+      "title": "Revisao de Automatos Finitos (Microdose)",
+      "domain": "academic",
+      "category": "Estudo Ativo",
+      "notes": "Resolver 3 exercicios da lista antes da prova",
+      "status": "pending",
+      "pot": "must_do",
+      "subject_key": "lfc",
+      "due": { "offset_days": 0 },
+      "due_time": "19:30",
+      "recurrence_rule": "none",
+      "checklist": ["Ler resumo de AFD e AFN", "Resolver exercicios 1 a 3"]
+    },
+    {
+      "title": "Prova de Engenharia de Dados",
+      "domain": "academic",
+      "category": "Avaliacao",
+      "notes": "Revisar modelagem dimensional e SQL analitico",
+      "status": "pending",
+      "pot": "microdose",
+      "subject_key": "ed",
+      "due": { "offset_days": 4 },
+      "due_time": "19:00",
+      "recurrence_rule": "none",
+      "checklist": ["Revisar slides de ETL", "Refazer simulado"]
+    },
+    {
+      "title": "Emissao de Nota MEI Semanal",
+      "domain": "work",
+      "category": "Notas Fiscais",
+      "notes": "Recorrencia automatica toda segunda-feira",
+      "status": "pending",
+      "pot": "must_do",
+      "due": { "weekday": 1 },
+      "due_time": "09:00",
+      "recurrence_rule": "weekly",
+      "checklist": ["Conferir valor da semana", "Emitir nota e enviar PDF"]
+    },
+    {
+      "title": "Emissao do PGMEI Mensal",
+      "domain": "work",
+      "category": "MEI / PGMEI",
+      "notes": "Recorrencia automatica todo dia 15 do mes",
+      "status": "in-progress",
+      "pot": null,
+      "due": { "month_day": 15 },
+      "due_time": "10:00",
+      "recurrence_rule": "monthly_day",
+      "checklist": ["Gerar guias DAS", "Enviar comprovantes aos clientes"]
+    },
+    {
+      "title": "Parcelamento do MEI",
+      "domain": "work",
+      "category": "Parcelamento",
+      "notes": "Acessar e-CAC com credenciais do Cofre",
+      "status": "pending",
+      "pot": null,
+      "due": { "month_day": 20 },
+      "due_time": "11:00",
+      "recurrence_rule": "monthly_day",
+      "checklist": ["Emitir parcelas do mes", "Confirmar recebimento"]
+    },
+    {
+      "title": "Atualizar portfolio de UI/UX e Produto",
+      "domain": "personal",
+      "category": "Carreira",
+      "notes": "Ideia estacionada para o proximo fim de semana livre",
+      "status": "pending",
+      "pot": "parking",
+      "due": { "offset_days": 9 },
+      "recurrence_rule": "none",
+      "checklist": ["Selecionar 2 estudos de caso", "Publicar no LinkedIn"]
+    }
+  ],
+  "pillars": [
+    {
+      "title": "Academico e Formacao",
+      "tag": "GRADUACAO // UFS",
+      "color": "lilac",
+      "goals": [
+        { "text": "Concluir semestre com aprovacao limpa nas disciplinas criticas", "done": false },
+        { "text": "Definir tema e orientador do TCC", "done": false }
+      ]
+    },
+    {
+      "title": "Carreira Tech",
+      "tag": "PRODUTO, QA & UI/UX",
+      "color": "cyan",
+      "goals": [
+        { "text": "Publicar worK.space completo no portfolio", "done": true },
+        { "text": "Conquistar certificacao em Product Ownership ou QA", "done": false }
+      ]
+    },
+    {
+      "title": "Inovacao e Projetos",
+      "tag": "STARTUPS & COMUNIDADE",
+      "color": "pink",
+      "goals": [
+        { "text": "Validar MVP e roadmap de produto", "done": false }
+      ]
+    },
+    {
+      "title": "Vida Pessoal e Equilibrio",
+      "tag": "BEM-ESTAR",
+      "color": "emerald",
+      "goals": [
+        { "text": "Manter domingos blindados para descanso e familia", "done": false }
+      ]
+    }
+  ],
+  "milestones": [
+    { "horizon": "semester", "period_key": "2027-S1", "text": "Publicar worK.space v2 com calendario real e Kanban arrastavel", "done": true },
+    { "horizon": "semester", "period_key": "2027-S2", "text": "Consolidar atuacao em Produto / UI/UX e avancar no TCC", "done": false },
+    { "horizon": "quarter", "period_key": "2027-Q1", "text": "Estabelecer rotina orientada a datas reais", "done": false },
+    { "horizon": "quarter", "period_key": "2027-Q2", "text": "Fechar disciplinas e oficializar proposta de TCC", "done": false },
+    { "horizon": "month", "period_key": "2027-01", "text": "Setup inicial do ano e metas principais", "done": true }
+  ],
+  "vault": [
+    {
+      "client_name": "Empresa Exemplo MEI",
+      "cnpj": "00.000.000/0001-00",
+      "cpf_login": "000.000.000-00",
+      "access_code": "CS: 000000000000",
+      "purpose": "Exemplo de acesso fiscal (edite ou remova)",
+      "password": ""
+    }
+  ]
+}

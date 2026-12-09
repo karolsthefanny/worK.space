@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>worK.space // /workáspace/ ✦</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            y2k: {
+              ink: '#2D223C',
+              muted: '#685B7E',
+              border: '#E2D4F6',
+              pink: '#FFA6CE',
+              pinkSoft: '#FFF0F5',
+              cyan: '#7AE2F0',
+              cyanSoft: '#E6FCFF',
+              lilac: '#CBB2FE',
+              lilacSoft: '#F5F0FF',
+            }
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'retro': '3px 3px 0px #E9D5FF',
+            'retro-pink': '3px 3px 0px #FFD1E6',
+            'retro-cyan': '3px 3px 0px #C3F3FA',
+            'soft-lilac': '0 10px 30px -8px rgba(203, 178, 254, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #FFF6FA 0%, #F7F3FF 50%, #EFFCFF 100%);
+      background-attachment: fixed;
+      color: #2D223C;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid #E2D4F6;
+    }
+
+    .brand-k {
+      background: linear-gradient(135deg, #C084FC 0%, #F472B6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+
+    .clean-checkbox {
+      appearance: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      border: 1.5px solid #B79CED;
+      border-radius: 0.35rem;
+      background-color: #FFFFFF;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .clean-checkbox:hover {
+      border-color: #2D223C;
+    }
+
+    .clean-checkbox:checked {
+      background: linear-gradient(135deg, #FFA6CE 0%, #CBB2FE 100%);
+      border-color: #2D223C;
+    }
+
+    .clean-checkbox:checked::before {
+      content: "✓";
+      font-size: 0.75rem;
+      color: #2D223C;
+      font-weight: 800;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #D8C7F8;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B79CED;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-tab {
+      animation: fadeSlide 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen font-sans antialiased selection:bg-y2k-pink/40 selection:text-y2k-ink">
+
+  <!-- ==================== AUTH / LOGIN SCREEN (PORTFOLIO READY) ==================== -->
+  <div id="authScreen"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#FFF6FA] via-[#F7F3FF] to-[#EFFCFF]">
+    <div
+      class="absolute inset-0 bg-[radial-gradient(#CBB2FE_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none">
+    </div>
+    <div class="absolute top-16 left-1/4 w-72 h-72 bg-y2k-pink/25 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-16 right-1/4 w-72 h-72 bg-y2k-cyan/25 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative w-full max-w-md glass-card rounded-3xl p-7 sm:p-8 shadow-retro">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft flex items-center justify-center border-[1.5px] border-y2k-border shadow-retro">
+            <span class="font-display font-bold text-lg brand-k">K</span>
+          </div>
+          <div>
+            <div class="font-display font-bold text-xl tracking-tight text-y2k-ink leading-none">
+              wor<span class="brand-k">K</span>.space
+            </div>
+            <span class="font-mono text-[11px] text-y2k-muted block mt-0.5">/workáspace/</span>
+          </div>
+        </div>
+        <span
+          class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-y2k-lilacSoft border border-y2k-border text-y2k-ink shadow-retro">
+          PORTFOLIO READY ★
+        </span>
+      </div>
+
+      <h1 class="font-display text-2xl font-bold text-y2k-ink mb-1">Bem-vinda de volta, Karol</h1>
+      <p class="text-xs text-y2k-muted mb-5">Sua central unificada de rotina acadêmica, gestão fiscal e visão
+        estratégica 2027.</p>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-y2k-ink mb-1">E-mail</label>
+          <input type="email" id="authEmailInput" required value="karol@work.space" placeholder="voce@work.space"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink transition" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold text-y2k-ink">Senha</label>
+            <span class="font-mono text-[10px] text-y2k-muted">LOCAL SESSION</span>
+          </div>
+          <input type="password" id="authPassInput" required value="••••••••••••" placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink transition" />
+        </div>
+
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs tracking-wide hover:bg-y2k-ink/90 transition shadow-retro">
+          Entrar no worK.space
+        </button>
+      </form>
+
+      <div class="relative my-5 flex items-center justify-center">
+        <div class="border-t border-y2k-border w-full"></div>
+        <span class="bg-white/90 px-3 text-[10px] font-mono text-y2k-muted uppercase">acesso instantâneo</span>
+        <div class="border-t border-y2k-border w-full"></div>
+      </div>
+
+      <button type="button" onclick="loginAsDemo()"
+        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft hover:brightness-95 border-[1.5px] border-y2k-border text-y2k-ink font-display font-bold text-xs shadow-retro transition flex items-center justify-center gap-2">
+        <span>✦ Entrar com Conta Demo (Karol)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN WORKSPACE SHELL ==================== -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-30 glass-card border-b-[1.5px] border-y2k-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 gap-3">
+
+          <!-- Brand Logo -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div
+              class="w-9 h-9 rounded-xl bg-gradient-to-tr from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft flex items-center justify-center border-[1.5px] border-y2k-border shadow-retro">
+              <span class="font-display font-bold text-base brand-k">K</span>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-y2k-ink">
+                  wor<span class="brand-k">K</span>.space
+                </span>
+                <span class="hidden sm:inline-block font-mono text-[10px] text-y2k-muted">/workáspace/</span>
+              </div>
+              <p class="text-[11px] text-y2k-muted hidden md:block">Acadêmico • Fiscal • Visão 2027</p>
+            </div>
+          </div>
+
+          <!-- Global Search -->
+          <div class="relative flex-1 max-w-md">
+            <input type="text" id="globalSearch" oninput="handleGlobalSearch(this.value)"
+              placeholder="Buscar demanda, disciplina, cliente, CNPJ ou meta 2027..."
+              class="w-full pl-9 pr-8 py-2 rounded-xl bg-white/85 border-[1.5px] border-y2k-border text-xs text-y2k-ink placeholder:text-y2k-muted/70 focus:outline-none focus:border-y2k-ink/40 focus:bg-white transition" />
+            <svg class="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-2.5" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <button id="clearSearchBtn" onclick="clearGlobalSearch()"
+              class="hidden absolute right-2.5 top-2 text-xs text-y2k-muted hover:text-y2k-ink font-mono">×</button>
+          </div>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <button onclick="openNewDemandModal()"
+              class="px-3.5 py-2 rounded-xl bg-y2k-ink hover:bg-y2k-ink/90 text-white font-display font-semibold text-xs transition shadow-retro flex items-center gap-1.5">
+              <span>+</span>
+              <span class="hidden sm:inline">Nova Demanda</span>
+              <span class="sm:hidden">Nova</span>
+            </button>
+
+            <div
+              class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border-[1.5px] border-y2k-border">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="headerUserName" class="text-xs font-semibold text-y2k-ink">Karol Menezes</span>
+            </div>
+
+            <button onclick="logoutWorkspace()" title="Sair do worK.space"
+              class="px-3 py-2 rounded-xl bg-white/85 hover:bg-y2k-pinkSoft border-[1.5px] border-y2k-border text-y2k-ink font-display font-semibold text-xs transition flex items-center gap-1">
+              <span>Sair</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 MAIN NAVIGATION TABS -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5">
+          <button onclick="switchMainTab('hub')" id="nav-hub"
+            class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-semibold bg-y2k-ink text-white shadow-retro whitespace-nowrap transition">
+            ✦ Hub Central
+          </button>
+          <button onclick="switchMainTab('academic')" id="nav-academic"
+            class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border-[1.5px] border-y2k-border whitespace-nowrap transition">
+            🎓 Vertente Acadêmica & Rotina
+          </button>
+          <button onclick="switchMainTab('work')" id="nav-work"
+            class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border-[1.5px] border-y2k-border whitespace-nowrap transition">
+            💼 Vertente Trabalho (Contábil & Fiscal)
+          </button>
+          <button onclick="switchMainTab('vision2027')" id="nav-vision2027"
+            class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border-[1.5px] border-y2k-border whitespace-nowrap transition">
+            🚀 Mapa de Visão 2027
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
+
+      <!-- Global Search Results -->
+      <div id="searchResultsBanner" class="hidden mb-6 glass-card rounded-2xl p-4 shadow-retro">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span
+              class="font-mono text-[10px] px-2 py-0.5 rounded bg-y2k-lilacSoft border border-y2k-border text-y2k-ink font-semibold">BUSCA
+              GLOBAL</span>
+            <span id="searchQueryLabel" class="text-xs font-semibold text-y2k-ink"></span>
+          </div>
+          <button onclick="clearGlobalSearch()"
+            class="text-xs text-y2k-muted hover:text-y2k-ink underline">Limpar</button>
+        </div>
+        <div id="globalSearchGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- ==================== TAB 1: HUB CENTRAL (TUDO EM UM) ==================== -->
+      <section id="tab-hub" class="animate-tab space-y-6">
+
+        <!-- 4 Executive Metrics -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+          <div class="glass-card rounded-2xl p-4 shadow-retro flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-y2k-muted">Tarefas Totais</span>
+              <span
+                class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">WORKSPACE</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="hubMetricTotal" class="font-display text-2xl sm:text-3xl font-bold text-y2k-ink">0</span>
+              <span class="font-mono text-[11px] text-y2k-muted">itens ativos</span>
+            </div>
+            <p class="font-mono text-[10px] text-y2k-muted mt-2">Acadêmico + Fiscal + 2027</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 shadow-retro-pink flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-y2k-muted">Concluídas</span>
+              <span
+                class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60">FEITO
+                ★</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="hubMetricDone" class="font-display text-2xl sm:text-3xl font-bold text-y2k-ink">0</span>
+              <span class="text-xs text-y2k-muted">finalizadas</span>
+            </div>
+            <p class="font-mono text-[10px] text-y2k-muted mt-2">Ritmo de menor atrito</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 shadow-retro flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-y2k-muted">Progresso Geral</span>
+              <span
+                class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">STATUS</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="hubMetricPct" class="font-display text-2xl sm:text-3xl font-bold text-y2k-ink">0%</span>
+              <span id="hubMetricPctSub" class="font-mono text-[11px] text-y2k-muted">0/0</span>
+            </div>
+            <div class="w-full bg-y2k-lilacSoft h-1.5 rounded-full mt-2.5 overflow-hidden">
+              <div id="hubOverallBar"
+                class="bg-gradient-to-r from-y2k-pink via-y2k-lilac to-y2k-cyan h-full rounded-full transition-all duration-500"
+                style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 shadow-retro-cyan flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-y2k-muted">Foco Acadêmico</span>
+              <span
+                class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70">PROVA
+                06/10</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-display text-2xl sm:text-3xl font-bold text-y2k-ink">LFC</span>
+              <span class="text-xs text-y2k-muted">+ Eng. Dados</span>
+            </div>
+            <p class="font-mono text-[10px] text-y2k-muted mt-2">30m Pomodoro + Áudio Bus</p>
+          </div>
+        </div>
+
+        <!-- SISTEMA DOS 3 POTES (GESTÃO POR MENOR ATRITO) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+          <!-- Pote 1: Must-Do -->
+          <div class="glass-card rounded-2xl p-5 shadow-retro-pink flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span
+                  class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/70 font-semibold text-y2k-ink">
+                  POTE 1 • MUST-DO DE HOJE
+                </span>
+                <span id="pote1Counter" class="font-mono text-xs text-y2k-muted">0/3</span>
+              </div>
+              <h2 class="font-display text-base font-bold text-y2k-ink mb-1">Máx. 3 Ações Críticas</h2>
+              <p class="text-xs text-y2k-muted mb-3.5">Vitórias rápidas + entregas inadiáveis para destravar o dia.</p>
+
+              <div id="pote1List" class="space-y-2.5"></div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-y2k-border flex gap-1.5">
+              <input type="text" id="newPote1Input" placeholder="Nova ação (máx 3 ativas)..."
+                onkeypress="if(event.key==='Enter') addPote1Item()"
+                class="w-full px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+              <button onclick="addPote1Item()"
+                class="px-3 py-1.5 rounded-xl bg-y2k-pinkSoft hover:bg-y2k-pink/40 border-[1.5px] border-y2k-pink text-xs font-bold text-y2k-ink">+</button>
+            </div>
+          </div>
+
+          <!-- Pote 2: Microdose Diária (Pomodoro 30:00) -->
+          <div class="glass-card rounded-2xl p-5 shadow-retro-cyan flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span
+                  class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70 font-semibold text-y2k-ink">
+                  POTE 2 • MICRODOSE DIÁRIA
+                </span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white border border-y2k-border">30–40
+                  MIN</span>
+              </div>
+              <h2 class="font-display text-base font-bold text-y2k-ink mb-1">Estudo Ativo Sem Surto</h2>
+              <p class="text-xs text-y2k-muted mb-3.5">Fatiar LFC e Engenharia de Dados antes da prova de 06/10.</p>
+
+              <div
+                class="p-4 rounded-2xl bg-gradient-to-r from-y2k-cyanSoft/70 via-white to-y2k-lilacSoft/70 border-[1.5px] border-y2k-border text-center mb-3">
+                <span class="font-mono text-[10px] text-y2k-muted uppercase block mb-1">POMODORO LFC / ENG. DADOS</span>
+                <div id="hubTimerDisplay" class="font-mono text-4xl font-bold text-y2k-ink tracking-wider mb-3">30:00
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                  <button onclick="togglePomodoro()" id="hubTimerToggleBtn"
+                    class="px-4 py-1.5 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs hover:bg-y2k-ink/90 transition">
+                    ▶ Play
+                  </button>
+                  <button onclick="pausePomodoro()"
+                    class="px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-y2k-ink font-mono text-xs hover:bg-y2k-pinkSoft transition">
+                    ⏸ Pause
+                  </button>
+                  <button onclick="resetPomodoro()"
+                    class="px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-y2k-ink font-mono text-xs hover:bg-y2k-lilacSoft transition">
+                    ↺ Reset
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-white/90 border border-y2k-border text-[11px] text-y2k-muted">
+                🎧 <strong>Ônibus 22h:</strong> Ouvir Audio Overview do NotebookLM de LFC.
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-y2k-border flex items-center justify-between text-[11px]">
+              <span class="text-y2k-muted">Provas: 06/10</span>
+              <button onclick="switchMainTab('academic')"
+                class="font-display font-semibold text-y2k-ink hover:underline">Ver Grade & Matérias →</button>
+            </div>
+          </div>
+
+          <!-- Pote 3: Estacionamento de Ideias -->
+          <div class="glass-card rounded-2xl p-5 shadow-retro flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span
+                  class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-lilac/80 font-semibold text-y2k-ink">
+                  POTE 3 • ESTACIONAMENTO
+                </span>
+                <span id="parkingCount" class="font-mono text-xs text-y2k-muted">0 itens</span>
+              </div>
+              <h2 class="font-display text-base font-bold text-y2k-ink mb-1">Em Espera (Sem Culpa)</h2>
+              <p class="text-xs text-y2k-muted mb-3.5">Ideias e demandas futuras anotadas para não roubar foco agora.
+              </p>
+
+              <div id="parkingLotList" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-y2k-border flex gap-1.5">
+              <input type="text" id="newParkingInput" placeholder="Adicionar ideia ao estacionamento..."
+                onkeypress="if(event.key==='Enter') addParkingItem()"
+                class="w-full px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+              <button onclick="addParkingItem()"
+                class="px-3 py-1.5 rounded-xl bg-y2k-lilacSoft hover:bg-y2k-lilac/40 border-[1.5px] border-y2k-lilac text-xs font-bold text-y2k-ink">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEED UNIFICADO DE PENDÊNCIAS & PRAZOS -->
+        <div class="glass-card rounded-2xl p-5 shadow-retro">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-y2k-border">
+            <div>
+              <h3 class="font-display text-base font-bold text-y2k-ink flex items-center gap-2">
+                <span>Feed Unificado de Pendências & Prazos</span>
+                <span
+                  class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">TUDO
+                  EM UM</span>
+              </h3>
+              <p class="text-xs text-y2k-muted">Demandas urgentes do trabalho, faculdade e pessoal — conclua direto
+                daqui.</p>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button onclick="filterHubFeed('Todas')"
+                class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-semibold bg-y2k-ink text-white">Todas</button>
+              <button onclick="filterHubFeed('Acadêmico')"
+                class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">🎓
+                Acadêmico</button>
+              <button onclick="filterHubFeed('Trabalho')"
+                class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">💼
+                Trabalho</button>
+              <button onclick="filterHubFeed('Pessoal')"
+                class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">✨
+                Pessoal</button>
+            </div>
+          </div>
+
+          <div id="unifiedFeedList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: VERTENTE ACADÊMICA & ROTINA ==================== -->
+      <section id="tab-academic" class="hidden animate-tab space-y-6">
+
+        <!-- Grade Semanal & Janelas Reais -->
+        <div class="glass-card rounded-2xl p-5 shadow-retro">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-y2k-border">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="font-display text-lg font-bold text-y2k-ink">Grade Semanal & Janelas Reais</h2>
+                <span
+                  class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70">SEG–DOM</span>
+              </div>
+              <p class="text-xs text-y2k-muted">Mapeamento realista de trabalho, deslocamento UFS, aulas e janelas de
+                microdose.</p>
+            </div>
+            <span
+              class="font-mono text-[11px] px-3 py-1 rounded-full bg-amber-100/90 border border-amber-300 text-amber-900 font-semibold self-start sm:self-auto">
+              ★ Destaque Ouro: Segunda sem aula à noite!
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+            <!-- Segunda (Ouro) -->
+            <div
+              class="rounded-xl bg-gradient-to-b from-amber-50/90 to-white border-[1.5px] border-amber-300 p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-amber-200">
+                  <span class="font-display font-bold text-xs text-y2k-ink">Segunda</span>
+                  <span
+                    class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-amber-200/80 text-amber-950 font-bold">OURO
+                    ★</span>
+                </div>
+                <div class="space-y-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-white/90 border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">08h–12h</span>
+                    <strong>Trabalho Presencial</strong> (Entregas dia 21)
+                  </div>
+                  <div class="p-2 rounded-lg bg-white/90 border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">12h30–16h</span>
+                    Casa (1h30) + Vitória rápida Google
+                  </div>
+                  <div class="p-2 rounded-lg bg-amber-100/70 border border-amber-300">
+                    <span class="font-mono text-[10px] font-bold text-amber-900 block">Sem aula à noite!</span>
+                    • 17h–19h: E-book rascunho<br>• 20h–21h30: Microdose LFC
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] text-amber-800 mt-2.5 block">Maior tração da semana</span>
+            </div>
+
+            <!-- Terça -->
+            <div class="rounded-xl bg-white/85 border-[1.5px] border-y2k-border p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-y2k-border">
+                  <span class="font-display font-bold text-xs text-y2k-ink">Terça</span>
+                  <span class="font-mono text-[10px] text-y2k-muted">UFS FULL</span>
+                </div>
+                <div class="space-y-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-y2k-lilacSoft/60 border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">08h–12h (HO)</span>
+                    Disponível chefe + <strong>09h30–11h: Microdose LFC</strong>
+                  </div>
+                  <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="font-mono text-[10px] text-y2k-muted block">13h30–22h</span>
+                    Aulas UFS (tarde e noite)
+                  </div>
+                  <div class="p-2 rounded-lg bg-y2k-cyanSoft/70 border border-y2k-cyan/70">
+                    <span class="font-mono text-[10px] font-bold text-y2k-ink block">22h–23h30 (Ônibus)</span>
+                    🎧 Áudio NotebookLM no trajeto
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] text-y2k-muted mt-2.5 block">Descanso pós-23h30</span>
+            </div>
+
+            <!-- Quarta -->
+            <div class="rounded-xl bg-white/85 border-[1.5px] border-y2k-border p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-y2k-border">
+                  <span class="font-display font-bold text-xs text-y2k-ink">Quarta</span>
+                  <span class="font-mono text-[10px] text-y2k-muted">NOITE LIVRE</span>
+                </div>
+                <div class="space-y-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-white border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">08h–12h</span>
+                    Trabalho Presencial
+                  </div>
+                  <div class="p-2 rounded-lg bg-y2k-cyanSoft/50 border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">12h30–18h</span>
+                    Tarde livre: Casa + Pomodoro LFC
+                  </div>
+                  <div class="p-2 rounded-lg bg-y2k-lilacSoft/60 border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">18h30–20h30</span>
+                    Noite Eng. de Dados (teoria)
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] text-y2k-muted mt-2.5 block">Noite produtiva</span>
+            </div>
+
+            <!-- Quinta -->
+            <div class="rounded-xl bg-white/85 border-[1.5px] border-y2k-border p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-y2k-border">
+                  <span class="font-display font-bold text-xs text-y2k-ink">Quinta</span>
+                  <span class="font-mono text-[10px] text-y2k-muted">UFS FULL</span>
+                </div>
+                <div class="space-y-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-y2k-lilacSoft/60 border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">08h–12h (HO)</span>
+                    Demandas chefe + Post UFS LinkedIn
+                  </div>
+                  <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="font-mono text-[10px] text-y2k-muted block">13h30–22h</span>
+                    Aulas UFS
+                  </div>
+                  <div class="p-2 rounded-lg bg-y2k-cyanSoft/70 border border-y2k-cyan/70">
+                    <span class="font-mono text-[10px] font-bold text-y2k-ink block">22h–23h30 (Ônibus)</span>
+                    🎧 Áudio NotebookLM no fone
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] text-y2k-muted mt-2.5 block">Chegar e dormir</span>
+            </div>
+
+            <!-- Sexta -->
+            <div class="rounded-xl bg-white/85 border-[1.5px] border-y2k-border p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-y2k-border">
+                  <span class="font-display font-bold text-xs text-y2k-ink">Sexta</span>
+                  <span class="font-mono text-[10px] text-y2k-muted">SEXTOU</span>
+                </div>
+                <div class="space-y-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-white border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">08h–12h</span>
+                    Trabalho (Entrega dia 25)
+                  </div>
+                  <div class="p-2 rounded-lg bg-y2k-cyanSoft/50 border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">12h30–18h</span>
+                    Tarde: Casa + Simulado LFC
+                  </div>
+                  <div class="p-2 rounded-lg bg-emerald-50/70 border border-emerald-200">
+                    <span class="font-mono text-[10px] text-emerald-700 block">Noite Livre</span>
+                    Descanso 100% sem culpa ✨
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] text-y2k-muted mt-2.5 block">Sexta livre</span>
+            </div>
+
+            <!-- Sábado -->
+            <div class="rounded-xl bg-white/85 border-[1.5px] border-y2k-border p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-y2k-border">
+                  <span class="font-display font-bold text-xs text-y2k-ink">Sábado</span>
+                  <span class="font-mono text-[10px] text-y2k-muted">FDS</span>
+                </div>
+                <div class="space-y-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="font-mono text-[10px] text-y2k-muted block">10h–13h</span>
+                    Casa & Almoço (~3h)
+                  </div>
+                  <div class="p-2 rounded-lg bg-y2k-lilacSoft/50 border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">14h30–18h</span>
+                    Estudo relaxado (Eng. Dados + LFC)
+                  </div>
+                  <div class="p-2 rounded-lg bg-y2k-pinkSoft/60 border border-y2k-pink/50">
+                    <span class="font-mono text-[10px] text-y2k-ink block">19h–21h</span>
+                    Jantar com os pais
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] text-y2k-muted mt-2.5 block">Equilíbrio</span>
+            </div>
+
+            <!-- Domingo -->
+            <div
+              class="rounded-xl bg-gradient-to-b from-y2k-pinkSoft/60 to-white border-[1.5px] border-y2k-pink/70 p-3 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-y2k-border">
+                  <span class="font-display font-bold text-xs text-y2k-ink">Domingo</span>
+                  <span class="font-mono text-[10px] text-y2k-muted">BLINDADO</span>
+                </div>
+                <div class="space-y-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-white/90 border border-y2k-pink/60">
+                    <span class="font-mono text-[10px] font-bold text-y2k-ink block">10h–18h (Quinzenal)</span>
+                    Dia do Namorado blindado ♡
+                  </div>
+                  <div class="p-2 rounded-lg bg-y2k-lilacSoft/70 border border-y2k-border">
+                    <span class="font-mono text-[10px] text-y2k-muted block">20h–20h15</span>
+                    Ritual Semanal (15 min)
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] text-y2k-muted mt-2.5 block">Recarga total</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disciplinas & Foco do Semestre + Ritual 15 Minutos -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- Disciplinas & Foco do Semestre (7 Cols) -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-5 shadow-retro">
+            <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-y2k-border">
+              <div>
+                <h3 class="font-display text-base font-bold text-y2k-ink">Disciplinas & Foco do Semestre (UFS)</h3>
+                <p class="text-xs text-y2k-muted">Clique para registrar progresso de estudo ou marcar revisão concluída.
+                </p>
+              </div>
+              <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">5
+                MATÉRIAS</span>
+            </div>
+
+            <div id="subjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Passo a Passo Semanal "Minha Rotina em Ordem" (15 min) (5 Cols) -->
+          <div class="lg:col-span-5 glass-card rounded-2xl p-5 shadow-retro-pink flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-y2k-border">
+                <div>
+                  <h3 class="font-display text-base font-bold text-y2k-ink">Ritual "Minha Rotina em Ordem"</h3>
+                  <p class="text-xs text-y2k-muted">Checklist semanal rápido de 15 minutos.</p>
+                </div>
+                <span
+                  class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60 font-bold">15
+                  MIN</span>
+              </div>
+
+              <div id="weeklyRitualList" class="space-y-2.5"></div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-y2k-border flex items-center justify-between">
+              <span class="font-mono text-[10px] text-y2k-muted">Feito é melhor que perfeito ★</span>
+              <button onclick="resetWeeklyRitual()" class="font-mono text-[11px] text-y2k-ink hover:underline">Desmarcar
+                ritual</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: VERTENTE TRABALHO (CONTÁBIL & FISCAL) ==================== -->
+      <section id="tab-work" class="hidden animate-tab space-y-5">
+
+        <!-- Sub-navigation & Status Filters -->
+        <div
+          class="glass-card rounded-2xl p-4 shadow-retro flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button onclick="switchWorkSubtab('schedule')" id="workSub-schedule"
+              class="work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-y2k-ink text-white transition">
+              📅 Cronograma por Prazo
+            </button>
+            <button onclick="switchWorkSubtab('kanban')" id="workSub-kanban"
+              class="work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-medium bg-white border-[1.5px] border-y2k-border text-y2k-muted hover:text-y2k-ink transition">
+              🗂 Quadro Kanban
+            </button>
+            <button onclick="switchWorkSubtab('vault')" id="workSub-vault"
+              class="work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-medium bg-white border-[1.5px] border-y2k-border text-y2k-muted hover:text-y2k-ink transition">
+              🔐 Cofre de Clientes & Acessos
+            </button>
+          </div>
+
+          <!-- Status Filter Pills -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button onclick="setWorkStatusFilter('all')"
+              class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-y2k-lilacSoft border border-y2k-lilac text-y2k-ink">Todas</button>
+            <button onclick="setWorkStatusFilter('pending')"
+              class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">Pendentes</button>
+            <button onclick="setWorkStatusFilter('in-progress')"
+              class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">Em
+              Andamento</button>
+            <button onclick="setWorkStatusFilter('completed')"
+              class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">Concluídas</button>
+          </div>
+        </div>
+
+        <!-- SUBTAB A: CRONOGRAMA POR PRAZO -->
+        <div id="workView-schedule" class="space-y-4">
+          <div class="glass-card rounded-2xl p-3 flex items-center gap-1.5 overflow-x-auto">
+            <span class="font-mono text-[10px] text-y2k-muted px-2 shrink-0">DATAS:</span>
+            <button onclick="setWorkDateFilter('all')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs font-semibold bg-y2k-ink text-white shrink-0">Todos</button>
+            <button onclick="setWorkDateFilter('01')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              01</button>
+            <button onclick="setWorkDateFilter('01-05')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">01-05</button>
+            <button onclick="setWorkDateFilter('03')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              03</button>
+            <button onclick="setWorkDateFilter('05')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              05</button>
+            <button onclick="setWorkDateFilter('10')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              10</button>
+            <button onclick="setWorkDateFilter('15')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              15</button>
+            <button onclick="setWorkDateFilter('20')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              20</button>
+            <button onclick="setWorkDateFilter('25')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              25</button>
+            <button onclick="setWorkDateFilter('30')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              30</button>
+            <button onclick="setWorkDateFilter('recorrente')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Recorrentes</button>
+          </div>
+
+          <div id="workScheduleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- SUBTAB B: QUADRO KANBAN -->
+        <div id="workView-kanban" class="hidden grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass-card rounded-2xl p-4 shadow-retro-pink flex flex-col min-h-[520px]">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-y2k-border">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-y2k-pink"></span>
+                <h3 class="font-display font-bold text-sm text-y2k-ink">A Fazer / Pendente</h3>
+              </div>
+              <span id="kbCount-pending"
+                class="font-mono text-xs px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60">0</span>
+            </div>
+            <div id="kbCol-pending" class="space-y-3 flex-1 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 shadow-retro-cyan flex flex-col min-h-[520px]">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-y2k-border">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-y2k-cyan"></span>
+                <h3 class="font-display font-bold text-sm text-y2k-ink">Em Andamento</h3>
+              </div>
+              <span id="kbCount-in-progress"
+                class="font-mono text-xs px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/60">0</span>
+            </div>
+            <div id="kbCol-in-progress" class="space-y-3 flex-1 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 shadow-retro flex flex-col min-h-[520px]">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-y2k-border">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <h3 class="font-display font-bold text-sm text-y2k-ink">Concluído</h3>
+              </div>
+              <span id="kbCount-completed"
+                class="font-mono text-xs px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">0</span>
+            </div>
+            <div id="kbCol-completed" class="space-y-3 flex-1 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- SUBTAB C: COFRE DE CLIENTES & ACESSOS -->
+        <div id="workView-vault" class="hidden glass-card rounded-2xl p-5 shadow-retro">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display text-base font-bold text-y2k-ink">Cofre de Clientes & Credenciais Fiscais</h3>
+              <p class="text-xs text-y2k-muted">Senhas GOV/e-CAC mascaradas por segurança. Clique no olhinho para
+                revelar ou copie com 1 clique.</p>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <input type="text" id="vaultSearchInput" oninput="renderVaultTable(this.value)"
+                placeholder="Filtrar cliente, CNPJ ou CPF..."
+                class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+              <svg class="w-3.5 h-3.5 text-y2k-muted absolute left-2.5 top-2" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b-[1.5px] border-y2k-border bg-y2k-lilacSoft/70 text-y2k-ink font-display">
+                  <th class="py-2.5 px-3 rounded-tl-xl">Cliente / Empresa</th>
+                  <th class="py-2.5 px-3">CNPJ</th>
+                  <th class="py-2.5 px-3">CPF / Login</th>
+                  <th class="py-2.5 px-3">Código / CS</th>
+                  <th class="py-2.5 px-3">Senha GOV / e-CAC</th>
+                  <th class="py-2.5 px-3 rounded-tr-xl">Finalidade</th>
+                </tr>
+              </thead>
+              <tbody id="vaultTableBody" class="divide-y divide-y2k-border/60"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: MAPA DE VISÃO 2027 ==================== -->
+      <section id="tab-vision2027" class="hidden animate-tab space-y-6">
+
+        <!-- Banner -->
+        <div
+          class="glass-card rounded-2xl p-5 shadow-retro-pink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span
+                class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/70 font-semibold text-y2k-ink">
+                STRATEGIC HORIZON // 2027
+              </span>
+              <span class="font-mono text-[10px] text-y2k-muted">/workáspace/</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-y2k-ink">
+              wor<span class="brand-k">K</span>.space // Vision Board & Roadmap 2027 ✦
+            </h2>
+            <p class="text-xs text-y2k-muted">Planejamento anual por pilares estratégicos, semestres, trimestres e visão
+              mensal.</p>
+          </div>
+          <div
+            class="flex items-center gap-2 bg-white/90 px-3.5 py-2 rounded-xl border-[1.5px] border-y2k-border shadow-retro">
+            <span class="font-mono text-xs text-y2k-muted">Metas 2027:</span>
+            <span id="visionProgressBadge" class="font-mono text-sm font-bold text-y2k-ink">0/0</span>
+          </div>
+        </div>
+
+        <!-- 4 Strategic Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="visionPillarsGrid"></div>
+
+        <!-- Temporal Horizon Selector -->
+        <div class="glass-card rounded-2xl p-5 shadow-retro">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-y2k-border">
+            <div>
+              <h3 class="font-display text-base font-bold text-y2k-ink">Desdobramento Temporal 2027</h3>
+              <p class="text-xs text-y2k-muted">Marque entregas concluídas ou adicione novas metas em cada período.</p>
+            </div>
+            <div
+              class="flex items-center gap-1 p-1 rounded-xl bg-y2k-lilacSoft/80 border-[1.5px] border-y2k-border self-start sm:self-auto">
+              <button onclick="switchRoadmapScale('semesters')" id="rmScale-semesters"
+                class="rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-semibold bg-white text-y2k-ink shadow-xs">
+                Semestres (2027.1 / 2027.2)
+              </button>
+              <button onclick="switchRoadmapScale('quarters')" id="rmScale-quarters"
+                class="rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-medium text-y2k-muted hover:text-y2k-ink">
+                Trimestres (Q1–Q4)
+              </button>
+              <button onclick="switchRoadmapScale('months')" id="rmScale-months"
+                class="rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-medium text-y2k-muted hover:text-y2k-ink">
+                Visão Mensal (Jan–Dez)
+              </button>
+            </div>
+          </div>
+
+          <div id="roadmapContentGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-y2k-muted border-t border-y2k-border/60">
+      <div class="flex items-center gap-2 font-mono">
+        <span>wor<strong class="text-y2k-ink">K</strong>.space (/workáspace/)</span>
+        <span>•</span>
+        <span>Dados salvos localmente (localStorage)</span>
+      </div>
+      <button onclick="openResetModal()"
+        class="font-mono text-[11px] px-3 py-1 rounded-lg bg-white/80 hover:bg-y2k-pinkSoft border-[1.5px] border-y2k-border text-y2k-muted hover:text-y2k-ink transition">
+        ↺ Restaurar Dados Iniciais
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- ==================== MODAL: CREATE / EDIT TASK ==================== -->
+  <div id="demandModal"
+    class="fixed inset-0 z-50 hidden bg-y2k-ink/30 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="glass-card bg-white rounded-3xl w-full max-w-lg p-6 shadow-retro">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-y2k-border">
+        <div class="flex items-center gap-2">
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-y2k-pinkSoft border border-y2k-pink/60 font-bold">✦
+            worK.space</span>
+          <h3 id="demandModalTitle" class="font-display font-bold text-base text-y2k-ink">Nova Demanda</h3>
+        </div>
+        <button onclick="closeDemandModal()" class="text-y2k-muted hover:text-y2k-ink text-lg leading-none">×</button>
+      </div>
+
+      <form onsubmit="handleSaveDemand(event)" class="space-y-3.5 max-h-[78vh] overflow-y-auto pr-1">
+        <input type="hidden" id="editWorkTaskId" value="" />
+
+        <div id="demandAreaWrapper">
+          <label class="block text-xs font-semibold text-y2k-ink mb-1">Vertente / Destino *</label>
+          <select id="demandArea"
+            class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs font-medium focus:outline-none focus:border-y2k-ink/40">
+            <option value="Trabalho">💼 Vertente Trabalho (Contábil & Fiscal)</option>
+            <option value="Acadêmico">🎓 Vertente Acadêmica (Pote 1 / Estudo)</option>
+            <option value="Pessoal">✨ Pessoal & Estacionamento (Pote 3)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-y2k-ink mb-1">Título da Tarefa / Demanda *</label>
+          <input type="text" id="demandTitle" required placeholder="Ex: Emissão de Certidões / Estudar Autômatos..."
+            class="w-full px-3.5 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-y2k-ink mb-1">Prazo / Data *</label>
+            <input type="text" id="demandDeadline" required placeholder="Ex: 01, 01-05, 20, Hoje..."
+              class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-y2k-ink mb-1">Categoria</label>
+            <input type="text" id="demandCategory" placeholder="Ex: Certidões, Notas Fiscais, LFC..."
+              class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-y2k-ink mb-1">Sub-itens / Empresas (um por linha)</label>
+          <textarea id="demandSubitems" rows="4" placeholder="Empresa A&#10;Empresa B (CNPJ: 00.000.000/0001-00)"
+            class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink/40"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-y2k-ink mb-1">Observações</label>
+          <input type="text" id="demandNotes" placeholder="Instruções ou detalhes adicionais..."
+            class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-y2k-border">
+          <button type="button" onclick="closeDemandModal()"
+            class="px-4 py-2 rounded-xl text-xs font-medium text-y2k-muted hover:bg-slate-100 transition">Cancelar</button>
+          <button type="submit"
+            class="px-5 py-2 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro hover:bg-y2k-ink/90 transition">
+            Salvar ✦
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM DELETE / RESET ==================== -->
+  <div id="confirmModal"
+    class="fixed inset-0 z-50 hidden bg-y2k-ink/30 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="glass-card bg-white rounded-3xl w-full max-w-sm p-6 text-center shadow-retro-pink">
+      <div id="confirmModalIcon"
+        class="w-10 h-10 rounded-full bg-y2k-pinkSoft border border-y2k-pink flex items-center justify-center mx-auto mb-3 text-base">
+        ✦
+      </div>
+      <h3 id="confirmModalTitle" class="font-display font-bold text-base text-y2k-ink mb-1">Confirmar Ação</h3>
+      <p id="confirmModalDesc" class="text-xs text-y2k-muted mb-5">Tem certeza que deseja continuar?</p>
+      <div class="flex items-center gap-2">
+        <button onclick="closeConfirmModal()"
+          class="flex-1 py-2 rounded-xl bg-slate-100 text-xs font-semibold text-y2k-ink hover:bg-slate-200 transition">Cancelar</button>
+        <button id="confirmModalActionBtn"
+          class="flex-1 py-2 rounded-xl bg-y2k-ink text-white text-xs font-semibold hover:bg-y2k-ink/90 transition">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <div
+      class="glass-card bg-white/95 px-4 py-2.5 rounded-2xl shadow-retro flex items-center gap-2 text-xs font-medium text-y2k-ink">
+      <span class="brand-k font-bold">✦</span>
+      <span id="toastMsg">Ação concluída!</span>
+    </div>
+  </div>
+
+  <script>
+    // ==================== SEED DATA ====================
+    const DEFAULT_STATE = {
+      user: {
+        loggedIn: false,
+        name: 'Karol Menezes',
+        email: 'karol@work.space'
+      },
+      pote1: [
+        { id: 'p1-1', title: 'Entregas Trabalho dia 21', meta: 'Liquidar pela manhã', done: true },
+        { id: 'p1-2', title: 'Post Google Masterclass + Desafios 1 & 2', meta: 'Vitória rápida 15 min', done: false },
+        { id: 'p1-3', title: 'E-book Innovation Hub versão rascunho', meta: 'Bloco fechado 1h30', done: false }
+      ],
+      parkingLot: [
+        { id: 'pk-1', text: 'DcompMulheres site & padronização quinzenal', tag: 'Comunidade' },
+        { id: 'pk-2', text: 'LeucoScan MKT (planejamento pós-MVP)', tag: 'Startup' },
+        { id: 'pk-3', text: 'Post UFS LinkedIn (agendado para quinta)', tag: 'Networking' }
+      ],
+      subjects: [
+        { id: 'sub-1', name: 'Linguagens Formais e Computabilidade', exam: 'Prova 06/10', priority: 'Prioridade Altíssima', note: 'Estudar do zero via microdoses de 30m + áudio NotebookLM.', done: false },
+        { id: 'sub-2', name: 'Engenharia de Dados', exam: 'Prova 06/10', priority: 'Alta / Média', note: 'Ativação de banco concluída. Revisar conceitos teóricos na quarta.', done: false },
+        { id: 'sub-3', name: 'Fundamentos de IA', exam: 'Em andamento', priority: 'Média', note: 'Acompanhar slides e exercícios semanais.', done: false },
+        { id: 'sub-4', name: 'Qualidade de Software', exam: 'Em andamento', priority: 'Regular', note: 'Manter entregas em dia.', done: false },
+        { id: 'sub-5', name: 'Lab de Redes', exam: 'Em andamento', priority: 'Baixa', note: 'Foco nas próximas práticas de laboratório.', done: false }
+      ],
+      weeklyRitual: [
+        { id: 'rit-1', step: '01', title: 'Descarrego no Gemini (5 min)', desc: 'Despejar pendências novas, prazos e imprevistos para filtrar prioridades.', done: false },
+        { id: 'rit-2', step: '02', title: 'Checar Âncoras na Agenda (2 min)', desc: 'Identificar dias de aula até 22h e janelas livres da semana.', done: false },
+        { id: 'rit-3', step: '03', title: 'Atualizar Keep 3 Potes (3 min)', desc: 'Definir até 3 ações no Pote 1, microdose no Pote 2 e estacionar o resto.', done: false },
+        { id: 'rit-4', step: '04', title: 'Gerar Áudio no NotebookLM (5 min)', desc: 'Subir próximo conteúdo de LFC e baixar resumo em áudio para o ônibus.', done: false }
+      ],
+      workTasks: [
+        {
+          id: 'wt-1',
+          title: 'Emissão das Certidões',
+          date: '01',
+          category: 'Certidões',
+          status: 'pending',
+          notes: 'Verificar certidões de todas as empresas listadas',
+          subitems: [
+            { text: 'EOS / Edson refrigeração', done: false },
+            { text: 'EX Soluções', done: false },
+            { text: 'Helder gás', done: false },
+            { text: 'Pecuagri', done: false },
+            { text: 'Célio Menezes', done: false },
+            { text: 'AC Construções / Carla R', done: false },
+            { text: 'AL vídeo', done: false },
+            { text: 'Anderson individual', done: false },
+            { text: 'Anderson LTDA', done: false },
+            { text: 'Braseng', done: false },
+            { text: 'Dantas transporte', done: false },
+            { text: 'Edson tendas', done: false },
+            { text: 'EIPE', done: false },
+            { text: 'Empório', done: false },
+            { text: 'JGAM / Doce Encanto', done: false },
+            { text: 'Mago Diesel', done: false },
+            { text: 'Mandarina', done: false },
+            { text: 'Pedro Francisco', done: false },
+            { text: 'Senhor do Bonfim MT', done: false },
+            { text: 'Sua Loja', done: false },
+            { text: 'Top Mídia', done: false },
+            { text: 'Uescle', done: false },
+            { text: 'Via Aracaju', done: false },
+            { text: 'Aquazoo manutenção', done: false },
+            { text: 'Aquazoo lagos', done: false }
+          ]
+        },
+        {
+          id: 'wt-2',
+          title: 'Verificação dos Certificados Digitais',
+          date: '01',
+          category: 'Certidões',
+          status: 'completed',
+          notes: 'Verificar certificados que vencerão no mês corrente',
+          subitems: [
+            { text: 'Conferir relatórios de validades dos e-CNPJ e e-CPF', done: true }
+          ]
+        },
+        {
+          id: 'wt-3',
+          title: 'Emissão Nota Fiscal Ygor & Célio',
+          date: '01-05',
+          category: 'Notas Fiscais',
+          status: 'completed',
+          notes: 'Prazo até o dia 05',
+          subitems: [
+            { text: 'Ygor', done: true },
+            { text: 'Célio Menezes', done: true }
+          ]
+        },
+        {
+          id: 'wt-4',
+          title: 'NF e RANFs',
+          date: '01-05',
+          category: 'Notas Fiscais',
+          status: 'in-progress',
+          notes: 'Aqua Serviços para Shopping Jardins',
+          subitems: [
+            { text: 'Aqua Serviços para Shopping Jardins', done: true },
+            { text: 'Carla Roberta (184)', done: false },
+            { text: 'Gedickson (185)', done: false }
+          ]
+        },
+        {
+          id: 'wt-5',
+          title: 'Emissão de Pró-labore e DARF',
+          date: '01-05',
+          category: 'Folha / RH',
+          status: 'pending',
+          notes: 'Gerar folhas e guias de recolhimento',
+          subitems: [
+            { text: 'Nil lanches (200 / 150)', done: false },
+            { text: 'Relotec', done: false },
+            { text: 'Bahia Trasp (216)', done: false }
+          ]
+        },
+        {
+          id: 'wt-6',
+          title: 'Emissão de Notas Fiscais (até R$ 25.000,00)',
+          date: '01-30',
+          category: 'Notas Fiscais',
+          status: 'in-progress',
+          notes: 'Acompanhamento de teto durante o mês',
+          subitems: [
+            { text: 'X Massas', done: true },
+            { text: 'X Pães', done: false }
+          ]
+        },
+        {
+          id: 'wt-7',
+          title: 'Atualizações das Certidões via VERI',
+          date: '01-30',
+          category: 'Certidões',
+          status: 'pending',
+          notes: 'Sincronizar dados nos portais oficiais',
+          subitems: [
+            { text: 'FGTS', done: false },
+            { text: 'Estadual', done: false },
+            { text: 'Receita Federal', done: false },
+            { text: 'Trabalhista', done: false }
+          ]
+        },
+        {
+          id: 'wt-8',
+          title: 'Emissão do Boleto Sistema Martins',
+          date: '03',
+          category: 'Boletos',
+          status: 'completed',
+          notes: 'Gerar cobranças Martins',
+          subitems: [
+            { text: 'X Pães', done: true },
+            { text: 'X Massas', done: true }
+          ]
+        },
+        {
+          id: 'wt-9',
+          title: 'Emissão do FGTS',
+          date: '05',
+          category: 'Folha / RH',
+          status: 'completed',
+          notes: 'Prazo limite dia 05',
+          subitems: [
+            { text: 'Carla Roberta', done: true }
+          ]
+        },
+        {
+          id: 'wt-10',
+          title: 'Emissão do Boleto VERI IMK',
+          date: '05',
+          category: 'Boletos',
+          status: 'completed',
+          notes: 'Boleto mensal VERI',
+          subitems: [
+            { text: 'IMK (ok)', done: true }
+          ]
+        },
+        {
+          id: 'wt-11',
+          title: 'Emissão Contra Cheque Adiantamento',
+          date: '10',
+          category: 'Folha / RH',
+          status: 'pending',
+          notes: 'Adiantamento quinzenal',
+          subitems: [
+            { text: 'Geanio', done: false },
+            { text: 'Rooselwelt', done: false }
+          ]
+        },
+        {
+          id: 'wt-12',
+          title: 'Emissão do PGMEI Mensal',
+          date: '15',
+          category: 'MEI / PGMEI',
+          status: 'in-progress',
+          notes: 'Guias DAS dos 15 microempreendedores',
+          subitems: [
+            { text: 'Adenilton (CNPJ: 66.270.888/0001-90)', done: true },
+            { text: 'Adriane (CNPJ: 58.173.685/0001-58)', done: true },
+            { text: 'Daniel (CNPJ: 59.178.397/0001-59)', done: false },
+            { text: 'Dayane (CNPJ: 35.241.797/0001-01)', done: false },
+            { text: 'Dortas (CNPJ: 42.728.294/0001-12)', done: false },
+            { text: 'Eliel (CNPJ: 57.434.024/0001-76)', done: false },
+            { text: 'Geanio (CNPJ: 64.455.608/0001-93)', done: false },
+            { text: 'Genisson (CNPJ: 58.783.316/0001-87)', done: false },
+            { text: 'Gilton Fabio (CNPJ: 16.662.640/0001-05)', done: false },
+            { text: 'Irnayse (CNPJ: 63.145.243/0001-38)', done: false },
+            { text: 'Jocelino (CNPJ: 63.507.499/0001-48)', done: false },
+            { text: 'Joelma (CNPJ: 30.386.885/0001-70)', done: false },
+            { text: 'José Edson (CNPJ: 65.200.849/0001-54)', done: false },
+            { text: 'Pedrinho (CNPJ: 66.562.328/0001-00)', done: false },
+            { text: 'Walisson (CNPJ: 28.593.302/0001-30)', done: false }
+          ]
+        },
+        {
+          id: 'wt-13',
+          title: 'Emissão DAE INSS e FGTS (Não tem Pró-labore)',
+          date: '15',
+          category: 'Folha / RH',
+          status: 'pending',
+          notes: 'Guias DAE',
+          subitems: [
+            { text: 'Geanio (CNPJ: 64.455.608/0001-93)', done: false },
+            { text: 'Roosewelt (CNPJ: 55.687.237/0001-84)', done: false },
+            { text: 'Pedro Ant. (CNPJ: 66.562.328/0001-00)', done: false }
+          ]
+        },
+        {
+          id: 'wt-14',
+          title: 'Emissão das 2 Notas Fatura IMK',
+          date: '15-20',
+          category: 'Notas Fiscais',
+          status: 'pending',
+          notes: 'Gerar as 2 faturas IMK',
+          subitems: [
+            { text: 'IMK - Fatura 1', done: false },
+            { text: 'IMK - Fatura 2', done: false }
+          ]
+        },
+        {
+          id: 'wt-15',
+          title: 'Nota Fatura SULGIPE',
+          date: '20',
+          category: 'Notas Fiscais',
+          status: 'pending',
+          notes: 'Célio Menezes',
+          subitems: [
+            { text: 'CÉLIO (CNPJ: 11.957.466/0001-04)', done: false }
+          ]
+        },
+        {
+          id: 'wt-16',
+          title: 'Emissão Nota Fatura PETROS SEALS',
+          date: '20',
+          category: 'Notas Fiscais',
+          status: 'pending',
+          notes: 'Célio Menezes',
+          subitems: [
+            { text: 'CÉLIO (CNPJ: 11.957.466/0001-04)', done: false }
+          ]
+        },
+        {
+          id: 'wt-17',
+          title: 'Parcelamento do MEI (11 Clientes)',
+          date: '20',
+          category: 'Parcelamento',
+          status: 'pending',
+          notes: 'Acessar e-CAC / Gov com senhas e CS no Cofre',
+          subitems: [
+            { text: 'Maria Joelma (CNPJ: 30.386.885/0001-70)', done: false },
+            { text: 'Milson / Jack Pescados (CNPJ: 32.363.049/0001-03)', done: false },
+            { text: 'José Augusto Dortas (CNPJ: 42.728.294/0001-12)', done: false },
+            { text: 'Adriane (CNPJ: 33.216.351/0001-93)', done: false },
+            { text: 'Dayane Rosário (CNPJ: 35.241.797/0001-01)', done: false },
+            { text: 'Ícaro (CNPJ: 51.288.649/0001-90)', done: false },
+            { text: 'Everaldo Jr (CNPJ: 23.249.381/0001-42)', done: false },
+            { text: 'Jislene (CNPJ: 20.021.842/0001-37)', done: false },
+            { text: 'Marcelo do Porco (CNPJ: 35.575.370/0001-31)', done: false },
+            { text: 'Irmã Ana / Brigido Corretora (CNPJ: 07.040.854/0001-40)', done: false },
+            { text: 'Aldinete (CNPJ: 14.192.360/0001-47)', done: false }
+          ]
+        },
+        {
+          id: 'wt-18',
+          title: 'Regularize DARF Prestação PGFN',
+          date: '25',
+          category: 'Parcelamento',
+          status: 'pending',
+          notes: 'Guias Regularize PGFN',
+          subitems: [
+            { text: 'JR CONECT / Everaldo Jr (CNPJ: 23.249.381/0001-42)', done: false },
+            { text: 'DORTAS (CNPJ: 42.728.294/0001-12)', done: false },
+            { text: 'LILYAN EVANNY (procuração)', done: false }
+          ]
+        },
+        {
+          id: 'wt-19',
+          title: 'Emissão Contra Cheque Mensal',
+          date: '25',
+          category: 'Folha / RH',
+          status: 'pending',
+          notes: 'Contra cheques mensais dos colaboradores',
+          subitems: [
+            { text: 'SILVIA', done: false },
+            { text: 'Geanio', done: false },
+            { text: 'Rooselwelt', done: false },
+            { text: 'Murillo', done: false }
+          ]
+        },
+        {
+          id: 'wt-20',
+          title: 'Folha de Ponto com Escala',
+          date: '30',
+          category: 'Folha / RH',
+          status: 'pending',
+          notes: 'Escala mensal de fechamento',
+          subitems: [
+            { text: 'ROOSEWELT', done: false }
+          ]
+        },
+        {
+          id: 'wt-21',
+          title: 'Emissão da Nota MEI (Toda Segunda)',
+          date: 'recorrente',
+          category: 'Notas Fiscais',
+          status: 'in-progress',
+          notes: 'Recorrência semanal',
+          subitems: [
+            { text: 'Silvânia (CNPJ: 03.427.129/0002-50)', done: false }
+          ]
+        },
+        {
+          id: 'wt-22',
+          title: 'Emissão Nota MEI (2 vezes ao mês)',
+          date: 'recorrente',
+          category: 'Notas Fiscais',
+          status: 'pending',
+          notes: 'Recorrência quinzenal',
+          subitems: [
+            { text: 'Camila (2x ao mês)', done: false }
+          ]
+        }
+      ],
+      vaultClients: [
+        { name: 'Maria Joelma', cnpj: '30.386.885/0001-70', cpf: '763.623.105-00', code: 'CS: 249552602066', pass: '—', obs: 'Parcelamento MEI' },
+        { name: 'Milson (Jack Pescados)', cnpj: '32.363.049/0001-03', cpf: '038.821.625-54', code: 'CS: 680586476023', pass: '—', obs: 'Parcelamento MEI' },
+        { name: 'José Augusto Dortas', cnpj: '42.728.294/0001-12', cpf: '—', code: '—', pass: '—', obs: 'e-CAC Parcelamento / PGFN' },
+        { name: 'Adriane', cnpj: '33.216.351/0001-93', cpf: '029.106.395-09', code: '—', pass: '1754209Lr@', obs: 'e-CAC Parcelamento' },
+        { name: 'Dayane Rosário', cnpj: '35.241.797/0001-01', cpf: '065.618.355-14', code: '—', pass: 'Mel8035?!', obs: 'Senha GOV Parcelamento' },
+        { name: 'Ícaro', cnpj: '51.288.649/0001-90', cpf: '057.533.525-45', code: '—', pass: 'Ic@ro1702', obs: 'Senha GOV Parcelamento' },
+        { name: 'Everaldo Jr (JR Conect)', cnpj: '23.249.381/0001-42', cpf: '—', code: '016595304', pass: '—', obs: 'PGFN Regularize / Procuração' },
+        { name: 'Jislene', cnpj: '20.021.842/0001-37', cpf: '057.533.525-45', code: '—', pass: '—', obs: 'Procuração (sem procuração no e-CAC)' },
+        { name: 'Marcelo do Porco', cnpj: '35.575.370/0001-31', cpf: '532.836.945-91', code: 'Proc: 13621767', pass: '—', obs: 'Parcelamento MEI' },
+        { name: 'Irmã Ana / Brigido Corretora', cnpj: '07.040.854/0001-40', cpf: '000.959.685-20', code: '16509381', pass: 'Jesusmeusalvador25@', obs: 'Entrar via e-CAC procuração CPF' },
+        { name: 'Aldinete', cnpj: '14.192.360/0001-47', cpf: '872.925.485-04', code: 'CS: 329269408398', pass: '—', obs: 'e-CAC Parcelamento' },
+        { name: 'Lilyan Evanny', cnpj: '—', cpf: '048.594.125-24', code: '016737067', pass: '—', obs: 'Regularize DARF PGFN (procuração)' },
+        { name: 'Silvia', cnpj: '—', cpf: '032.407.575-83', code: 'CÓD: 16701370', pass: 'Lojao@2025', obs: 'Contra Cheque Mensal / Senha GOV' },
+        { name: 'Silvânia (MEI)', cnpj: '03.427.129/0002-50', cpf: '01486109519', code: 'CEP: 49101389', pass: 'Ms800413#', obs: 'Emissão Semanal (Segundas)' },
+        { name: 'Camila (MEI)', cnpj: '—', cpf: '047.223.325-41', code: '—', pass: 'Nin@8813', obs: 'Emissão 2x ao mês' },
+        { name: 'Célio Menezes', cnpj: '11.957.466/0001-04', cpf: '—', code: '—', pass: '—', obs: 'Sulgipe & Petros Seals' }
+      ],
+      vision2027: {
+        pillars: [
+          {
+            id: 'pil-acad',
+            title: 'Acadêmico & Formação',
+            tag: 'SISTEMAS DE INFORMAÇÃO // UFS',
+            color: 'lilac',
+            goals: [
+              { id: 'g-a1', text: 'Aprovação limpa nas disciplinas críticas de Sistemas de Informação (UFS)', done: false },
+              { id: 'g-a2', text: 'Definir tema, escopo e orientador do TCC em 2027.1', done: false },
+              { id: 'g-a3', text: 'Consolidar rotina de estudo ativo sem virar madrugadas', done: true }
+            ]
+          },
+          {
+            id: 'pil-career',
+            title: 'Carreira Tech',
+            tag: 'QA, UI/UX & PRODUCT OWNERSHIP',
+            color: 'cyan',
+            goals: [
+              { id: 'g-c1', text: 'Conquistar oportunidade em Produto / QA / UI/UX Design', done: false },
+              { id: 'g-c2', text: 'Publicar worK.space e mais 2 cases completos de UX & Produto no portfólio', done: true },
+              { id: 'g-c3', text: 'Obter certificação em Product Ownership ou Qualidade de Software', done: false }
+            ]
+          },
+          {
+            id: 'pil-innov',
+            title: 'Inovação & Startups',
+            tag: 'LEUCOSCAN & PROJETOS',
+            color: 'pink',
+            goals: [
+              { id: 'g-i1', text: 'Estruturar posicionamento e MVP validado da LeucoScan', done: false },
+              { id: 'g-i2', text: 'Lançar portal e identidade quinzenal do DcompMulheres', done: false },
+              { id: 'g-i3', text: 'Concluir entregas de e-books e sprints do AVAL (Innovation Hub)', done: false }
+            ]
+          },
+          {
+            id: 'pil-life',
+            title: 'Vida Pessoal & Equilíbrio',
+            tag: 'BEM-ESTAR & AUTONOMIA',
+            color: 'cyan',
+            goals: [
+              { id: 'g-l1', text: 'Manter domingos blindados para relacionamento, família e descanso', done: false },
+              { id: 'g-l2', text: 'Construir reserva financeira sólida com planejamento mensal', done: false },
+              { id: 'g-l3', text: 'Realizar viagem de férias e autocuidado em 2027.2', done: false }
+            ]
+          }
+        ],
+        roadmap: {
+          semesters: [
+            {
+              period: '1º Semestre 2027 (2027.1)',
+              badge: 'FUNDAÇÃO & PORTFÓLIO',
+              items: [
+                { id: 'rm-s1', text: 'Concluir ciclo semestral de Sistemas de Informação (UFS) + iniciar TCC', done: false },
+                { id: 'rm-s2', text: 'Publicar worK.space com backend real no portfólio Tech', done: true },
+                { id: 'rm-s3', text: 'Estruturar presença digital da LeucoScan & DcompMulheres', done: false }
+              ]
+            },
+            {
+              period: '2º Semestre 2027 (2027.2)',
+              badge: 'CONSOLIDAÇÃO & CARREIRA',
+              items: [
+                { id: 'rm-s4', text: 'Atuação focada em Product Ownership / QA / UI/UX', done: false },
+                { id: 'rm-s5', text: 'Desenvolvimento avançado do TCC e publicação de artigo', done: false },
+                { id: 'rm-s6', text: 'Balanço anual 2027 e planejamento da reta final da graduação', done: false }
+              ]
+            }
+          ],
+          quarters: [
+            {
+              period: 'Q1 2027 (Jan–Mar)',
+              badge: 'ARRANQUE',
+              items: [
+                { id: 'rm-q1', text: 'Lançar site DcompMulheres + organizar backlog LeucoScan', done: false },
+                { id: 'rm-q2', text: 'Consolidar método de microdoses no worK.space', done: true }
+              ]
+            },
+            {
+              period: 'Q2 2027 (Abr–Jun)',
+              badge: 'CONSTRUÇÃO',
+              items: [
+                { id: 'rm-q3', text: 'Fechar disciplinas UFS + oficializar proposta de TCC', done: false },
+                { id: 'rm-q4', text: 'Concluir case de UI/UX & Product Discovery no portfólio', done: false }
+              ]
+            },
+            {
+              period: 'Q3 2027 (Jul–Set)',
+              badge: 'ACELERAÇÃO',
+              items: [
+                { id: 'rm-q5', text: 'Processos seletivos foco PO / QA / UX Designer', done: false },
+                { id: 'rm-q6', text: 'Sprint de validação de produto na LeucoScan', done: false }
+              ]
+            },
+            {
+              period: 'Q4 2027 (Out–Dez)',
+              badge: 'COLHEITA',
+              items: [
+                { id: 'rm-q7', text: 'Entrega da primeira versão do TCC + viagem de descanso', done: false }
+              ]
+            }
+          ],
+          months: [
+            { period: 'Janeiro 2027', badge: 'JAN', items: [{ id: 'rm-m1', text: 'Setup 2027 + worK.space publicado no portfólio', done: true }] },
+            { period: 'Fevereiro 2027', badge: 'FEV', items: [{ id: 'rm-m2', text: 'Início semestre SI (UFS) + MVP DcompMulheres', done: false }] },
+            { period: 'Março 2027', badge: 'MAR', items: [{ id: 'rm-m3', text: 'Primeiras avaliações UFS com estudo ativo de 30m', done: false }] },
+            { period: 'Abril 2027', badge: 'ABR', items: [{ id: 'rm-m4', text: 'Estudo para certificação em Product Ownership / QA', done: false }] },
+            { period: 'Maio 2027', badge: 'MAI', items: [{ id: 'rm-m5', text: 'Definição oficial do tema e orientador de TCC', done: false }] },
+            { period: 'Junho 2027', badge: 'JUN', items: [{ id: 'rm-m6', text: 'Encerramento 2027.1 + revisão semestral', done: false }] },
+            { period: 'Julho 2027', badge: 'JUL', items: [{ id: 'rm-m7', text: 'Recesso estratégico & sprints LeucoScan', done: false }] },
+            { period: 'Agosto 2027', badge: 'AGO', items: [{ id: 'rm-m8', text: 'Início 2027.2 + aplicação vagas PO / QA / UX', done: false }] },
+            { period: 'Setembro 2027', badge: 'SET', items: [{ id: 'rm-m9', text: 'Desenvolvimento do núcleo do TCC', done: false }] },
+            { period: 'Outubro 2027', badge: 'OUT', items: [{ id: 'rm-m10', text: 'Submissão de artigo / evento acadêmico', done: false }] },
+            { period: 'Novembro 2027', badge: 'NOV', items: [{ id: 'rm-m11', text: 'Fechamento de disciplinas e reserva financeira', done: false }] },
+            { period: 'Dezembro 2027', badge: 'DEZ', items: [{ id: 'rm-m12', text: 'Celebração, descanso e mapa 2028', done: false }] }
+          ]
+        }
+      }
+    };
+
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'work_space_karol_v1';
+    let appState = loadState();
+
+    let activeMainTab = 'hub';
+    let hubFeedFilter = 'Todas';
+    let activeWorkSubtab = 'schedule';
+    let workDateFilter = 'all';
+    let workStatusFilter = 'all';
+    let activeRoadmapScale = 'semesters';
+    let revealedPasswords = {};
+
+    // Pomodoro State
+    let pomoSeconds = 30 * 60;
+    let pomoInterval = null;
+    let pomoRunning = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return JSON.parse(raw);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error(e);
+      }
+      refreshAllUI();
+    }
+
+    // ==================== AUTH ====================
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmailInput').value.trim();
+      appState.user.loggedIn = true;
+      appState.user.email = email || 'karol@work.space';
+      appState.user.name = 'Karol Menezes';
+      saveState();
+      enterWorkspaceUI();
+      showToast('Bem-vinda ao worK.space (/workáspace/)! ✦');
+    }
+
+    function loginAsDemo() {
+      appState.user.loggedIn = true;
+      appState.user.name = 'Karol Menezes';
+      appState.user.email = 'karol@work.space';
+      saveState();
+      enterWorkspaceUI();
+      showToast('Sessão Demo (Karol) iniciada no worK.space! ✦');
+    }
+
+    function logoutWorkspace() {
+      appState.user.loggedIn = false;
+      saveState();
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      showToast('Você saiu do worK.space.');
+    }
+
+    function enterWorkspaceUI() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('headerUserName').innerText = appState.user.name;
+      refreshAllUI();
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchMainTab(tabId) {
+      activeMainTab = tabId;
+      ['hub', 'academic', 'work', 'vision2027'].forEach(id => {
+        const section = document.getElementById(`tab-${id}`);
+        const btn = document.getElementById(`nav-${id}`);
+        if (id === tabId) {
+          section.classList.remove('hidden');
+          btn.className = "main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-semibold bg-y2k-ink text-white shadow-retro whitespace-nowrap transition";
+        } else {
+          section.classList.add('hidden');
+          btn.className = "main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border-[1.5px] border-y2k-border whitespace-nowrap transition";
+        }
+      });
+      refreshAllUI();
+    }
+
+    // ==================== POMODORO TIMER ====================
+    function updateTimerDisplay() {
+      const m = Math.floor(pomoSeconds / 60);
+      const s = pomoSeconds % 60;
+      const disp = document.getElementById('hubTimerDisplay');
+      if (disp) disp.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function togglePomodoro() {
+      if (pomoRunning) return;
+      pomoRunning = true;
+      pomoInterval = setInterval(() => {
+        pomoSeconds--;
+        if (pomoSeconds <= 0) {
+          clearInterval(pomoInterval);
+          pomoRunning = false;
+          pomoSeconds = 30 * 60;
+          updateTimerDisplay();
+          showToast('★ Microdose de 30:00 concluída! Hora de pausar.');
+          return;
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function pausePomodoro() {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+    }
+
+    function resetPomodoro() {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      pomoSeconds = 30 * 60;
+      updateTimerDisplay();
+    }
+
+    // ==================== TAB 1: HUB CENTRAL ====================
+    function filterHubFeed(tag) {
+      hubFeedFilter = tag;
+      document.querySelectorAll('.hub-feed-filter').forEach(btn => {
+        if (btn.innerText.includes(tag)) {
+          btn.className = "hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-semibold bg-y2k-ink text-white";
+        } else {
+          btn.className = "hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink";
+        }
+      });
+      renderUnifiedFeed();
+    }
+
+    function renderHubCentral() {
+      const totalWork = appState.workTasks.length;
+      const doneWork = appState.workTasks.filter(t => t.status === 'completed').length;
+      const totalPote1 = appState.pote1.length;
+      const donePote1 = appState.pote1.filter(t => t.done).length;
+      const totalSubjects = appState.subjects.length;
+      const doneSubjects = appState.subjects.filter(s => s.done).length;
+
+      const totalAll = totalWork + totalPote1 + totalSubjects;
+      const doneAll = doneWork + donePote1 + doneSubjects;
+      const pct = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
+
+      document.getElementById('hubMetricTotal').innerText = totalAll;
+      document.getElementById('hubMetricDone').innerText = doneAll;
+      document.getElementById('hubMetricPct').innerText = `${pct}%`;
+      document.getElementById('hubMetricPctSub').innerText = `${doneAll}/${totalAll}`;
+      document.getElementById('hubOverallBar').style.width = `${pct}%`;
+
+      // Pote 1
+      const p1List = document.getElementById('pote1List');
+      document.getElementById('pote1Counter').innerText = `${donePote1}/${totalPote1}`;
+      p1List.innerHTML = appState.pote1.map(item => `
+        <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-white/90 border border-y2k-border group">
+          <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+            <input type="checkbox" class="clean-checkbox mt-0.5" ${item.done ? 'checked' : ''} onchange="togglePote1('${item.id}')" />
+            <div class="text-xs">
+              <span class="font-semibold block ${item.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'}">${item.title}</span>
+              <span class="font-mono text-[10px] text-y2k-muted">${item.meta}</span>
+            </div>
+          </label>
+          <button onclick="removePote1Item('${item.id}')" class="opacity-0 group-hover:opacity-100 text-xs text-y2k-muted hover:text-rose-600 px-1 transition">×</button>
+        </div>
+      `).join('');
+
+      // Pote 3: Estacionamento
+      const pkList = document.getElementById('parkingLotList');
+      document.getElementById('parkingCount').innerText = `${appState.parkingLot.length} itens`;
+      pkList.innerHTML = appState.parkingLot.map(pk => `
+        <div class="p-2.5 rounded-xl bg-white/90 border border-y2k-border flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-medium text-y2k-ink truncate">${pk.text}</p>
+            <span class="font-mono text-[10px] text-y2k-muted">${pk.tag}</span>
+          </div>
+          <button onclick="removeParkingItem('${pk.id}')" class="text-xs text-y2k-muted hover:text-rose-600 px-1.5 font-mono">×</button>
+        </div>
+      `).join('');
+
+      renderUnifiedFeed();
+    }
+
+    function renderUnifiedFeed() {
+      const feed = [];
+
+      appState.pote1.forEach(p => {
+        feed.push({
+          tag: 'Acadêmico',
+          badgeStyle: 'bg-y2k-cyanSoft border-y2k-cyan/70',
+          title: p.title,
+          sub: p.meta,
+          done: p.done,
+          toggle: () => togglePote1(p.id)
+        });
+      });
+
+      appState.subjects.slice(0, 2).forEach(s => {
+        feed.push({
+          tag: 'Acadêmico',
+          badgeStyle: 'bg-y2k-cyanSoft border-y2k-cyan/70',
+          title: `${s.name} (${s.exam})`,
+          sub: s.priority,
+          done: s.done,
+          toggle: () => toggleSubject(s.id)
+        });
+      });
+
+      appState.workTasks.slice(0, 6).forEach(w => {
+        feed.push({
+          tag: 'Trabalho',
+          badgeStyle: 'bg-y2k-lilacSoft border-y2k-lilac/70',
+          title: w.title,
+          sub: `Prazo: ${w.date} • ${w.category}`,
+          done: w.status === 'completed',
+          toggle: () => quickCompleteWorkTask(w.id)
+        });
+      });
+
+      appState.parkingLot.forEach(pk => {
+        feed.push({
+          tag: 'Pessoal',
+          badgeStyle: 'bg-y2k-pinkSoft border-y2k-pink/70',
+          title: pk.text,
+          sub: `Estacionamento • ${pk.tag}`,
+          done: false,
+          toggle: () => removeParkingItem(pk.id)
+        });
+      });
+
+      const filtered = hubFeedFilter === 'Todas' ? feed : feed.filter(f => f.tag === hubFeedFilter);
+      window._hubFeedSnapshot = filtered;
+
+      const container = document.getElementById('unifiedFeedList');
+      container.innerHTML = filtered.map((item, idx) => `
+        <div class="p-3 rounded-xl bg-white/90 border border-y2k-border flex items-start justify-between gap-2.5 hover:shadow-xs transition">
+          <div class="min-w-0">
+            <span class="inline-block font-mono text-[10px] px-2 py-0.2 rounded-full border ${item.badgeStyle} text-y2k-ink mb-1">
+              ${item.tag}
+            </span>
+            <p class="text-xs font-semibold ${item.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'} leading-snug">${item.title}</p>
+            <span class="font-mono text-[10px] text-y2k-muted block mt-0.5">${item.sub}</span>
+          </div>
+          <input type="checkbox" class="clean-checkbox mt-1" ${item.done ? 'checked' : ''} onchange="window._hubFeedSnapshot[${idx}].toggle()" />
+        </div>
+      `).join('');
+    }
+
+    function togglePote1(id) {
+      const item = appState.pote1.find(i => i.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+      }
+    }
+
+    function addPote1Item() {
+      const input = document.getElementById('newPote1Input');
+      const val = input.value.trim();
+      if (!val) return;
+      if (appState.pote1.length >= 3) {
+        showToast('Regra do Pote 1: Máximo 3 ações ativas! Conclua ou estacione antes.');
+        return;
+      }
+      appState.pote1.push({ id: 'p1-' + Date.now(), title: val, meta: 'Adicionado hoje', done: false });
+      input.value = '';
+      saveState();
+      showToast('Adicionado ao Pote 1! 🍯');
+    }
+
+    function removePote1Item(id) {
+      appState.pote1 = appState.pote1.filter(i => i.id !== id);
+      saveState();
+    }
+
+    function addParkingItem() {
+      const input = document.getElementById('newParkingInput');
+      const val = input.value.trim();
+      if (!val) return;
+      appState.parkingLot.push({ id: 'pk-' + Date.now(), text: val, tag: 'Estacionado' });
+      input.value = '';
+      saveState();
+      showToast('Ideia adicionada ao Estacionamento! 🅿️');
+    }
+
+    function removeParkingItem(id) {
+      appState.parkingLot = appState.parkingLot.filter(i => i.id !== id);
+      saveState();
+    }
+
+    // ==================== TAB 2: VERTENTE ACADÊMICA ====================
+    function renderAcademicTab() {
+      const subGrid = document.getElementById('subjectsGrid');
+      subGrid.innerHTML = appState.subjects.map(sub => `
+        <label class="p-3.5 rounded-xl bg-white/90 border-[1.5px] ${sub.done ? 'border-emerald-200 bg-emerald-50/20' : 'border-y2k-border'} flex items-start gap-2.5 cursor-pointer hover:border-y2k-ink/30 transition">
+          <input type="checkbox" class="clean-checkbox mt-0.5" ${sub.done ? 'checked' : ''} onchange="toggleSubject('${sub.id}')" />
+          <div class="text-xs flex-1">
+            <div class="flex items-center justify-between gap-1 flex-wrap mb-1">
+              <span class="font-mono text-[10px] px-2 py-0.2 rounded-full bg-y2k-lilacSoft border border-y2k-border text-y2k-ink font-semibold">${sub.exam}</span>
+              <span class="font-mono text-[10px] text-y2k-muted">${sub.priority}</span>
+            </div>
+            <strong class="block font-display text-sm ${sub.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'} mb-0.5">${sub.name}</strong>
+            <span class="text-[11px] text-y2k-muted leading-snug block">${sub.note}</span>
+          </div>
+        </label>
+      `).join('');
+
+      const ritList = document.getElementById('weeklyRitualList');
+      ritList.innerHTML = appState.weeklyRitual.map(r => `
+        <label class="p-3 rounded-xl bg-white/90 border border-y2k-border flex items-start gap-2.5 cursor-pointer hover:bg-y2k-pinkSoft/30 transition">
+          <input type="checkbox" class="clean-checkbox mt-0.5" ${r.done ? 'checked' : ''} onchange="toggleRitualStep('${r.id}')" />
+          <div class="text-xs flex-1">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-y2k-pinkSoft border border-y2k-pink/60 font-bold text-y2k-ink">${r.step}</span>
+              <strong class="font-display ${r.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'}">${r.title}</strong>
+            </div>
+            <p class="text-[11px] text-y2k-muted">${r.desc}</p>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function toggleSubject(id) {
+      const s = appState.subjects.find(item => item.id === id);
+      if (s) {
+        s.done = !s.done;
+        saveState();
+      }
+    }
+
+    function toggleRitualStep(id) {
+      const r = appState.weeklyRitual.find(item => item.id === id);
+      if (r) {
+        r.done = !r.done;
+        saveState();
+      }
+    }
+
+    function resetWeeklyRitual() {
+      appState.weeklyRitual.forEach(r => r.done = false);
+      saveState();
+      showToast('Ritual semanal pronto para a próxima semana!');
+    }
+
+    // ==================== TAB 3: VERTENTE TRABALHO ====================
+    function switchWorkSubtab(sub) {
+      activeWorkSubtab = sub;
+      ['schedule', 'kanban', 'vault'].forEach(s => {
+        const view = document.getElementById(`workView-${s}`);
+        const btn = document.getElementById(`workSub-${s}`);
+        if (s === sub) {
+          view.classList.remove('hidden');
+          btn.className = "work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-y2k-ink text-white transition";
+        } else {
+          view.classList.add('hidden');
+          btn.className = "work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-medium bg-white border-[1.5px] border-y2k-border text-y2k-muted hover:text-y2k-ink transition";
+        }
+      });
+      renderWorkTab();
+    }
+
+    function setWorkStatusFilter(st) {
+      workStatusFilter = st;
+      const mapLabel = { 'all': 'Todas', 'pending': 'Pendentes', 'in-progress': 'Em Andamento', 'completed': 'Concluídas' };
+      document.querySelectorAll('.work-status-pill').forEach(btn => {
+        if (btn.innerText === mapLabel[st]) {
+          btn.className = "work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-y2k-lilacSoft border border-y2k-lilac text-y2k-ink";
+        } else {
+          btn.className = "work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink";
+        }
+      });
+      renderWorkTab();
+    }
+
+    function setWorkDateFilter(dateVal) {
+      workDateFilter = dateVal;
+      document.querySelectorAll('.work-date-pill').forEach(btn => {
+        const lbl = btn.innerText.replace('Dia ', '').toLowerCase();
+        if ((dateVal === 'all' && lbl === 'todos') || lbl === dateVal.toLowerCase()) {
+          btn.className = "work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs font-semibold bg-y2k-ink text-white shrink-0";
+        } else {
+          btn.className = "work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0";
+        }
+      });
+      renderWorkSchedule();
+    }
+
+    function getFilteredWorkTasks() {
+      return appState.workTasks.filter(t => {
+        if (workStatusFilter !== 'all' && t.status !== workStatusFilter) return false;
+        if (workDateFilter !== 'all' && !t.date.toLowerCase().includes(workDateFilter.toLowerCase())) return false;
+        return true;
+      });
+    }
+
+    function renderWorkTab() {
+      if (activeWorkSubtab === 'schedule') renderWorkSchedule();
+      if (activeWorkSubtab === 'kanban') renderWorkKanban();
+      if (activeWorkSubtab === 'vault') renderVaultTable(document.getElementById('vaultSearchInput')?.value || '');
+    }
+
+    function formatCnpjWithCopy(text) {
+      return text.replace(/(\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})/g, (match) => {
+        return `<button type="button" onclick="event.preventDefault(); copyText('${match}', 'CNPJ ${match} copiado!')" class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-y2k-lilacSoft hover:bg-y2k-lilac/50 border border-y2k-border text-y2k-ink inline-flex items-center gap-1" title="Copiar CNPJ">${match} ❐</button>`;
+      });
+    }
+
+    function renderWorkSchedule() {
+      const grid = document.getElementById('workScheduleGrid');
+      const filtered = getFilteredWorkTasks();
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-xs text-y2k-muted">Nenhuma tarefa contábil encontrada para esse filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(task => {
+        const totalSubs = task.subitems.length;
+        const doneSubs = task.subitems.filter(s => s.done).length;
+        const pct = totalSubs > 0 ? Math.round((doneSubs / totalSubs) * 100) : 0;
+
+        const statusBadge = task.status === 'completed'
+          ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">✓ CONCLUÍDA</span>`
+          : task.status === 'in-progress'
+            ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan text-y2k-ink">EM ANDAMENTO</span>`
+            : `<span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60 text-y2k-ink">PENDENTE</span>`;
+
+        return `
+          <div class="glass-card rounded-2xl p-4 shadow-retro flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-y2k-ink text-white">
+                    Prazo: ${task.date}
+                  </span>
+                  <span class="font-mono text-[10px] text-y2k-muted">${task.category}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick="openEditWorkTask('${task.id}')" title="Editar" class="p-1 rounded-lg text-y2k-muted hover:text-y2k-ink hover:bg-y2k-lilacSoft transition font-mono text-xs">✎</button>
+                  <button onclick="promptDeleteWorkTask('${task.id}')" title="Excluir" class="p-1 rounded-lg text-y2k-muted hover:text-rose-600 hover:bg-rose-50 transition font-mono text-xs">×</button>
+                </div>
+              </div>
+
+              <h4 class="font-display font-bold text-sm text-y2k-ink mb-1">${task.title}</h4>
+              ${task.notes ? `<p class="text-[11px] text-y2k-muted mb-3">${task.notes}</p>` : ''}
+
+              <div class="mb-3">
+                <div class="flex justify-between font-mono text-[10px] text-y2k-muted mb-1">
+                  <span>Progresso empresas</span>
+                  <span>${doneSubs}/${totalSubs} (${pct}%)</span>
+                </div>
+                <div class="w-full h-1.5 bg-y2k-lilacSoft rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-y2k-lilac to-y2k-cyan h-full transition-all" style="width: ${pct}%"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1 border-t border-y2k-border pt-2.5 mb-3">
+                ${task.subitems.map((sub, idx) => `
+                  <label class="flex items-start gap-2 p-1 rounded-lg hover:bg-y2k-lilacSoft/40 cursor-pointer text-xs">
+                    <input type="checkbox" class="clean-checkbox mt-0.5" ${sub.done ? 'checked' : ''} onchange="toggleWorkSubitem('${task.id}', ${idx})" />
+                    <span class="${sub.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'} leading-snug">
+                      ${formatCnpjWithCopy(sub.text)}
+                    </span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-y2k-border flex items-center justify-between">
+              ${statusBadge}
+              <button onclick="quickCompleteWorkTask('${task.id}')" class="font-display font-semibold text-[11px] px-2.5 py-1 rounded-lg bg-y2k-lilacSoft hover:bg-y2k-lilac/40 border border-y2k-border text-y2k-ink transition">
+                ${task.status === 'completed' ? 'Reabrir' : 'Concluir Tudo'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleWorkSubitem(taskId, subIdx) {
+      const task = appState.workTasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.subitems[subIdx].done = !task.subitems[subIdx].done;
+
+      const allDone = task.subitems.every(s => s.done);
+      const someDone = task.subitems.some(s => s.done);
+      task.status = allDone ? 'completed' : someDone ? 'in-progress' : 'pending';
+      saveState();
+    }
+
+    function quickCompleteWorkTask(taskId) {
+      const task = appState.workTasks.find(t => t.id === taskId);
+      if (!task) return;
+      const targetCompleted = task.status !== 'completed';
+      task.status = targetCompleted ? 'completed' : 'pending';
+      task.subitems.forEach(s => s.done = targetCompleted);
+      saveState();
+      showToast(targetCompleted ? `Tarefa "${task.title}" concluída! ✦` : 'Tarefa reaberta.');
+    }
+
+    function renderWorkKanban() {
+      ['pending', 'in-progress', 'completed'].forEach(status => {
+        const items = appState.workTasks.filter(t => t.status === status && (workStatusFilter === 'all' || t.status === workStatusFilter));
+        document.getElementById(`kbCount-${status}`).innerText = items.length;
+        const container = document.getElementById(`kbCol-${status}`);
+
+        if (items.length === 0) {
+          container.innerHTML = `<div class="p-6 text-center font-mono text-[11px] text-y2k-muted border border-dashed border-y2k-border rounded-xl">Vazio</div>`;
+          return;
+        }
+
+        container.innerHTML = items.map(task => {
+          const doneSubs = task.subitems.filter(s => s.done).length;
+          return `
+            <div class="p-3.5 rounded-xl bg-white/95 border-[1.5px] border-y2k-border shadow-xs space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-y2k-lilacSoft text-y2k-ink font-semibold">Prazo: ${task.date}</span>
+                <span class="font-mono text-[10px] text-y2k-muted">${doneSubs}/${task.subitems.length}</span>
+              </div>
+              <h4 class="font-display font-bold text-xs text-y2k-ink">${task.title}</h4>
+              <p class="text-[11px] text-y2k-muted line-clamp-1">${task.notes}</p>
+              <div class="pt-2 border-t border-y2k-border flex items-center justify-between gap-1">
+                ${status !== 'pending' ? `<button onclick="moveKanbanTask('${task.id}', 'pending')" class="font-mono text-[10px] px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-y2k-ink">← Pendente</button>` : '<span></span>'}
+                ${status === 'pending' ? `<button onclick="moveKanbanTask('${task.id}', 'in-progress')" class="font-mono text-[10px] px-2 py-1 rounded bg-y2k-cyanSoft hover:bg-y2k-cyan/40 border border-y2k-cyan text-y2k-ink">Iniciar →</button>` : ''}
+                ${status !== 'completed' ? `<button onclick="moveKanbanTask('${task.id}', 'completed')" class="font-mono text-[10px] px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700">Concluir ✓</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      });
+    }
+
+    function moveKanbanTask(taskId, newStatus) {
+      const task = appState.workTasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.status = newStatus;
+      if (newStatus === 'completed') task.subitems.forEach(s => s.done = true);
+      saveState();
+    }
+
+    function renderVaultTable(query = '') {
+      const tbody = document.getElementById('vaultTableBody');
+      const q = query.trim().toLowerCase();
+      const filtered = appState.vaultClients.filter(c => {
+        if (!q) return true;
+        return c.name.toLowerCase().includes(q) || c.cnpj.toLowerCase().includes(q) || c.cpf.toLowerCase().includes(q) || c.obs.toLowerCase().includes(q);
+      });
+
+      tbody.innerHTML = filtered.map((c, idx) => {
+        const isRevealed = !!revealedPasswords[idx];
+        const hasPass = c.pass && c.pass !== '—';
+        return `
+          <tr class="hover:bg-y2k-lilacSoft/35 transition">
+            <td class="py-3 px-3 font-semibold text-y2k-ink">${c.name}</td>
+            <td class="py-3 px-3 font-mono">
+              ${c.cnpj !== '—' ? `<button onclick="copyText('${c.cnpj}', 'CNPJ copiado!')" class="px-2 py-0.5 rounded bg-white border border-y2k-border hover:border-y2k-ink/40 text-y2k-ink">${c.cnpj} ❐</button>` : '<span class="text-y2k-muted">—</span>'}
+            </td>
+            <td class="py-3 px-3 font-mono">
+              ${c.cpf !== '—' ? `<button onclick="copyText('${c.cpf}', 'CPF/Login copiado!')" class="px-2 py-0.5 rounded bg-white border border-y2k-border hover:border-y2k-ink/40 text-y2k-ink">${c.cpf} ❐</button>` : '<span class="text-y2k-muted">—</span>'}
+            </td>
+            <td class="py-3 px-3 font-mono">
+              ${c.code !== '—' ? `<button onclick="copyText('${c.code}', 'Código copiado!')" class="hover:underline text-y2k-ink">${c.code} ❐</button>` : '<span class="text-y2k-muted">—</span>'}
+            </td>
+            <td class="py-3 px-3 font-mono">
+              ${hasPass ? `
+                <div class="inline-flex items-center gap-1.5 bg-white px-2 py-1 rounded-lg border border-y2k-border">
+                  <span class="text-y2k-ink font-semibold">${isRevealed ? c.pass : '••••••••'}</span>
+                  <button onclick="toggleRevealPassword(${idx})" title="Mostrar/Ocultar" class="text-y2k-muted hover:text-y2k-ink">
+                    ${isRevealed ? '🙈' : '👁️'}
+                  </button>
+                  <button onclick="copyText('${c.pass}', 'Senha copiada!')" title="Copiar Senha" class="text-y2k-muted hover:text-y2k-ink font-bold">
+                    ❐
+                  </button>
+                </div>
+              ` : '<span class="text-y2k-muted">—</span>'}
+            </td>
+            <td class="py-3 px-3 text-y2k-muted">${c.obs}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleRevealPassword(idx) {
+      revealedPasswords[idx] = !revealedPasswords[idx];
+      renderVaultTable(document.getElementById('vaultSearchInput')?.value || '');
+    }
+
+    // ==================== TAB 4: MAPA DE VISÃO 2027 ====================
+    function renderVision2027() {
+      const pillarsGrid = document.getElementById('visionPillarsGrid');
+      let totalGoals = 0;
+      let doneGoals = 0;
+
+      pillarsGrid.innerHTML = appState.vision2027.pillars.map(pil => {
+        totalGoals += pil.goals.length;
+        doneGoals += pil.goals.filter(g => g.done).length;
+
+        const tagStyle = pil.color === 'pink'
+          ? 'bg-y2k-pinkSoft border-y2k-pink/60'
+          : pil.color === 'cyan'
+            ? 'bg-y2k-cyanSoft border-y2k-cyan/60'
+            : 'bg-y2k-lilacSoft border-y2k-lilac/60';
+
+        return `
+          <div class="glass-card rounded-2xl p-4 shadow-retro flex flex-col justify-between">
+            <div>
+              <span class="inline-block font-mono text-[10px] px-2.5 py-0.5 rounded-full border ${tagStyle} text-y2k-ink mb-2">
+                ${pil.tag}
+              </span>
+              <h3 class="font-display font-bold text-base text-y2k-ink mb-3">${pil.title}</h3>
+              <div class="space-y-2 mb-3">
+                ${pil.goals.map(g => `
+                  <label class="flex items-start gap-2 p-2 rounded-xl bg-white/90 border border-y2k-border hover:border-y2k-ink/30 cursor-pointer text-xs">
+                    <input type="checkbox" class="clean-checkbox mt-0.5" ${g.done ? 'checked' : ''} onchange="toggleVisionGoal('${pil.id}', '${g.id}')" />
+                    <span class="${g.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'} leading-snug">${g.text}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+            <div class="flex gap-1 pt-2 border-t border-y2k-border">
+              <input type="text" id="goalInput-${pil.id}" placeholder="Adicionar meta 2027..." onkeypress="if(event.key==='Enter') addPillarGoal('${pil.id}')" class="w-full px-2.5 py-1 rounded-lg bg-white border border-y2k-border text-[11px] focus:outline-none" />
+              <button onclick="addPillarGoal('${pil.id}')" class="px-2.5 py-1 rounded-lg bg-y2k-lilacSoft border border-y2k-border text-xs font-bold text-y2k-ink">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('visionProgressBadge').innerText = `${doneGoals}/${totalGoals} metas`;
+      renderRoadmapScale();
+    }
+
+    function toggleVisionGoal(pillarId, goalId) {
+      const pil = appState.vision2027.pillars.find(p => p.id === pillarId);
+      if (!pil) return;
+      const goal = pil.goals.find(g => g.id === goalId);
+      if (goal) {
+        goal.done = !goal.done;
+        saveState();
+      }
+    }
+
+    function addPillarGoal(pillarId) {
+      const input = document.getElementById(`goalInput-${pillarId}`);
+      const val = input.value.trim();
+      if (!val) return;
+      const pil = appState.vision2027.pillars.find(p => p.id === pillarId);
+      if (pil) {
+        pil.goals.push({ id: 'g-' + Date.now(), text: val, done: false });
+        input.value = '';
+        saveState();
+        showToast('Meta adicionada ao Mapa de Visão 2027! 🚀');
+      }
+    }
+
+    function switchRoadmapScale(scale) {
+      activeRoadmapScale = scale;
+      ['semesters', 'quarters', 'months'].forEach(s => {
+        const btn = document.getElementById(`rmScale-${s}`);
+        if (s === scale) {
+          btn.className = "rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-semibold bg-white text-y2k-ink shadow-xs";
+        } else {
+          btn.className = "rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-medium text-y2k-muted hover:text-y2k-ink";
+        }
+      });
+      renderRoadmapScale();
+    }
+
+    function renderRoadmapScale() {
+      const grid = document.getElementById('roadmapContentGrid');
+      const blocks = appState.vision2027.roadmap[activeRoadmapScale] || [];
+      grid.className = activeRoadmapScale === 'months'
+        ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5'
+        : 'grid grid-cols-1 md:grid-cols-2 gap-4';
+
+      grid.innerHTML = blocks.map((blk, bIdx) => `
+        <div class="p-4 rounded-2xl bg-white/90 border-[1.5px] border-y2k-border flex flex-col justify-between space-y-2.5">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-display font-bold text-sm text-y2k-ink">${blk.period}</h4>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/60 text-y2k-ink">${blk.badge}</span>
+            </div>
+            <div class="space-y-1.5">
+              ${blk.items.map((it, iIdx) => `
+                <label class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-y2k-lilacSoft/40 cursor-pointer text-xs">
+                  <input type="checkbox" class="clean-checkbox mt-0.5" ${it.done ? 'checked' : ''} onchange="toggleRoadmapItem('${activeRoadmapScale}', ${bIdx}, ${iIdx})" />
+                  <span class="${it.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'}">${it.text}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div class="flex gap-1 pt-2 border-t border-y2k-border">
+            <input type="text" id="rmInput-${activeRoadmapScale}-${bIdx}" placeholder="Nova meta neste período..." onkeypress="if(event.key==='Enter') addRoadmapItem('${activeRoadmapScale}', ${bIdx})" class="w-full px-2.5 py-1 rounded-lg bg-white border border-y2k-border text-[11px] focus:outline-none" />
+            <button onclick="addRoadmapItem('${activeRoadmapScale}', ${bIdx})" class="px-2 py-1 rounded-lg bg-y2k-lilacSoft border border-y2k-border text-xs font-bold text-y2k-ink">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleRoadmapItem(scale, bIdx, iIdx) {
+      const item = appState.vision2027.roadmap[scale]?.[bIdx]?.items?.[iIdx];
+      if (item) {
+        item.done = !item.done;
+        saveState();
+      }
+    }
+
+    function addRoadmapItem(scale, bIdx) {
+      const input = document.getElementById(`rmInput-${scale}-${bIdx}`);
+      const val = input.value.trim();
+      if (!val) return;
+      appState.vision2027.roadmap[scale][bIdx].items.push({ id: 'rm-' + Date.now(), text: val, done: false });
+      input.value = '';
+      saveState();
+      showToast('Meta adicionada ao período! ✦');
+    }
+
+    // ==================== GLOBAL SEARCH & MODALS ====================
+    function handleGlobalSearch(val) {
+      const q = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const banner = document.getElementById('searchResultsBanner');
+      const grid = document.getElementById('globalSearchGrid');
+
+      if (!q) {
+        clearBtn.classList.add('hidden');
+        banner.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      banner.classList.remove('hidden');
+      document.getElementById('searchQueryLabel').innerText = `Resultados para "${val}"`;
+
+      const matches = [];
+      appState.pote1.forEach(p => { if (p.title.toLowerCase().includes(q)) matches.push({ area: 'Pote 1', title: p.title, sub: p.meta }); });
+      appState.subjects.forEach(s => { if (s.name.toLowerCase().includes(q)) matches.push({ area: 'Acadêmico', title: s.name, sub: s.exam }); });
+      appState.workTasks.forEach(w => {
+        const hitSub = w.subitems.some(s => s.text.toLowerCase().includes(q));
+        if (w.title.toLowerCase().includes(q) || w.category.toLowerCase().includes(q) || hitSub) {
+          matches.push({ area: `Fiscal • Dia ${w.date}`, title: w.title, sub: w.notes });
+        }
+      });
+      appState.vaultClients.forEach(c => {
+        if (c.name.toLowerCase().includes(q) || c.cnpj.includes(q)) {
+          matches.push({ area: 'Cofre Cliente', title: c.name, sub: `${c.cnpj} • ${c.obs}` });
+        }
+      });
+      appState.vision2027.pillars.forEach(pil => {
+        pil.goals.forEach(g => {
+          if (g.text.toLowerCase().includes(q)) matches.push({ area: `Visão 2027 • ${pil.title}`, title: g.text, sub: pil.tag });
+        });
+      });
+
+      grid.innerHTML = matches.length === 0
+        ? `<p class="text-xs text-y2k-muted col-span-full">Nenhum registro encontrado para "${val}".</p>`
+        : matches.slice(0, 6).map(m => `
+            <div class="p-3 rounded-xl bg-white border border-y2k-border">
+              <span class="font-mono text-[10px] text-y2k-muted block">${m.area}</span>
+              <p class="text-xs font-bold text-y2k-ink truncate">${m.title}</p>
+              <span class="text-[11px] text-y2k-muted truncate block">${m.sub}</span>
+            </div>
+          `).join('');
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('searchResultsBanner').classList.add('hidden');
+    }
+
+    function openNewDemandModal() {
+      document.getElementById('demandModalTitle').innerText = 'Nova Demanda';
+      document.getElementById('editWorkTaskId').value = '';
+      document.getElementById('demandAreaWrapper').classList.remove('hidden');
+      document.getElementById('demandTitle').value = '';
+      document.getElementById('demandDeadline').value = '';
+      document.getElementById('demandCategory').value = '';
+      document.getElementById('demandSubitems').value = '';
+      document.getElementById('demandNotes').value = '';
+      document.getElementById('demandModal').classList.remove('hidden');
+    }
+
+    function openEditWorkTask(taskId) {
+      const task = appState.workTasks.find(t => t.id === taskId);
+      if (!task) return;
+      document.getElementById('demandModalTitle').innerText = 'Editar Tarefa Fiscal';
+      document.getElementById('editWorkTaskId').value = task.id;
+      document.getElementById('demandAreaWrapper').classList.add('hidden');
+      document.getElementById('demandTitle').value = task.title;
+      document.getElementById('demandDeadline').value = task.date;
+      document.getElementById('demandCategory').value = task.category;
+      document.getElementById('demandSubitems').value = task.subitems.map(s => s.text).join('\n');
+      document.getElementById('demandNotes').value = task.notes || '';
+      document.getElementById('demandModal').classList.remove('hidden');
+    }
+
+    function closeDemandModal() {
+      document.getElementById('demandModal').classList.add('hidden');
+    }
+
+    function handleSaveDemand(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editWorkTaskId').value;
+      const area = document.getElementById('demandArea').value;
+      const title = document.getElementById('demandTitle').value.trim();
+      const deadline = document.getElementById('demandDeadline').value.trim();
+      const category = document.getElementById('demandCategory').value.trim() || area;
+      const notes = document.getElementById('demandNotes').value.trim();
+      const rawSubs = document.getElementById('demandSubitems').value
+        .split('\n')
+        .map(l => l.trim().replace(/^[•\-\*]\s*/, ''))
+        .filter(Boolean);
+
+      if (editId) {
+        const task = appState.workTasks.find(t => t.id === editId);
+        if (task) {
+          task.title = title;
+          task.date = deadline;
+          task.category = category;
+          task.notes = notes;
+          task.subitems = (rawSubs.length ? rawSubs : [title]).map(txt => {
+            const existing = task.subitems.find(s => s.text === txt);
+            return existing ? existing : { text: txt, done: false };
+          });
+        }
+        closeDemandModal();
+        saveState();
+        showToast('Tarefa atualizada! ✦');
+        return;
+      }
+
+      if (area === 'Trabalho') {
+        appState.workTasks.unshift({
+          id: 'wt-' + Date.now(),
+          title,
+          date: deadline,
+          category,
+          status: 'pending',
+          notes,
+          subitems: (rawSubs.length ? rawSubs : [title]).map(txt => ({ text: txt, done: false }))
+        });
+      } else if (area === 'Acadêmico') {
+        if (appState.pote1.length < 3) {
+          appState.pote1.push({ id: 'p1-' + Date.now(), title, meta: `${deadline} • ${category}`, done: false });
+        } else {
+          appState.parkingLot.unshift({ id: 'pk-' + Date.now(), text: `${title} (${deadline})`, tag: category });
+        }
+      } else {
+        appState.parkingLot.unshift({ id: 'pk-' + Date.now(), text: `${title} (${deadline})`, tag: category });
+      }
+
+      closeDemandModal();
+      saveState();
+      showToast(`Demanda adicionada em ${area}! ✦`);
+    }
+
+    function promptDeleteWorkTask(taskId) {
+      document.getElementById('confirmModalIcon').innerText = '🗑️';
+      document.getElementById('confirmModalTitle').innerText = 'Excluir Tarefa?';
+      document.getElementById('confirmModalDesc').innerText = 'Esta tarefa será removida permanentemente do cronograma.';
+      document.getElementById('confirmModal').classList.remove('hidden');
+      document.getElementById('confirmModalActionBtn').onclick = () => {
+        appState.workTasks = appState.workTasks.filter(t => t.id !== taskId);
+        closeConfirmModal();
+        saveState();
+        showToast('Tarefa removida.');
+      };
+    }
+
+    function openResetModal() {
+      document.getElementById('confirmModalIcon').innerText = '↺';
+      document.getElementById('confirmModalTitle').innerText = 'Restaurar Dados Iniciais?';
+      document.getElementById('confirmModalDesc').innerText = 'Isso limpará alterações locais e restaurará o estado inicial do worK.space.';
+      document.getElementById('confirmModal').classList.remove('hidden');
+      document.getElementById('confirmModalActionBtn').onclick = () => {
+        localStorage.removeItem(STORAGE_KEY);
+        appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        appState.user.loggedIn = true;
+        closeConfirmModal();
+        saveState();
+        showToast('Dados iniciais restaurados! ↺');
+      };
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    // ==================== UTILITIES ====================
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg || 'Copiado!');
+      } catch (e) {
+        showToast('Não foi possível copiar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').innerText = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    function refreshAllUI() {
+      renderHubCentral();
+      renderAcademicTab();
+      renderWorkTab();
+      renderVision2027();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateTimerDisplay();
+      if (appState.user && appState.user.loggedIn) {
+        enterWorkspaceUI();
+      } else {
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('appShell').classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+
+</html>
