@@ -46,6 +46,31 @@ function unwrap<T>(res: ActionResult<T>): T {
   return res.data;
 }
 
+const LOCAL_PROFILE_PREFIX = 'worKspace:profile:';
+
+function readLocalProfile(userId: string): Partial<UserProfile> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = localStorage.getItem(LOCAL_PROFILE_PREFIX + userId);
+    return raw ? (JSON.parse(raw) as Partial<UserProfile>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeLocalProfile(userId: string, patch: Partial<UserProfile>) {
+  if (typeof window === 'undefined') return;
+  try {
+    const prev = readLocalProfile(userId);
+    localStorage.setItem(
+      LOCAL_PROFILE_PREFIX + userId,
+      JSON.stringify({ ...prev, ...patch })
+    );
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
 export function createSupabaseRepository(): WorkspaceRepository {
   const supabase = createClient();
   let cachedUserId: string | null = null;
@@ -88,17 +113,50 @@ export function createSupabaseRepository(): WorkspaceRepository {
           listVaultEntries(),
         ]);
 
-      const raw = profileRes.data;
+      const localCached = readLocalProfile(userId);
+      const raw = profileRes.error ? null : profileRes.data;
+
+      // Fallback query if new columns (username/theme/avatar) were not migrated yet
+      let basicProfile: { full_name?: string | null; email?: string | null } | null = null;
+      if (profileRes.error) {
+        const basic = await supabase
+          .from('profiles')
+          .select('full_name, email')
+          .eq('id', userId)
+          .maybeSingle();
+        basicProfile = basic.data;
+      }
+
+      const resolvedTheme =
+        (raw?.theme as ThemeMode | undefined) ??
+        localCached.theme ??
+        'light';
+
       const profile: UserProfile = {
-        full_name: raw?.full_name || fallbackUser.name,
-        email: raw?.email || fallbackUser.email,
-        username: raw?.username ?? '',
-        avatar: (raw?.avatar as AvatarStyle) || 'initials',
-        theme: (raw?.theme as ThemeMode) === 'dark' ? 'dark' : 'light',
+        full_name:
+          raw?.full_name ||
+          basicProfile?.full_name ||
+          localCached.full_name ||
+          fallbackUser.name,
+        email: raw?.email || basicProfile?.email || fallbackUser.email,
+        username: raw?.username ?? localCached.username ?? '',
+        avatar:
+          (raw?.avatar as AvatarStyle | undefined) ??
+          localCached.avatar ??
+          'initials',
+        theme: resolvedTheme === 'dark' ? 'dark' : 'light',
         default_focus_minutes:
-          typeof raw?.default_focus_minutes === 'number' ? raw.default_focus_minutes : 30,
+          typeof raw?.default_focus_minutes === 'number'
+            ? raw.default_focus_minutes
+            : typeof localCached.default_focus_minutes === 'number'
+              ? localCached.default_focus_minutes
+              : 30,
         total_focused_minutes:
-          typeof raw?.total_focused_minutes === 'number' ? raw.total_focused_minutes : 0,
+          typeof raw?.total_focused_minutes === 'number'
+            ? raw.total_focused_minutes
+            : typeof localCached.total_focused_minutes === 'number'
+              ? localCached.total_focused_minutes
+              : 0,
       };
 
       return {
@@ -115,22 +173,60 @@ export function createSupabaseRepository(): WorkspaceRepository {
 
     async saveProfile(patch) {
       const userId = await getUserId();
+
+      const sanitized: Partial<UserProfile> = {};
       const cleanPatch: Record<string, unknown> = { id: userId };
-      if (patch.full_name !== undefined) cleanPatch.full_name = patch.full_name.trim();
-      if (patch.username !== undefined) {
-        cleanPatch.username = patch.username.trim().replace(/^@+/, '') || null;
+
+      if (patch.full_name !== undefined) {
+        sanitized.full_name = patch.full_name.trim();
+        cleanPatch.full_name = sanitized.full_name;
       }
-      if (patch.avatar !== undefined) cleanPatch.avatar = patch.avatar;
-      if (patch.theme !== undefined) cleanPatch.theme = patch.theme;
+      if (patch.username !== undefined) {
+        const u = patch.username.trim().replace(/^@+/, '');
+        sanitized.username = u;
+        cleanPatch.username = u || null;
+      }
+      if (patch.avatar !== undefined) {
+        sanitized.avatar = patch.avatar;
+        cleanPatch.avatar = patch.avatar;
+      }
+      if (patch.theme !== undefined) {
+        sanitized.theme = patch.theme;
+        cleanPatch.theme = patch.theme;
+      }
       if (patch.default_focus_minutes !== undefined) {
-        cleanPatch.default_focus_minutes = Math.min(120, Math.max(15, Math.round(patch.default_focus_minutes)));
+        const clamped = Math.min(120, Math.max(15, Math.round(patch.default_focus_minutes)));
+        sanitized.default_focus_minutes = clamped;
+        cleanPatch.default_focus_minutes = clamped;
       }
       if (patch.total_focused_minutes !== undefined) {
-        cleanPatch.total_focused_minutes = Math.max(0, Math.round(patch.total_focused_minutes));
+        const total = Math.max(0, Math.round(patch.total_focused_minutes));
+        sanitized.total_focused_minutes = total;
+        cleanPatch.total_focused_minutes = total;
       }
 
+      // Always persist locally first so preferences and dark mode never blink/revert
+      writeLocalProfile(userId, sanitized);
+
       const { error } = await supabase.from('profiles').upsert(cleanPatch);
-      if (error) throw new Error(error.message);
+      if (error) {
+        const msg = error.message.toLowerCase();
+        const isSchemaDrift =
+          msg.includes('column') ||
+          msg.includes('schema cache') ||
+          msg.includes('permission denied');
+
+        if (isSchemaDrift) {
+          // Best-effort sync of full_name if available; keep local preferences active
+          if (sanitized.full_name) {
+            await supabase
+              .from('profiles')
+              .upsert({ id: userId, full_name: sanitized.full_name });
+          }
+          return;
+        }
+        throw new Error(error.message);
+      }
     },
 
     async upsert(table, rows) {

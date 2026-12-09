@@ -113,3 +113,103 @@ export function relativeDue(date: string, today: string): { label: string; tone:
   if (diff === -1) return { label: 'Atrasada há 1 dia', tone: 'overdue' };
   return { label: `Atrasada há ${-diff} dias`, tone: 'overdue' };
 }
+
+/**
+ * Calcula a data da Pascoa (algoritmo de Meeus/Jones/Butcher) para derivar
+ * feriados moveis nacionais (Carnaval, Sexta-Feira Santa, Corpus Christi).
+ */
+function easterDate(year: number): string {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${year}-${pad(month)}-${pad(day)}`;
+}
+
+/** Retorna o nome do feriado nacional brasileiro caso a data seja feriado. */
+export function getBrazilianHolidayName(iso: string): string | null {
+  const year = Number(iso.slice(0, 4));
+  const mmdd = iso.slice(5, 10);
+
+  const fixed: Record<string, string> = {
+    '01-01': 'Confraternizacao Universal',
+    '04-21': 'Tiradentes',
+    '05-01': 'Dia do Trabalho',
+    '09-07': 'Independencia do Brasil',
+    '10-12': 'Nossa Senhora Aparecida',
+    '11-02': 'Finados',
+    '11-15': 'Proclamacao da Republica',
+    '11-20': 'Dia da Consciencia Negra',
+    '12-25': 'Natal',
+  };
+  if (fixed[mmdd]) return fixed[mmdd];
+
+  const easter = easterDate(year);
+  if (iso === addDays(easter, -48) || iso === addDays(easter, -47)) return 'Carnaval';
+  if (iso === addDays(easter, -2)) return 'Sexta-Feira Santa';
+  if (iso === addDays(easter, 60)) return 'Corpus Christi';
+
+  return null;
+}
+
+export interface AdjustedWorkDate {
+  effectiveDate: string;
+  originalDate: string;
+  pulledForward: boolean;
+  reason: string | null;
+}
+
+/**
+ * Regra da vertente Trabalho: se a data cair em sabado, domingo, feriado nacional
+ * ou dia marcado pelo usuario como folga ("sem trabalho"), antecipa automaticamente
+ * para o dia util imediatamente anterior.
+ */
+export function adjustWorkDate(iso: string, offDays: Set<string>): AdjustedWorkDate {
+  let cursor = iso;
+  let firstReason: string | null = null;
+
+  for (let guard = 0; guard < 15; guard += 1) {
+    const wd = isoWeekday(cursor);
+    const holiday = getBrazilianHolidayName(cursor);
+    const isOff = offDays.has(cursor);
+
+    if (wd === 6) {
+      firstReason = firstReason ?? 'Sabado';
+      cursor = addDays(cursor, -1);
+      continue;
+    }
+    if (wd === 7) {
+      firstReason = firstReason ?? 'Domingo';
+      cursor = addDays(cursor, -1);
+      continue;
+    }
+    if (holiday) {
+      firstReason = firstReason ?? `Feriado (${holiday})`;
+      cursor = addDays(cursor, -1);
+      continue;
+    }
+    if (isOff) {
+      firstReason = firstReason ?? 'Dia de folga';
+      cursor = addDays(cursor, -1);
+      continue;
+    }
+    break;
+  }
+
+  return {
+    effectiveDate: cursor,
+    originalDate: iso,
+    pulledForward: cursor !== iso,
+    reason: firstReason,
+  };
+}

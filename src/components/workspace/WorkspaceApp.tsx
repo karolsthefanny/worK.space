@@ -32,6 +32,8 @@ import VisionPanel from './VisionPanel';
 import ProfilePanel from './ProfilePanel';
 import AvatarBadge from './AvatarBadge';
 import TaskModal from './TaskModal';
+import TaskDetailModal from './TaskDetailModal';
+import DayDetailModal from './DayDetailModal';
 import AnchorModal from './AnchorModal';
 import ImportModal from './ImportModal';
 import type { BoardDomain, RepositoryMode, ScheduleAnchor, Task } from '@/types/workspace';
@@ -101,6 +103,11 @@ function WorkspaceInner() {
   const [taskModal, setTaskModal] = useState<{ task: Task | null; defaults?: Partial<Task> } | null>(
     null
   );
+  const [detailTask, setDetailTask] = useState<{
+    taskId: string;
+    occurrenceDate: string | null;
+  } | null>(null);
+  const [detailDay, setDetailDay] = useState<string | null>(null);
   const [anchorModal, setAnchorModal] = useState<{
     anchor: ScheduleAnchor | null;
     weekday?: number;
@@ -193,47 +200,41 @@ function WorkspaceInner() {
       {/* CLEAN STICKY HEADER: ONLY 4 MAIN TABS + IMPORT + NEW + PROFILE AVATAR */}
       <header className="sticky top-0 z-30 glass-card border-b border-y2k-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 gap-3">
-            {/* Brand */}
-            <button
-              type="button"
-              onClick={() => selectMainTab('hub')}
-              className="flex items-center gap-2.5 shrink-0 text-left"
-            >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft flex items-center justify-center border border-y2k-border shadow-retro">
-                <span className="font-display font-bold text-base brand-k">K</span>
-              </div>
-              <div>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="font-display font-bold text-lg sm:text-xl tracking-tight text-y2k-ink">
-                    wor<span className="brand-k">K</span>.space
-                  </span>
-                  <span className="hidden sm:inline-block font-mono text-[10px] text-y2k-muted">
-                    /workaspace/
-                  </span>
-                </div>
-              </div>
-            </button>
+          <div className="flex items-center justify-between h-16 gap-4">
+            {/* Left Group: Brand Logo + Global Search aligned left & vertically centered */}
+            <div className="flex items-center gap-4 flex-1 min-w-0">
+              <button
+                type="button"
+                onClick={() => selectMainTab('hub')}
+                className="flex items-center shrink-0 rounded-xl dark:bg-white/95 dark:px-2.5 dark:py-1 transition hover:opacity-90"
+                title="Ir para o Hub Geral"
+              >
+                <img
+                  src="/logo-workspace.png"
+                  alt="worK.space"
+                  className="h-9 sm:h-10 w-auto object-contain"
+                />
+              </button>
 
-            {/* Global Search */}
-            <div className="relative flex-1 max-w-md">
-              <input
-                type="text"
-                value={globalQuery}
-                onChange={(e) => setGlobalQuery(e.target.value)}
-                placeholder="Buscar tarefa, disciplina, cliente ou meta 2027..."
-                className="w-full pl-9 pr-8 py-2 rounded-xl bg-white/85 border border-y2k-border text-xs text-y2k-ink placeholder:text-y2k-muted/70 focus:outline-none focus:border-y2k-ink/40 focus:bg-white transition"
-              />
-              <Search className="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-2.5" />
-              {globalQuery && (
-                <button
-                  type="button"
-                  onClick={() => setGlobalQuery('')}
-                  className="absolute right-2.5 top-2 text-y2k-muted hover:text-y2k-ink"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
+              <div className="relative flex-1 max-w-md">
+                <input
+                  type="text"
+                  value={globalQuery}
+                  onChange={(e) => setGlobalQuery(e.target.value)}
+                  placeholder="Buscar tarefa, disciplina, cliente ou meta 2027..."
+                  className="w-full pl-9 pr-8 py-2 rounded-xl bg-white/85 border border-y2k-border text-xs text-y2k-ink placeholder:text-y2k-muted/70 focus:outline-none focus:border-y2k-ink/40 focus:bg-white transition"
+                />
+                <Search className="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-2.5" />
+                {globalQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setGlobalQuery('')}
+                    className="absolute right-2.5 top-2 text-y2k-muted hover:text-y2k-ink"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Right Controls: Importar + Nova Tarefa + Avatar Perfil */}
@@ -241,7 +242,7 @@ function WorkspaceInner() {
               <button
                 type="button"
                 onClick={() => setImportOpen(true)}
-                title="Importar .xlsx, .csv, .txt ou .md"
+                title="Importar .xlsx, .csv, .txt, .md, .docx ou .pdf"
                 className="px-3 py-2 rounded-xl bg-white/90 hover:bg-y2k-cyanSoft border border-y2k-border text-y2k-ink font-display font-semibold text-xs transition inline-flex items-center gap-1.5"
               >
                 <Upload className="w-3.5 h-3.5" />
@@ -268,11 +269,10 @@ function WorkspaceInner() {
                 type="button"
                 onClick={() => setProfileOpen((o) => !o)}
                 title="Perfil e Preferencias"
-                className={`flex items-center gap-2 p-1 pr-2.5 rounded-xl border transition ${
-                  profileOpen
-                    ? 'border-y2k-ink bg-y2k-lilacSoft shadow-retro'
-                    : 'border-y2k-border bg-white/90 hover:bg-y2k-lilacSoft/50'
-                }`}
+                className={`flex items-center gap-2 p-1 pr-2.5 rounded-xl border transition ${profileOpen
+                  ? 'border-y2k-ink bg-y2k-lilacSoft shadow-retro'
+                  : 'border-y2k-border bg-white/90 hover:bg-y2k-lilacSoft/50'
+                  }`}
               >
                 <AvatarBadge
                   avatar={snapshot.profile.avatar}
@@ -303,11 +303,10 @@ function WorkspaceInner() {
                   key={tab.id}
                   type="button"
                   onClick={() => selectMainTab(tab.id)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-display whitespace-nowrap transition inline-flex items-center gap-1.5 ${
-                    active
-                      ? 'font-semibold bg-y2k-ink text-white shadow-retro'
-                      : 'font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border border-y2k-border'
-                  }`}
+                  className={`px-4 py-1.5 rounded-full text-xs font-display whitespace-nowrap transition inline-flex items-center gap-1.5 ${active
+                    ? 'font-semibold bg-y2k-ink text-white shadow-retro'
+                    : 'font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border border-y2k-border'
+                    }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{tab.label}</span>
@@ -427,11 +426,10 @@ function WorkspaceInner() {
                       key={sub.id}
                       type="button"
                       onClick={() => selectSubTab(sub.id)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-display whitespace-nowrap transition inline-flex items-center gap-1.5 ${
-                        active
-                          ? 'font-semibold bg-y2k-lilacSoft border border-y2k-lilac text-y2k-ink'
-                          : 'font-medium bg-white/80 border border-y2k-border text-y2k-muted hover:text-y2k-ink'
-                      }`}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-display whitespace-nowrap transition inline-flex items-center gap-1.5 ${active
+                        ? 'font-semibold bg-y2k-lilacSoft border border-y2k-lilac text-y2k-ink'
+                        : 'font-medium bg-white/80 border border-y2k-border text-y2k-muted hover:text-y2k-ink'
+                        }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
                       <span>{sub.label}</span>
@@ -458,6 +456,9 @@ function WorkspaceInner() {
             {activeSubTab === 'pots' && (
               <ThreePotsView
                 domain={activeDomain}
+                onOpenTask={(task, occurrenceDate) =>
+                  setDetailTask({ taskId: task.id, occurrenceDate })
+                }
                 onEditTask={(task) => setTaskModal({ task })}
                 onDeleteTask={(task) =>
                   confirmAction('Excluir Tarefa?', `Deseja excluir "${task.title}"?`, () => {
@@ -470,6 +471,10 @@ function WorkspaceInner() {
             {activeSubTab === 'calendar' && (
               <WeeklyCalendar
                 domain={activeDomain}
+                onOpenDay={(dateIso) => setDetailDay(dateIso)}
+                onOpenTask={(task, occurrenceDate) =>
+                  setDetailTask({ taskId: task.id, occurrenceDate })
+                }
                 onCreateTask={(defaults) => setTaskModal({ task: null, defaults })}
                 onEditTask={(task) => setTaskModal({ task })}
                 onDeleteTask={(task) =>
@@ -490,6 +495,9 @@ function WorkspaceInner() {
             {activeSubTab === 'kanban' && (
               <KanbanBoard
                 domain={activeDomain}
+                onOpenTask={(task, occurrenceDate) =>
+                  setDetailTask({ taskId: task.id, occurrenceDate })
+                }
                 onCreateTask={(defaults) => setTaskModal({ task: null, defaults })}
                 onEditTask={(task) => setTaskModal({ task })}
                 onDeleteTask={(task) =>
@@ -552,7 +560,7 @@ function WorkspaceInner() {
       <footer className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-y2k-muted border-t border-y2k-border/60">
         <div className="flex items-center gap-2 font-mono">
           <span>
-            wor<strong className="text-y2k-ink">K</strong>.space (/workaspace/)
+            wor<strong className="text-y2k-ink">K</strong>.space
           </span>
           <span>/</span>
           <span>
@@ -576,6 +584,50 @@ function WorkspaceInner() {
       </footer>
 
       {/* MODALS */}
+      {detailDay && (
+        <DayDetailModal
+          dateIso={detailDay}
+          domain={activeDomain}
+          onClose={() => setDetailDay(null)}
+          onOpenTask={(task, occurrenceDate) => {
+            setDetailDay(null);
+            setDetailTask({ taskId: task.id, occurrenceDate });
+          }}
+          onCreateTask={(defaults) => {
+            setDetailDay(null);
+            setTaskModal({ task: null, defaults });
+          }}
+          onCreateAnchor={(weekday) => {
+            setDetailDay(null);
+            setAnchorModal({ anchor: null, weekday });
+          }}
+          onEditAnchor={(anchor) => {
+            setDetailDay(null);
+            setAnchorModal({ anchor });
+          }}
+          onDeleteAnchor={(anchor) => {
+            setDetailDay(null);
+            confirmAction('Excluir Compromisso?', `Remover "${anchor.title}" da grade?`, () => {
+              void deleteAnchor(anchor.id);
+            });
+          }}
+        />
+      )}
+
+      {detailTask && (
+        <TaskDetailModal
+          taskId={detailTask.taskId}
+          occurrenceDate={detailTask.occurrenceDate}
+          onClose={() => setDetailTask(null)}
+          onEditProperties={(task) => setTaskModal({ task })}
+          onDeleteTask={(task) =>
+            confirmAction('Excluir Tarefa?', `Deseja excluir "${task.title}"?`, () => {
+              void deleteTask(task.id);
+            })
+          }
+        />
+      )}
+
       {taskModal && (
         <TaskModal
           task={taskModal.task}

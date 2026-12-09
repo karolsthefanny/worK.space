@@ -52,9 +52,15 @@ interface WorkspaceContextValue {
   toggleTaskDone: (task: Task, occurrenceDate: string | null) => Promise<void>;
   reorderKanban: (updatedTasks: Task[]) => Promise<void>;
   toggleSubitem: (sub: TaskSubitem) => Promise<void>;
+  updateSubitemText: (sub: TaskSubitem, text: string) => Promise<void>;
   addSubitem: (taskId: string, text: string) => Promise<void>;
   deleteSubitem: (subId: string) => Promise<void>;
-  importTasksBatch: (items: Array<{ task: Task; checklist: string[] }>) => Promise<void>;
+  // Off-days (dias sem trabalho / folga para antecipacao automatica)
+  offDays: string[];
+  toggleOffDay: (dateIso: string) => void;
+  importTasksBatch: (
+    items: Array<{ task: Task; checklist: string[] }>
+  ) => Promise<{ ok: boolean; error?: string }>;
   // Anchors
   saveAnchor: (anchor: ScheduleAnchor) => Promise<void>;
   deleteAnchor: (id: string) => Promise<void>;
@@ -121,6 +127,28 @@ export function WorkspaceProvider({
   const [loading, setLoading] = useState(true);
   const [today, setToday] = useState(() => getTodayISO());
   const [toast, setToast] = useState<string | null>(null);
+  const [offDays, setOffDays] = useState<string[]>(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = localStorage.getItem('worKspace:offDays');
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const toggleOffDay = useCallback((dateIso: string) => {
+    setOffDays((prev) => {
+      const exists = prev.includes(dateIso);
+      const next = exists ? prev.filter((d) => d !== dateIso) : [...prev, dateIso].sort();
+      try {
+        localStorage.setItem('worKspace:offDays', JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -366,6 +394,26 @@ export function WorkspaceProvider({
     [repo, showToast, snapshot]
   );
 
+  const updateSubitemText = useCallback(
+    async (sub: TaskSubitem, text: string) => {
+      const clean = text.trim();
+      if (!clean || clean === sub.text) return;
+      const prev = snapshot;
+      const nextSub = { ...sub, text: clean };
+      setSnapshot((curr) => ({
+        ...curr,
+        subitems: curr.subitems.map((s) => (s.id === sub.id ? nextSub : s)),
+      }));
+      try {
+        await repo.upsert('task_subitems', [nextSub]);
+      } catch (err) {
+        setSnapshot(prev);
+        showToast(err instanceof Error ? err.message : 'Erro ao editar subitem.');
+      }
+    },
+    [repo, showToast, snapshot]
+  );
+
   const addSubitem = useCallback(
     async (taskId: string, text: string) => {
       const clean = text.trim();
@@ -402,14 +450,25 @@ export function WorkspaceProvider({
   );
 
   const importTasksBatch = useCallback(
-    async (items: Array<{ task: Task; checklist: string[] }>) => {
-      if (!items.length) return;
+    async (
+      items: Array<{ task: Task; checklist: string[] }>
+    ): Promise<{ ok: boolean; error?: string }> => {
+      if (!items.length) return { ok: true };
       const prev = snapshot;
-      const newTasks = items.map((i) => i.task);
+      const newTasks = items.map((i) => ({
+        ...i.task,
+        title: i.task.title.slice(0, 1000),
+      }));
       const newSubs: TaskSubitem[] = [];
       items.forEach(({ task, checklist }) => {
         checklist.forEach((text, idx) => {
-          newSubs.push({ id: newId(), task_id: task.id, text, done: false, order_index: idx });
+          newSubs.push({
+            id: newId(),
+            task_id: task.id,
+            text: text.slice(0, 1000),
+            done: false,
+            order_index: idx,
+          });
         });
       });
 
@@ -423,9 +482,12 @@ export function WorkspaceProvider({
         await repo.upsert('tasks', newTasks);
         if (newSubs.length) await repo.upsert('task_subitems', newSubs);
         showToast(`${newTasks.length} tarefas importadas com sucesso.`);
+        return { ok: true };
       } catch (err) {
         setSnapshot(prev);
-        showToast(err instanceof Error ? err.message : 'Erro ao importar tarefas.');
+        const message = err instanceof Error ? err.message : 'Erro ao importar tarefas.';
+        showToast(message);
+        return { ok: false, error: message };
       }
     },
     [repo, showToast, snapshot]
@@ -739,8 +801,11 @@ export function WorkspaceProvider({
     toggleTaskDone,
     reorderKanban,
     toggleSubitem,
+    updateSubitemText,
     addSubitem,
     deleteSubitem,
+    offDays,
+    toggleOffDay,
     importTasksBatch,
     saveAnchor,
     deleteAnchor,

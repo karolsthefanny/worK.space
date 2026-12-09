@@ -28,6 +28,14 @@ export const metadata: Metadata = {
   title: 'worK.space',
   description:
     'Central unificada de rotina academica, gestao contabil e fiscal com cofre criptografado AES-256-GCM e mapa de visão 2027.',
+  icons: {
+    icon: [
+      { url: '/favicon.png?v=2', type: 'image/png' },
+      { url: '/favicon.ico?v=2', type: 'image/x-icon' },
+    ],
+    shortcut: '/favicon.png?v=2',
+    apple: '/favicon.png?v=2',
+  },
 };
 
 export default function RootLayout({

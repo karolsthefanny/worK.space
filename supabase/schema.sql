@@ -1,5 +1,5 @@
 -- =============================================================================
--- worK.space // /workáspace/  —  Schema v2 (Supabase / PostgreSQL)
+-- worK.space — Schema v2 (Supabase / PostgreSQL)
 -- Dinâmico, orientado a datas reais e 100% gerenciável pela interface.
 --
 -- Tabelas: profiles, subjects, tasks, task_subitems, schedule_anchors,
@@ -96,7 +96,7 @@ create table public.tasks (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   domain text not null check (domain in ('academic', 'work', 'personal')),
-  title text not null check (char_length(title) between 1 and 300),
+  title text not null check (char_length(title) between 1 and 1000),
   notes text not null default '',
   category text not null default '',
   status text not null default 'pending'
@@ -131,7 +131,7 @@ create table public.task_subitems (
   id uuid primary key default gen_random_uuid(),
   task_id uuid not null references public.tasks(id) on delete cascade,
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
-  text text not null check (char_length(text) between 1 and 300),
+  text text not null check (char_length(text) between 1 and 1000),
   done boolean not null default false,
   order_index integer not null default 0,
   created_at timestamptz not null default now()
@@ -205,7 +205,7 @@ create table public.vision_goals (
   pillar_id uuid references public.vision_pillars(id) on delete cascade,
   horizon text not null check (horizon in ('pillar', 'semester', 'quarter', 'month')),
   period_key text,
-  text text not null check (char_length(text) between 1 and 300),
+  text text not null check (char_length(text) between 1 and 1000),
   done boolean not null default false,
   order_index integer not null default 0,
   created_at timestamptz not null default now(),
@@ -298,7 +298,7 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- Recria perfis de usuários que já existiam antes desta migração.
+-- Recria perfis de usuarios que ja existiam antes desta migracao.
 insert into public.profiles (id, email, full_name)
 select
   u.id,
@@ -306,3 +306,17 @@ select
   coalesce(nullif(u.raw_user_meta_data->>'full_name', ''), split_part(coalesce(u.email, ''), '@', 1))
 from auth.users u
 on conflict (id) do nothing;
+
+-- -----------------------------------------------------------------------------
+-- 11. PERMISSOES EXPLICITAS (evita "permission denied for table ...")
+-- -----------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+alter default privileges in schema public
+  grant select, insert, update, delete on tables to authenticated, service_role;
+alter default privileges in schema public
+  grant usage, select on sequences to authenticated, service_role;
+
+-- Atualiza imediatamente o cache de schema do PostgREST (API do Supabase)
+notify pgrst, 'reload schema';
