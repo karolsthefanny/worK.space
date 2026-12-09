@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 :root {
+  --font-space-grotesk: 'Space Grotesk', sans-serif;
+  --font-plus-jakarta-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', monospace;
   --y2k-ink: #2D223C;
   --y2k-muted: #685B7E;
   --y2k-border: #E5D9F8;

@@ -397,7 +397,7 @@ export default function WeeklyCalendar({
                               )}
                               {!done && (
                                 <span
-                                  className={`font-mono text-[9px] px-1.5 py-0.2 rounded-full border ${badgeClass}`}
+                                  className={`font-mono text-[9px] px-1.5 py-0.5 rounded-md border ${badgeClass}`}
                                 >
                                   {rel.label}
                                 </span>

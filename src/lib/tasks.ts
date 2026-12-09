@@ -163,25 +163,41 @@ export interface TaskView {
 }
 
 export function deriveTaskView(task: Task, today: string): TaskView {
+  const weekStart = startOfWeek(today);
+
   if (!isRecurring(task)) {
     const done = task.status === 'completed';
     const date = task.due_date;
     let archived = false;
     if (done) {
-      if (date) archived = date < today;
-      else if (task.completed_at) archived = toISODate(new Date(task.completed_at)) < startOfWeek(today);
+      const completedDay = task.completed_at ? toISODate(new Date(task.completed_at)) : null;
+      // Keep tasks completed today or scheduled in the current week visible in Concluido
+      if (completedDay && completedDay >= weekStart) {
+        archived = false;
+      } else if (date) {
+        archived = date < weekStart;
+      } else if (completedDay) {
+        archived = completedDay < weekStart;
+      }
     }
     return { task, date, done, overdue: !done && !!date && date < today, archived, recurring: false };
   }
 
   const prev = previousOccurrence(task, today);
   if (prev && !task.completed_occurrences.includes(prev)) {
-    return { task, date: prev, done: false, overdue: true, archived: false, recurring: true };
+    return {
+      task,
+      date: prev,
+      done: task.status === 'completed',
+      overdue: task.status !== 'completed',
+      archived: false,
+      recurring: true,
+    };
   }
   return {
     task,
     date: firstPendingOccurrence(task, today),
-    done: false,
+    done: task.status === 'completed',
     overdue: false,
     archived: false,
     recurring: true,
@@ -189,7 +205,6 @@ export function deriveTaskView(task: Task, today: string): TaskView {
 }
 
 export function kanbanStatus(view: TaskView): TaskStatus {
-  if (view.recurring && view.task.status === 'completed') return 'pending';
   return view.task.status;
 }
 
@@ -197,7 +212,7 @@ export function matchesDomain(task: { domain: Domain }, domain: BoardDomain): bo
   return domain === 'all' || task.domain === domain;
 }
 
-/** Marca/desmarca uma ocorrência (recorrente) ou a tarefa inteira (data única). */
+/** Marca/desmarca uma ocorrencia (recorrente) ou a tarefa inteira (data unica). */
 export function withOccurrenceDone(task: Task, date: string | null, done: boolean): Task {
   const now = new Date().toISOString();
   if (isRecurring(task) && date) {
@@ -207,8 +222,8 @@ export function withOccurrenceDone(task: Task, date: string | null, done: boolea
     return {
       ...task,
       completed_occurrences: Array.from(set).sort(),
-      status: done ? 'pending' : task.status,
-      completed_at: done ? now : task.completed_at,
+      status: done ? 'completed' : 'pending',
+      completed_at: done ? now : null,
     };
   }
   return { ...task, status: done ? 'completed' : 'pending', completed_at: done ? now : null };
