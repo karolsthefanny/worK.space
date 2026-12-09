@@ -200,44 +200,41 @@ function WorkspaceInner() {
       {/* CLEAN STICKY HEADER: ONLY 4 MAIN TABS + IMPORT + NEW + PROFILE AVATAR */}
       <header className="sticky top-0 z-30 glass-card border-b border-y2k-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 gap-3">
-            {/* Brand */}
-            <button
-              type="button"
-              onClick={() => selectMainTab('hub')}
-              className="flex items-center gap-2.5 shrink-0 text-left"
-            >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft flex items-center justify-center border border-y2k-border shadow-retro">
-                <span className="font-display font-bold text-base brand-k">K</span>
-              </div>
-              <div>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="font-display font-bold text-lg sm:text-xl tracking-tight text-y2k-ink">
-                    wor<span className="brand-k">K</span>.space
-                  </span>
-                </div>
-              </div>
-            </button>
+          <div className="flex items-center justify-between h-16 gap-4">
+            {/* Left Group: Brand Logo + Global Search aligned left & vertically centered */}
+            <div className="flex items-center gap-4 flex-1 min-w-0">
+              <button
+                type="button"
+                onClick={() => selectMainTab('hub')}
+                className="flex items-center shrink-0 rounded-xl dark:bg-white/95 dark:px-2.5 dark:py-1 transition hover:opacity-90"
+                title="Ir para o Hub Geral"
+              >
+                <img
+                  src="/logo-workspace.png"
+                  alt="worK.space"
+                  className="h-9 sm:h-10 w-auto object-contain"
+                />
+              </button>
 
-            {/* Global Search */}
-            <div className="relative flex-1 max-w-md">
-              <input
-                type="text"
-                value={globalQuery}
-                onChange={(e) => setGlobalQuery(e.target.value)}
-                placeholder="Buscar tarefa, disciplina, cliente ou meta 2027..."
-                className="w-full pl-9 pr-8 py-2 rounded-xl bg-white/85 border border-y2k-border text-xs text-y2k-ink placeholder:text-y2k-muted/70 focus:outline-none focus:border-y2k-ink/40 focus:bg-white transition"
-              />
-              <Search className="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-2.5" />
-              {globalQuery && (
-                <button
-                  type="button"
-                  onClick={() => setGlobalQuery('')}
-                  className="absolute right-2.5 top-2 text-y2k-muted hover:text-y2k-ink"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
+              <div className="relative flex-1 max-w-md">
+                <input
+                  type="text"
+                  value={globalQuery}
+                  onChange={(e) => setGlobalQuery(e.target.value)}
+                  placeholder="Buscar tarefa, disciplina, cliente ou meta 2027..."
+                  className="w-full pl-9 pr-8 py-2 rounded-xl bg-white/85 border border-y2k-border text-xs text-y2k-ink placeholder:text-y2k-muted/70 focus:outline-none focus:border-y2k-ink/40 focus:bg-white transition"
+                />
+                <Search className="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-2.5" />
+                {globalQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setGlobalQuery('')}
+                    className="absolute right-2.5 top-2 text-y2k-muted hover:text-y2k-ink"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Right Controls: Importar + Nova Tarefa + Avatar Perfil */}

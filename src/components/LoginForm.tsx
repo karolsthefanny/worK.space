@@ -55,31 +55,24 @@ export default function LoginForm() {
 
       <div className="relative w-full max-w-md glass-card rounded-3xl p-7 sm:p-8 shadow-retro">
         <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft flex items-center justify-center border border-y2k-border shadow-retro">
-              <span className="font-display font-bold text-lg brand-k">K</span>
-            </div>
-            <div>
-              <div className="font-display font-bold text-xl tracking-tight text-y2k-ink leading-none">
-                wor<span className="brand-k">K</span>.space
-              </div>
-              <span className="font-mono text-[11px] text-y2k-muted block mt-0.5">
-                worK.space
-              </span>
-            </div>
+          <div className="flex items-center rounded-xl dark:bg-white/95 dark:px-2.5 dark:py-1">
+            <img
+              src="/logo-workspace.png"
+              alt="worK.space"
+              className="h-10 w-auto object-contain"
+            />
           </div>
           <span className="inline-flex items-center gap-1 font-mono text-[10px] px-2.5 py-1 rounded-full bg-y2k-lilacSoft border border-y2k-border text-y2k-ink shadow-retro">
             <ShieldCheck className="w-3 h-3" />
-            SUPABASE AUTH
+            FAZ AS COISAS CERTAS
           </span>
         </div>
 
         <h1 className="font-display text-2xl font-bold text-y2k-ink mb-1">
-          {mode === 'login' ? 'Bem-vinda ao KarolOS' : 'Criar conta no KarolOS'}
+          {mode === 'login' ? 'Bem-vinda ao work.space' : 'Criar conta no KarolOS'}
         </h1>
         <p className="text-xs text-y2k-muted mb-5">
-          Central unificada de rotina academica, gestao fiscal e visao estrategica
-          2027 com isolamento RLS e cofre AES-256-GCM.
+          Central unificada de rotina academica, gestao de trabalho e visao estrategica.
         </p>
 
         {error && (
