@@ -29,12 +29,14 @@ import type { BoardDomain, Pot, Task } from '@/types/workspace';
 
 interface ThreePotsViewProps {
   domain: BoardDomain;
+  onOpenTask: (task: Task, occurrenceDate: string | null) => void;
   onEditTask: (task: Task) => void;
   onDeleteTask: (task: Task) => void;
 }
 
 export default function ThreePotsView({
   domain,
+  onOpenTask,
   onEditTask,
   onDeleteTask,
 }: ThreePotsViewProps) {
@@ -100,16 +102,20 @@ export default function ThreePotsView({
         key={v.task.id}
         className="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-white/90 border border-y2k-border group"
       >
-        <label className="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+        <div className="flex items-start gap-2.5 flex-1 min-w-0">
           <input
             type="checkbox"
             className="clean-checkbox mt-0.5"
             checked={v.done}
             onChange={() => toggleTaskDone(v.task, v.date)}
           />
-          <div className="text-xs min-w-0">
+          <button
+            type="button"
+            onClick={() => onOpenTask(v.task, v.date)}
+            className="text-left text-xs min-w-0 flex-1"
+          >
             <span
-              className={`font-semibold block leading-snug ${
+              className={`font-semibold block leading-snug hover:underline ${
                 v.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'
               }`}
             >
@@ -129,8 +135,8 @@ export default function ThreePotsView({
                 </span>
               )}
             </div>
-          </div>
-        </label>
+          </button>
+        </div>
         <div className="opacity-0 group-hover:opacity-100 flex items-center gap-0.5 transition">
           <button
             type="button"

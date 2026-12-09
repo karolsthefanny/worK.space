@@ -11,11 +11,16 @@ import {
   Trash2,
   Repeat,
   AlertTriangle,
+  ArrowUpLeft,
+  Maximize2,
+  CalendarOff,
 } from 'lucide-react';
 import {
   addDays,
+  adjustWorkDate,
   formatDayMonth,
   formatWeekRange,
+  getBrazilianHolidayName,
   relativeDue,
   startOfWeek,
   weekDates,
@@ -34,6 +39,8 @@ import type { BoardDomain, ScheduleAnchor, Task } from '@/types/workspace';
 
 interface WeeklyCalendarProps {
   domain: BoardDomain;
+  onOpenDay: (dateIso: string) => void;
+  onOpenTask: (task: Task, occurrenceDate: string | null) => void;
   onCreateTask: (defaults: Partial<Task>) => void;
   onEditTask: (task: Task) => void;
   onDeleteTask: (task: Task) => void;
@@ -44,6 +51,8 @@ interface WeeklyCalendarProps {
 
 export default function WeeklyCalendar({
   domain,
+  onOpenDay,
+  onOpenTask,
   onCreateTask,
   onEditTask,
   onDeleteTask,
@@ -51,12 +60,13 @@ export default function WeeklyCalendar({
   onEditAnchor,
   onDeleteAnchor,
 }: WeeklyCalendarProps) {
-  const { snapshot, today, toggleTaskDone } = useWorkspace();
+  const { snapshot, today, offDays, toggleTaskDone } = useWorkspace();
   const currentWeekStart = startOfWeek(today);
   const [weekStart, setWeekStart] = useState(currentWeekStart);
 
   const days = useMemo(() => weekDates(weekStart), [weekStart]);
   const weekEnd = days[6];
+  const offDaySet = useMemo(() => new Set(offDays), [offDays]);
 
   const domainAnchors = useMemo(
     () =>
@@ -66,36 +76,76 @@ export default function WeeklyCalendar({
     [snapshot.anchors, domain]
   );
 
+  // Project tasks into the week, pulling forward `work` tasks that fall on weekends/holidays/off-days
   const tasksByDate = useMemo(() => {
-    const map = new Map<string, Array<{ task: Task; date: string; done: boolean }>>();
+    const map = new Map<
+      string,
+      Array<{
+        task: Task;
+        originalDate: string;
+        effectiveDate: string;
+        done: boolean;
+        pulledForward: boolean;
+        reason: string | null;
+      }>
+    >();
     days.forEach((d) => map.set(d, []));
+
+    // Scan 10 days past weekEnd so next-week weekend/holiday work tasks pulled into Friday appear properly
+    const scanEnd = addDays(weekEnd, 10);
 
     snapshot.tasks
       .filter((t) => matchesDomain(t, domain))
       .forEach((task) => {
-        const occs = occurrencesInRange(task, weekStart, weekEnd);
-        occs.forEach((date) => {
-          const done = isOccurrenceDone(task, date);
-          // Hide past completed tasks from active weeks if viewing current/future week
-          if (done && date < today && weekStart >= currentWeekStart) return;
-          const bucket = map.get(date);
-          if (bucket) bucket.push({ task, date, done });
+        const occs = occurrencesInRange(task, weekStart, scanEnd);
+        occs.forEach((origDate) => {
+          const adj =
+            task.domain === 'work'
+              ? adjustWorkDate(origDate, offDaySet)
+              : {
+                  effectiveDate: origDate,
+                  originalDate: origDate,
+                  pulledForward: false,
+                  reason: null,
+                };
+
+          if (adj.effectiveDate < weekStart || adj.effectiveDate > weekEnd) return;
+
+          const done = isOccurrenceDone(task, origDate);
+          if (done && adj.effectiveDate < today && weekStart >= currentWeekStart) return;
+
+          const bucket = map.get(adj.effectiveDate);
+          if (bucket) {
+            bucket.push({
+              task,
+              originalDate: origDate,
+              effectiveDate: adj.effectiveDate,
+              done,
+              pulledForward: adj.pulledForward,
+              reason: adj.reason,
+            });
+          }
         });
       });
 
     map.forEach((list) =>
-      list.sort((a, b) => (a.task.due_time ?? '99:99').localeCompare(b.task.due_time ?? '99:99'))
+      list.sort((a, b) =>
+        (a.task.due_time ?? '99:99').localeCompare(b.task.due_time ?? '99:99')
+      )
     );
     return map;
-  }, [snapshot.tasks, domain, days, weekStart, weekEnd, today, currentWeekStart]);
+  }, [snapshot.tasks, domain, days, weekStart, weekEnd, today, currentWeekStart, offDaySet]);
 
-  // Overdue non-completed tasks from before this week
   const overdueTasks = useMemo(() => {
     return snapshot.tasks
       .filter((t) => matchesDomain(t, domain))
-      .filter((t) => !isRecurring(t) && t.status !== 'completed' && t.due_date && t.due_date < today)
+      .filter((t) => {
+        if (isRecurring(t) || t.status === 'completed' || !t.due_date) return false;
+        const eff = t.domain === 'work' ? adjustWorkDate(t.due_date, offDaySet).effectiveDate : t.due_date;
+        return eff < today;
+      })
       .sort((a, b) => (a.due_date ?? '').localeCompare(b.due_date ?? ''));
-  }, [snapshot.tasks, domain, today]);
+  }, [snapshot.tasks, domain, today, offDaySet]);
 
   const isCurrentWeek = weekStart === currentWeekStart;
 
@@ -104,7 +154,7 @@ export default function WeeklyCalendar({
       {/* Calendar Header & Week Navigation */}
       <div className="glass-card rounded-2xl p-4 shadow-retro flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <Calendar className="w-4 h-4 text-y2k-ink" />
             <h3 className="font-display text-base font-bold text-y2k-ink">
               Grade Semanal Dinamica
@@ -114,7 +164,7 @@ export default function WeeklyCalendar({
             </span>
           </div>
           <p className="text-xs text-y2k-muted mt-0.5">
-            Datas reais calculadas pelo relogio atual. Recorrencias semanais e mensais projetadas automaticamente.
+            Clique em qualquer dia para expandir ou marcar folga. Entregas de Trabalho em fins de semana/feriados sao antecipadas automaticamente.
           </p>
         </div>
 
@@ -156,7 +206,7 @@ export default function WeeklyCalendar({
             <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
             <span>
               <strong>{overdueTasks.length}</strong>{' '}
-              {overdueTasks.length === 1 ? 'tarefa atrasada' : 'tarefas atrasadas'} de datas anteriores aguardando reagendamento ou conclusao.
+              {overdueTasks.length === 1 ? 'tarefa atrasada' : 'tarefas atrasadas'} aguardando reagendamento ou conclusao.
             </span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -164,8 +214,8 @@ export default function WeeklyCalendar({
               <button
                 key={t.id}
                 type="button"
-                onClick={() => onEditTask(t)}
-                className="font-mono text-[10px] px-2 py-1 rounded-lg bg-white border border-rose-200 text-rose-900 hover:bg-rose-100 transition truncate max-w-[180px]"
+                onClick={() => onOpenTask(t, t.due_date)}
+                className="font-mono text-[10px] px-2 py-1 rounded-lg bg-white border border-rose-200 text-rose-900 hover:bg-rose-100 transition truncate max-w-[190px]"
               >
                 {t.title} ({formatDayMonth(t.due_date!)})
               </button>
@@ -180,32 +230,42 @@ export default function WeeklyCalendar({
           const weekday = idx + 1;
           const isToday = dateIso === today;
           const isPast = dateIso < today;
+          const holidayName = getBrazilianHolidayName(dateIso);
+          const isOff = offDaySet.has(dateIso);
           const dayAnchors = domainAnchors.filter((a) => a.weekday === weekday);
           const dayTasks = tasksByDate.get(dateIso) ?? [];
 
           return (
             <div
               key={dateIso}
-              className={`rounded-2xl border p-3 flex flex-col justify-between min-h-[260px] transition ${
+              className={`rounded-2xl border p-3 flex flex-col justify-between min-h-[270px] transition ${
                 isToday
                   ? 'bg-gradient-to-b from-y2k-pinkSoft/80 via-white to-y2k-cyanSoft/50 border-y2k-ink/40 shadow-retro-pink'
-                  : isPast
-                    ? 'bg-white/65 border-y2k-border/80'
-                    : 'bg-white/85 border-y2k-border'
+                  : isOff
+                    ? 'bg-y2k-lilacSoft/40 border-dashed border-y2k-lilac'
+                    : isPast
+                      ? 'bg-white/65 border-y2k-border/80'
+                      : 'bg-white/85 border-y2k-border'
               }`}
             >
               <div>
-                {/* Day Header */}
-                <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-y2k-border">
-                  <div>
-                    <span className="font-display font-bold text-xs text-y2k-ink block">
-                      {WEEKDAY_LABELS[idx]}
+                {/* Clickable Day Header -> Opens DayDetailModal */}
+                <div className="flex items-start justify-between pb-2 mb-2.5 border-b border-y2k-border gap-1">
+                  <button
+                    type="button"
+                    onClick={() => onOpenDay(dateIso)}
+                    className="text-left group/day flex-1 min-w-0"
+                    title="Abrir visualizacao detalhada do dia"
+                  >
+                    <span className="font-display font-bold text-xs text-y2k-ink group-hover/day:underline flex items-center gap-1">
+                      <span>{WEEKDAY_LABELS[idx]}</span>
+                      <Maximize2 className="w-2.5 h-2.5 opacity-50 group-hover/day:opacity-100" />
                     </span>
-                    <span className="font-mono text-[10px] text-y2k-muted">
+                    <span className="font-mono text-[10px] text-y2k-muted block">
                       {formatDayMonth(dateIso)}
                     </span>
-                  </div>
-                  <div className="flex items-center gap-1">
+                  </button>
+                  <div className="flex items-center gap-0.5 shrink-0">
                     {isToday && (
                       <span className="font-mono text-[9px] px-1.5 py-0.5 rounded-full bg-y2k-ink text-white font-bold">
                         HOJE
@@ -234,6 +294,22 @@ export default function WeeklyCalendar({
                     </button>
                   </div>
                 </div>
+
+                {/* Holiday or Off-day Pill */}
+                {(holidayName || isOff) && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenDay(dateIso)}
+                    className={`w-full mb-2 px-2 py-1 rounded-lg font-mono text-[10px] text-left flex items-center gap-1 border ${
+                      isOff
+                        ? 'bg-y2k-pinkSoft border-y2k-pink/60 text-y2k-ink'
+                        : 'bg-amber-50 border-amber-200 text-amber-900'
+                    }`}
+                  >
+                    <CalendarOff className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{isOff ? 'Dia de folga' : holidayName}</span>
+                  </button>
+                )}
 
                 {/* Anchors */}
                 {dayAnchors.length > 0 && (
@@ -272,11 +348,6 @@ export default function WeeklyCalendar({
                           <p className="font-semibold text-y2k-ink leading-snug">
                             {anchor.title}
                           </p>
-                          {anchor.notes && (
-                            <p className="text-[10px] text-y2k-muted leading-tight mt-0.5">
-                              {anchor.notes}
-                            </p>
-                          )}
                         </div>
                       );
                     })}
@@ -285,8 +356,8 @@ export default function WeeklyCalendar({
 
                 {/* Scheduled Tasks */}
                 <div className="space-y-1.5">
-                  {dayTasks.map(({ task, date, done }) => {
-                    const rel = relativeDue(date, today);
+                  {dayTasks.map(({ task, originalDate, effectiveDate, done, pulledForward, reason }) => {
+                    const rel = relativeDue(effectiveDate, today);
                     const badgeClass =
                       rel.tone === 'overdue' && !done
                         ? 'bg-rose-100 text-rose-800 border-rose-200'
@@ -298,17 +369,20 @@ export default function WeeklyCalendar({
 
                     return (
                       <div
-                        key={`${task.id}-${date}`}
-                        className="p-2 rounded-xl bg-white/95 border border-y2k-border group hover:border-y2k-ink/30 transition"
+                        key={`${task.id}-${originalDate}`}
+                        className="p-2 rounded-xl bg-white/95 border border-y2k-border group hover:border-y2k-ink/40 transition"
                       >
                         <div className="flex items-start gap-1.5">
                           <input
                             type="checkbox"
                             className="clean-checkbox mt-0.5"
                             checked={done}
-                            onChange={() => toggleTaskDone(task, date)}
+                            onChange={() => void toggleTaskDone(task, originalDate)}
                           />
-                          <div className="min-w-0 flex-1">
+                          <div
+                            className="min-w-0 flex-1 cursor-pointer"
+                            onClick={() => onOpenTask(task, originalDate)}
+                          >
                             <div className="flex items-center gap-1 flex-wrap mb-0.5">
                               <span
                                 className={`w-1.5 h-1.5 rounded-full ${DOMAIN_META[task.domain].dot}`}
@@ -336,6 +410,15 @@ export default function WeeklyCalendar({
                             >
                               {task.title}
                             </p>
+                            {pulledForward && (
+                              <span
+                                className="inline-flex items-center gap-0.5 font-mono text-[9px] text-amber-800 mt-0.5"
+                                title={`Data original: ${formatDayMonth(originalDate)} (${reason})`}
+                              >
+                                <ArrowUpLeft className="w-2.5 h-2.5 shrink-0" />
+                                <span>De {formatDayMonth(originalDate)}</span>
+                              </span>
+                            )}
                           </div>
                           <div className="opacity-0 group-hover:opacity-100 flex flex-col gap-0.5 transition">
                             <button
@@ -361,25 +444,24 @@ export default function WeeklyCalendar({
                   })}
 
                   {dayAnchors.length === 0 && dayTasks.length === 0 && (
-                    <div className="py-6 text-center text-[11px] text-y2k-muted/75 border border-dashed border-y2k-border rounded-xl">
+                    <button
+                      type="button"
+                      onClick={() => onOpenDay(dateIso)}
+                      className="w-full py-6 text-center text-[11px] text-y2k-muted/75 border border-dashed border-y2k-border rounded-xl hover:border-y2k-ink/30 transition"
+                    >
                       Dia livre
-                    </div>
+                    </button>
                   )}
                 </div>
               </div>
 
               <button
                 type="button"
-                onClick={() =>
-                  onCreateTask({
-                    due_date: dateIso,
-                    domain: domain === 'all' ? 'academic' : domain,
-                  })
-                }
+                onClick={() => onOpenDay(dateIso)}
                 className="mt-2.5 pt-2 border-t border-y2k-border/70 text-[10px] font-mono text-y2k-muted hover:text-y2k-ink flex items-center justify-center gap-1 transition"
               >
-                <Plus className="w-3 h-3" />
-                <span>Agendar</span>
+                <Maximize2 className="w-2.5 h-2.5" />
+                <span>Abrir dia</span>
               </button>
             </div>
           );

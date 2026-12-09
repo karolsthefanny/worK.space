@@ -16,6 +16,47 @@ import { useWorkspace } from './WorkspaceProvider';
 // Limites explicitos de escopo do Timer de Foco
 const MIN_FOCUS_SECONDS = 15 * 60; // minimo de 15 minutos
 const MAX_FOCUS_SECONDS = 2 * 60 * 60; // maximo de 2 horas
+const TIMER_STORAGE_KEY = 'worKspace:focusTimer';
+
+interface PersistedTimer {
+  sessionSeconds: number;
+  remaining: number;
+  running: boolean;
+  endTimestamp: number | null;
+}
+
+function readPersistedTimer(): PersistedTimer | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<PersistedTimer>;
+    if (
+      typeof parsed.sessionSeconds === 'number' &&
+      typeof parsed.remaining === 'number' &&
+      typeof parsed.running === 'boolean'
+    ) {
+      return {
+        sessionSeconds: Math.min(MAX_FOCUS_SECONDS, Math.max(MIN_FOCUS_SECONDS, parsed.sessionSeconds)),
+        remaining: Math.max(0, parsed.remaining),
+        running: parsed.running,
+        endTimestamp: typeof parsed.endTimestamp === 'number' ? parsed.endTimestamp : null,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writePersistedTimer(state: PersistedTimer) {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 const PRESETS: Array<{ label: string; seconds: number }> = [
   { label: '15m', seconds: 15 * 60 },
@@ -107,11 +148,10 @@ function WheelColumn({
               type="button"
               data-val={v}
               onClick={() => onSelect(v)}
-              className={`w-full py-1 text-center font-mono text-sm snap-center transition ${
-                active
+              className={`w-full py-1 text-center font-mono text-sm snap-center transition ${active
                   ? 'font-bold text-y2k-ink bg-white rounded-lg shadow-xs'
                   : 'text-y2k-muted hover:text-y2k-ink'
-              }`}
+                }`}
             >
               {pad2(v)}
             </button>
@@ -133,6 +173,8 @@ export default function CustomFocusTimer() {
   const [sessionSeconds, setSessionSeconds] = useState(defaultSeconds);
   const [remaining, setRemaining] = useState(defaultSeconds);
   const [running, setRunning] = useState(false);
+  const [endTimestamp, setEndTimestamp] = useState<number | null>(null);
+  const [hydrated, setHydrated] = useState(false);
 
   // Popover state
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -150,34 +192,94 @@ export default function CustomFocusTimer() {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const lastDefaultRef = useRef(defaultSeconds);
 
-  // Sync default focus duration when profile changes and timer is idle
+  // Restore timer state across page reloads
   useEffect(() => {
-    if (lastDefaultRef.current !== defaultSeconds) {
-      lastDefaultRef.current = defaultSeconds;
-      if (!running) {
-        setSessionSeconds(defaultSeconds);
-        setRemaining(defaultSeconds);
+    const saved = readPersistedTimer();
+    if (saved) {
+      setSessionSeconds(saved.sessionSeconds);
+      if (saved.running && saved.endTimestamp) {
+        const left = Math.max(0, Math.ceil((saved.endTimestamp - Date.now()) / 1000));
+        if (left > 0) {
+          setRemaining(left);
+          setEndTimestamp(saved.endTimestamp);
+          setRunning(true);
+        } else {
+          setRemaining(0);
+          setEndTimestamp(null);
+          setRunning(false);
+          setCompletedModal({ focusedSeconds: saved.sessionSeconds });
+        }
+      } else {
+        setRemaining(saved.remaining);
+        setEndTimestamp(null);
+        setRunning(false);
       }
     }
-  }, [defaultSeconds, running]);
+    setHydrated(true);
+  }, []);
 
+  // Persist timer state whenever it changes
   useEffect(() => {
-    if (!running) return;
-    timerRef.current = setInterval(() => {
-      setRemaining((prev) => {
-        if (prev <= 1) {
-          setRunning(false);
-          setCompletedModal({ focusedSeconds: sessionSeconds });
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+    if (!hydrated) return;
+    writePersistedTimer({ sessionSeconds, remaining, running, endTimestamp });
+  }, [hydrated, sessionSeconds, remaining, running, endTimestamp]);
+
+  // Sync default focus duration when profile changes and timer is idle at full duration
+  useEffect(() => {
+    if (!hydrated) return;
+    if (lastDefaultRef.current !== defaultSeconds) {
+      lastDefaultRef.current = defaultSeconds;
+      if (!running && remaining === sessionSeconds) {
+        setSessionSeconds(defaultSeconds);
+        setRemaining(defaultSeconds);
+        setEndTimestamp(null);
+      }
+    }
+  }, [defaultSeconds, hydrated, running, remaining, sessionSeconds]);
+
+  // Wall-clock accurate countdown (survives background tab throttling & reloads)
+  useEffect(() => {
+    if (!running || !endTimestamp) return;
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((endTimestamp - Date.now()) / 1000));
+      if (left <= 0) {
+        setRunning(false);
+        setEndTimestamp(null);
+        setRemaining(0);
+        setCompletedModal({ focusedSeconds: sessionSeconds });
+      } else {
+        setRemaining(left);
+      }
+    };
+    tick();
+    timerRef.current = setInterval(tick, 500);
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [running, sessionSeconds]);
+  }, [running, endTimestamp, sessionSeconds]);
+
+  function startTimer(customRemaining?: number) {
+    const base = customRemaining ?? (remaining === 0 ? sessionSeconds : remaining);
+    setRemaining(base);
+    setEndTimestamp(Date.now() + base * 1000);
+    setRunning(true);
+  }
+
+  function pauseTimer() {
+    if (endTimestamp) {
+      const left = Math.max(0, Math.ceil((endTimestamp - Date.now()) / 1000));
+      setRemaining(left);
+    }
+    setRunning(false);
+    setEndTimestamp(null);
+  }
+
+  function resetTimer() {
+    setRunning(false);
+    setEndTimestamp(null);
+    setRemaining(sessionSeconds);
+  }
 
   function applyDuration(rawSeconds: number) {
     let clamped = rawSeconds;
@@ -193,6 +295,7 @@ export default function CustomFocusTimer() {
     setPickM(m);
     setPickS(s);
     setRunning(false);
+    setEndTimestamp(null);
     setSessionSeconds(clamped);
     setRemaining(clamped);
   }
@@ -223,9 +326,9 @@ export default function CustomFocusTimer() {
     const fromWheels = pickH * 3600 + pickM * 60 + pickS;
     const raw =
       directMinutes.trim() !== '' &&
-      Number.isFinite(typedMin) &&
-      Math.round(typedMin * 60) !== fromWheels &&
-      Math.abs(Math.round(typedMin * 60) - fromWheels) >= 60
+        Number.isFinite(typedMin) &&
+        Math.round(typedMin * 60) !== fromWheels &&
+        Math.abs(Math.round(typedMin * 60) - fromWheels) >= 60
         ? Math.round(typedMin * 60)
         : fromWheels;
 
@@ -279,10 +382,7 @@ export default function CustomFocusTimer() {
           {!running ? (
             <button
               type="button"
-              onClick={() => {
-                if (remaining === 0) setRemaining(sessionSeconds);
-                setRunning(true);
-              }}
+              onClick={() => startTimer()}
               className="px-3.5 py-1.5 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs inline-flex items-center gap-1 shadow-retro"
             >
               <Play className="w-3 h-3" />
@@ -291,7 +391,7 @@ export default function CustomFocusTimer() {
           ) : (
             <button
               type="button"
-              onClick={() => setRunning(false)}
+              onClick={pauseTimer}
               className="px-3.5 py-1.5 rounded-xl bg-y2k-pinkSoft border border-y2k-pink text-y2k-ink font-display font-semibold text-xs inline-flex items-center gap-1"
             >
               <Pause className="w-3 h-3" />
@@ -300,10 +400,7 @@ export default function CustomFocusTimer() {
           )}
           <button
             type="button"
-            onClick={() => {
-              setRunning(false);
-              setRemaining(sessionSeconds);
-            }}
+            onClick={resetTimer}
             className="px-2.5 py-1.5 rounded-xl bg-white border border-y2k-border text-y2k-ink font-mono text-xs inline-flex items-center gap-1 hover:bg-y2k-lilacSoft transition"
           >
             <RotateCcw className="w-3 h-3" />
@@ -320,11 +417,10 @@ export default function CustomFocusTimer() {
                 key={p.label}
                 type="button"
                 onClick={() => applyDuration(p.seconds)}
-                className={`font-mono text-[10px] px-2 py-0.5 rounded-full border transition ${
-                  active
+                className={`font-mono text-[10px] px-2 py-0.5 rounded-full border transition ${active
                     ? 'bg-y2k-ink text-white border-y2k-ink font-bold'
                     : 'bg-white border-y2k-border text-y2k-muted hover:text-y2k-ink hover:bg-y2k-lilacSoft'
-                }`}
+                  }`}
               >
                 {p.label}
               </button>
@@ -426,7 +522,7 @@ export default function CustomFocusTimer() {
                 {formatHumanDuration(completedModal.focusedSeconds)} de foco
               </h3>
               <p className="text-xs text-y2k-muted mt-1">
-                Alerta silencioso concluido. Registre este bloco no seu historico de foco.
+                Registre este bloco no seu historico de foco.
               </p>
             </div>
 
@@ -436,7 +532,7 @@ export default function CustomFocusTimer() {
                 onClick={async () => {
                   const mins = Math.max(1, Math.round(completedModal.focusedSeconds / 60));
                   setCompletedModal(null);
-                  setRemaining(sessionSeconds);
+                  resetTimer();
                   await recordFocusSession(mins);
                 }}
                 className="flex-1 py-2.5 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro hover:opacity-90 transition"
@@ -449,8 +545,7 @@ export default function CustomFocusTimer() {
                   const mins = Math.max(1, Math.round(completedModal.focusedSeconds / 60));
                   setCompletedModal(null);
                   await recordFocusSession(mins);
-                  setRemaining(sessionSeconds);
-                  setRunning(true);
+                  startTimer(sessionSeconds);
                 }}
                 className="flex-1 py-2.5 rounded-xl bg-y2k-cyanSoft border border-y2k-cyan text-y2k-ink font-display font-semibold text-xs hover:brightness-95 transition"
               >

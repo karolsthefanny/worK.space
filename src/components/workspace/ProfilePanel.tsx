@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Sun,
   Moon,
@@ -32,6 +32,13 @@ export default function ProfilePanel({
   const [avatar, setAvatar] = useState<AvatarStyle>(profile.avatar);
   const [defaultFocus, setDefaultFocus] = useState(profile.default_focus_minutes);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setFullName(profile.full_name);
+    setUsername(profile.username);
+    setAvatar(profile.avatar);
+    setDefaultFocus(profile.default_focus_minutes);
+  }, [profile.full_name, profile.username, profile.avatar, profile.default_focus_minutes]);
 
   async function handleSaveAccount(e: React.FormEvent) {
     e.preventDefault();
@@ -156,11 +163,10 @@ export default function ProfilePanel({
                     key={opt.key}
                     type="button"
                     onClick={() => setAvatar(opt.key)}
-                    className={`p-2 rounded-xl border flex flex-col items-center gap-1 transition ${
-                      selected
+                    className={`p-2 rounded-xl border flex flex-col items-center gap-1 transition ${selected
                         ? 'border-y2k-ink bg-y2k-lilacSoft/70 shadow-retro'
                         : 'border-y2k-border bg-white/80 hover:bg-y2k-lilacSoft/30'
-                    }`}
+                      }`}
                   >
                     <AvatarBadge avatar={opt.key} name={fullName || 'K'} size="sm" />
                     <span className="font-mono text-[9px] text-y2k-muted truncate w-full text-center">
@@ -212,18 +218,17 @@ export default function ProfilePanel({
               Aparencia
             </h3>
             <p className="text-xs text-y2k-muted">
-              Alterne entre Clean Pastel Y2K e Cyber Pastel Y2K. A escolha e salva no seu perfil.
+              Alterne entre Clean & Cyber.
             </p>
 
             <div className="grid grid-cols-2 gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => handleThemeChange('light')}
-                className={`p-3.5 rounded-2xl border text-left transition space-y-2 ${
-                  profile.theme === 'light'
+                className={`p-3.5 rounded-2xl border text-left transition space-y-2 ${profile.theme === 'light'
                     ? 'border-y2k-ink ring-2 ring-y2k-lilac bg-gradient-to-br from-[#FFF5F9] via-[#F6F2FF] to-[#EEFCFF]'
                     : 'border-y2k-border bg-white/80 hover:border-y2k-ink/40'
-                }`}
+                  }`}
               >
                 <Sun className="w-4 h-4 text-[#2D223C]" />
                 <div>
@@ -239,11 +244,10 @@ export default function ProfilePanel({
               <button
                 type="button"
                 onClick={() => handleThemeChange('dark')}
-                className={`p-3.5 rounded-2xl border text-left transition space-y-2 ${
-                  profile.theme === 'dark'
+                className={`p-3.5 rounded-2xl border text-left transition space-y-2 ${profile.theme === 'dark'
                     ? 'border-y2k-cyan ring-2 ring-y2k-cyan/60 bg-[#161224]'
                     : 'border-[#382E5C] bg-[#211B36] hover:border-y2k-lilac'
-                }`}
+                  }`}
               >
                 <Moon className="w-4 h-4 text-[#7AE2F0]" />
                 <div>

@@ -7,9 +7,11 @@ import {
   PointerSensor,
   KeyboardSensor,
   closestCorners,
+  pointerWithin,
   useDroppable,
   useSensor,
   useSensors,
+  type CollisionDetection,
   type DragEndEvent,
   type DragStartEvent,
 } from '@dnd-kit/core';
@@ -29,15 +31,19 @@ import {
   Repeat,
   Calendar,
   CheckSquare,
+  Maximize2,
+  ArrowUpLeft,
 } from 'lucide-react';
-import { formatDayMonth, relativeDue } from '@/lib/dates';
+import { adjustWorkDate, formatDayMonth, relativeDue } from '@/lib/dates';
 import {
   compareViews,
   deriveTaskView,
   DOMAIN_META,
+  isRecurring,
   kanbanStatus,
   matchesDomain,
   STATUS_META,
+  withOccurrenceDone,
   type TaskView,
 } from '@/lib/tasks';
 import { useWorkspace } from './WorkspaceProvider';
@@ -45,6 +51,7 @@ import type { BoardDomain, Task, TaskStatus } from '@/types/workspace';
 
 interface KanbanBoardProps {
   domain: BoardDomain;
+  onOpenTask: (task: Task, occurrenceDate: string | null) => void;
   onCreateTask: (defaults: Partial<Task>) => void;
   onEditTask: (task: Task) => void;
   onDeleteTask: (task: Task) => void;
@@ -76,10 +83,19 @@ const COLUMNS: Array<{
   },
 ];
 
+// Prefer pointerWithin so dropping onto empty columns ALWAYS registers cleanly
+const collisionStrategy: CollisionDetection = (args) => {
+  const pointerHits = pointerWithin(args);
+  if (pointerHits.length > 0) return pointerHits;
+  return closestCorners(args);
+};
+
 function KanbanCard({
   view,
   subStats,
   today,
+  offDaySet,
+  onOpen,
   onEdit,
   onDelete,
   isOverlay = false,
@@ -87,6 +103,8 @@ function KanbanCard({
   view: TaskView;
   subStats: { total: number; done: number };
   today: string;
+  offDaySet: Set<string>;
+  onOpen: (t: Task, d: string | null) => void;
   onEdit: (t: Task) => void;
   onDelete: (t: Task) => void;
   isOverlay?: boolean;
@@ -99,10 +117,16 @@ function KanbanCard({
     : {
         transform: CSS.Transform.toString(transform),
         transition,
-        opacity: isDragging ? 0.35 : 1,
+        opacity: isDragging ? 0.3 : 1,
       };
 
-  const rel = view.date ? relativeDue(view.date, today) : null;
+  const adj =
+    view.date && view.task.domain === 'work'
+      ? adjustWorkDate(view.date, offDaySet)
+      : null;
+  const effDate = adj ? adj.effectiveDate : view.date;
+  const rel = effDate ? relativeDue(effDate, today) : null;
+
   const dueClass =
     rel?.tone === 'overdue' && !view.done
       ? 'bg-rose-100 border-rose-200 text-rose-800'
@@ -116,23 +140,17 @@ function KanbanCard({
     <div
       ref={setNodeRef}
       style={style}
-      className={`p-3.5 rounded-xl bg-white/95 border border-y2k-border space-y-2 transition ${
+      {...(!isOverlay ? attributes : {})}
+      {...(!isOverlay ? listeners : {})}
+      className={`p-3.5 rounded-xl bg-white/95 border border-y2k-border space-y-2 transition select-none touch-none ${
         isOverlay
           ? 'shadow-soft-lilac ring-2 ring-y2k-lilac cursor-grabbing'
-          : 'hover:border-y2k-ink/30 shadow-xs'
+          : 'cursor-grab active:cursor-grabbing hover:border-y2k-ink/40 shadow-xs'
       }`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-1.5 flex-wrap">
-          <button
-            type="button"
-            {...attributes}
-            {...listeners}
-            className="cursor-grab active:cursor-grabbing text-y2k-muted hover:text-y2k-ink p-0.5 -ml-1"
-            title="Arrastar card"
-          >
-            <GripVertical className="w-3.5 h-3.5" />
-          </button>
+          <GripVertical className="w-3.5 h-3.5 text-y2k-muted -ml-1 shrink-0" />
           <span
             className={`font-mono text-[10px] px-2 py-0.5 rounded-full border ${
               DOMAIN_META[view.task.domain].chip
@@ -147,7 +165,18 @@ function KanbanCard({
           )}
         </div>
 
-        <div className="flex items-center gap-0.5 shrink-0">
+        <div
+          className="flex items-center gap-0.5 shrink-0"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            onClick={() => onOpen(view.task, view.date)}
+            className="p-1 rounded-lg text-y2k-muted hover:text-y2k-ink hover:bg-y2k-cyanSoft transition"
+            title="Abrir detalhes e subtasks"
+          >
+            <Maximize2 className="w-3 h-3" />
+          </button>
           <button
             type="button"
             onClick={() => onEdit(view.task)}
@@ -167,13 +196,16 @@ function KanbanCard({
         </div>
       </div>
 
-      <h4
-        className={`font-display font-bold text-xs leading-snug ${
+      <button
+        type="button"
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={() => onOpen(view.task, view.date)}
+        className={`text-left font-display font-bold text-xs leading-snug hover:underline block w-full ${
           view.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'
         }`}
       >
         {view.task.title}
-      </h4>
+      </button>
 
       {view.task.notes && (
         <p className="text-[11px] text-y2k-muted line-clamp-2">{view.task.notes}</p>
@@ -181,29 +213,41 @@ function KanbanCard({
 
       <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-y2k-border/70 flex-wrap">
         <div className="flex items-center gap-1.5 flex-wrap">
-          {view.date && rel && (
+          {effDate && rel && (
             <span
               className={`inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 rounded-full border ${dueClass}`}
             >
               <Calendar className="w-2.5 h-2.5" />
-              <span>{formatDayMonth(view.date)}</span>
+              <span>{formatDayMonth(effDate)}</span>
               {!view.done && <span>/ {rel.label}</span>}
             </span>
           )}
-          {view.recurring && (
-            <span className="inline-flex items-center gap-0.5 font-mono text-[10px] text-y2k-muted">
-              <Repeat className="w-2.5 h-2.5" />
+          {adj?.pulledForward && (
+            <span
+              className="inline-flex items-center gap-0.5 font-mono text-[9px] text-amber-800"
+              title={`Antecipada de ${formatDayMonth(adj.originalDate)} (${adj.reason})`}
+            >
+              <ArrowUpLeft className="w-2.5 h-2.5" />
             </span>
+          )}
+          {view.recurring && (
+            <Repeat className="w-2.5 h-2.5 text-y2k-muted" />
           )}
         </div>
 
         {subStats.total > 0 && (
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-y2k-muted">
+          <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => onOpen(view.task, view.date)}
+            className="inline-flex items-center gap-1 font-mono text-[10px] px-1.5 py-0.5 rounded bg-y2k-lilacSoft/60 text-y2k-ink hover:bg-y2k-lilac/40 transition"
+            title="Ver e editar subtasks"
+          >
             <CheckSquare className="w-3 h-3" />
             <span>
               {subStats.done}/{subStats.total}
             </span>
-          </span>
+          </button>
         )}
       </div>
     </div>
@@ -218,6 +262,8 @@ function KanbanColumn({
   views,
   subStatsByTask,
   today,
+  offDaySet,
+  onOpen,
   onCreate,
   onEdit,
   onDelete,
@@ -229,6 +275,8 @@ function KanbanColumn({
   views: TaskView[];
   subStatsByTask: Map<string, { total: number; done: number }>;
   today: string;
+  offDaySet: Set<string>;
+  onOpen: (t: Task, d: string | null) => void;
   onCreate: () => void;
   onEdit: (t: Task) => void;
   onDelete: (t: Task) => void;
@@ -238,8 +286,8 @@ function KanbanColumn({
   return (
     <div
       ref={setNodeRef}
-      className={`glass-card rounded-2xl p-4 ${shadow} flex flex-col min-h-[480px] transition ${
-        isOver ? 'ring-2 ring-y2k-lilac bg-y2k-lilacSoft/40' : ''
+      className={`glass-card rounded-2xl p-4 ${shadow} flex flex-col min-h-[500px] transition ${
+        isOver ? 'ring-2 ring-y2k-lilac bg-y2k-lilacSoft/45' : ''
       }`}
     >
       <div className="flex items-center justify-between pb-3 mb-3 border-b border-y2k-border">
@@ -271,7 +319,7 @@ function KanbanColumn({
         <div className="space-y-2.5 flex-1">
           {views.length === 0 ? (
             <div className="p-8 text-center font-mono text-[11px] text-y2k-muted border border-dashed border-y2k-border rounded-xl">
-              Arraste um card para ca ou clique em +
+              Solte um card aqui ou clique em +
             </div>
           ) : (
             views.map((view) => (
@@ -280,6 +328,8 @@ function KanbanColumn({
                 view={view}
                 subStats={subStatsByTask.get(view.task.id) ?? { total: 0, done: 0 }}
                 today={today}
+                offDaySet={offDaySet}
+                onOpen={onOpen}
                 onEdit={onEdit}
                 onDelete={onDelete}
               />
@@ -293,15 +343,17 @@ function KanbanColumn({
 
 export default function KanbanBoard({
   domain,
+  onOpenTask,
   onCreateTask,
   onEditTask,
   onDeleteTask,
 }: KanbanBoardProps) {
-  const { snapshot, today, reorderKanban } = useWorkspace();
+  const { snapshot, today, offDays, reorderKanban, showToast } = useWorkspace();
   const [activeId, setActiveId] = useState<string | null>(null);
+  const offDaySet = useMemo(() => new Set(offDays), [offDays]);
 
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
@@ -384,16 +436,22 @@ export default function KanbanBoard({
       return;
     }
 
-    // Moving across columns
+    // Moving across columns (e.g. A Fazer -> Em Andamento -> Concluido)
     const sourceList = byStatus[sourceStatus]
       .filter((v) => v.task.id !== draggedId)
       .map((v, idx) => ({ ...v.task, order_index: idx }));
 
-    const movedTask: Task = {
-      ...draggedView.task,
-      status: targetStatus,
-      completed_at: targetStatus === 'completed' ? now : null,
-    };
+    let movedTask: Task;
+    if (isRecurring(draggedView.task) && targetStatus === 'completed' && draggedView.date) {
+      movedTask = withOccurrenceDone(draggedView.task, draggedView.date, true);
+      showToast('Ocorrencia concluida e proxima data projetada.');
+    } else {
+      movedTask = {
+        ...draggedView.task,
+        status: targetStatus,
+        completed_at: targetStatus === 'completed' ? now : null,
+      };
+    }
 
     const targetListRaw = byStatus[targetStatus].map((v) => v.task);
     const insertAt = Math.max(0, Math.min(targetIndex, targetListRaw.length));
@@ -406,7 +464,7 @@ export default function KanbanBoard({
   return (
     <DndContext
       sensors={sensors}
-      collisionDetection={closestCorners}
+      collisionDetection={collisionStrategy}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
     >
@@ -421,6 +479,8 @@ export default function KanbanBoard({
             views={byStatus[col.status]}
             subStatsByTask={subStatsByTask}
             today={today}
+            offDaySet={offDaySet}
+            onOpen={onOpenTask}
             onCreate={() =>
               onCreateTask({
                 status: col.status,
@@ -439,6 +499,8 @@ export default function KanbanBoard({
             view={activeView}
             subStats={subStatsByTask.get(activeView.task.id) ?? { total: 0, done: 0 }}
             today={today}
+            offDaySet={offDaySet}
+            onOpen={() => {}}
             onEdit={() => {}}
             onDelete={() => {}}
             isOverlay
