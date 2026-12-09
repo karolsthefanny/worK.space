@@ -64,7 +64,7 @@ export default function LoginForm() {
                 wor<span className="brand-k">K</span>.space
               </div>
               <span className="font-mono text-[11px] text-y2k-muted block mt-0.5">
-                KarolOS // /workaspace/
+                worK.space
               </span>
             </div>
           </div>
@@ -186,7 +186,7 @@ export default function LoginForm() {
           <span>Entrar com Conta Demo</span>
         </button>
 
-        <div className="mt-5 pt-4 border-t border-y2k-border text-center">
+        <div className="mt-5 pt-4 border-t border-y2k-border flex flex-col items-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -200,6 +200,12 @@ export default function LoginForm() {
               ? 'Ainda nao tem conta? Criar acesso gratuito'
               : 'Ja possui conta? Voltar para o login'}
           </button>
+          <a
+            href="/workspace?mode=local"
+            className="font-mono text-[11px] text-y2k-muted hover:text-y2k-ink underline"
+          >
+            Abrir em Modo Local (localStorage)
+          </a>
         </div>
       </div>
     </div>

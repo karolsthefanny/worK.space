@@ -6,13 +6,22 @@ export async function updateSession(request: NextRequest) {
     request,
   });
 
+  const pathname = request.nextUrl.pathname;
+  const isLocalMode = request.nextUrl.searchParams.get('mode') === 'local';
+
+  // Allow explicit local mode testing (localStorage fallback)
+  if (isLocalMode && pathname.startsWith('/workspace')) {
+    return supabaseResponse;
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseAnonKey) {
-    if (request.nextUrl.pathname.startsWith('/workspace')) {
+    if (pathname === '/') {
       const url = request.nextUrl.clone();
-      url.pathname = '/login';
+      url.pathname = '/workspace';
+      url.searchParams.set('mode', 'local');
       return NextResponse.redirect(url);
     }
     return supabaseResponse;
@@ -47,9 +56,6 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
-
-  // Protect all /workspace routes
   if (!user && pathname.startsWith('/workspace')) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
@@ -57,14 +63,12 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Redirect authenticated users away from /login or /
   if (user && (pathname === '/login' || pathname === '/')) {
     const url = request.nextUrl.clone();
     url.pathname = '/workspace';
     return NextResponse.redirect(url);
   }
 
-  // Redirect unauthenticated users from / to /login
   if (!user && pathname === '/') {
     const url = request.nextUrl.clone();
     url.pathname = '/login';

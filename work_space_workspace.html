@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +8,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -76,13 +79,16 @@
       transition: all 0.15s ease;
       flex-shrink: 0;
     }
+
     .clean-checkbox:hover {
       border-color: #2D223C;
     }
+
     .clean-checkbox:checked {
       background: linear-gradient(135deg, #FFA6CE 0%, #CBB2FE 100%);
       border-color: #2D223C;
     }
+
     .clean-checkbox:checked::before {
       content: "✓";
       font-size: 0.75rem;
@@ -94,38 +100,54 @@
       width: 6px;
       height: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: transparent;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #D8C7F8;
       border-radius: 9999px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #B79CED;
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     .animate-tab {
       animation: fadeSlide 0.22s ease-out forwards;
     }
   </style>
 </head>
+
 <body class="min-h-screen font-sans antialiased selection:bg-y2k-pink/40 selection:text-y2k-ink">
 
   <!-- ==================== AUTH / LOGIN SCREEN (PORTFOLIO READY) ==================== -->
-  <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#FFF6FA] via-[#F7F3FF] to-[#EFFCFF]">
-    <div class="absolute inset-0 bg-[radial-gradient(#CBB2FE_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none"></div>
+  <div id="authScreen"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#FFF6FA] via-[#F7F3FF] to-[#EFFCFF]">
+    <div
+      class="absolute inset-0 bg-[radial-gradient(#CBB2FE_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none">
+    </div>
     <div class="absolute top-16 left-1/4 w-72 h-72 bg-y2k-pink/25 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute bottom-16 right-1/4 w-72 h-72 bg-y2k-cyan/25 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="relative w-full max-w-md glass-card rounded-3xl p-7 sm:p-8 shadow-retro">
       <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft flex items-center justify-center border-[1.5px] border-y2k-border shadow-retro">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft flex items-center justify-center border-[1.5px] border-y2k-border shadow-retro">
             <span class="font-display font-bold text-lg brand-k">K</span>
           </div>
           <div>
@@ -135,28 +157,33 @@
             <span class="font-mono text-[11px] text-y2k-muted block mt-0.5">/workáspace/</span>
           </div>
         </div>
-        <span class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-y2k-lilacSoft border border-y2k-border text-y2k-ink shadow-retro">
+        <span
+          class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-y2k-lilacSoft border border-y2k-border text-y2k-ink shadow-retro">
           PORTFOLIO READY ★
         </span>
       </div>
 
       <h1 class="font-display text-2xl font-bold text-y2k-ink mb-1">Bem-vinda de volta, Karol</h1>
-      <p class="text-xs text-y2k-muted mb-5">Sua central unificada de rotina acadêmica, gestão fiscal e visão estratégica 2027.</p>
+      <p class="text-xs text-y2k-muted mb-5">Sua central unificada de rotina acadêmica, gestão fiscal e visão
+        estratégica 2027.</p>
 
       <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
         <div>
           <label class="block text-xs font-semibold text-y2k-ink mb-1">E-mail</label>
-          <input type="email" id="authEmailInput" required value="karol@work.space" placeholder="voce@work.space" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink transition" />
+          <input type="email" id="authEmailInput" required value="karol@work.space" placeholder="voce@work.space"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink transition" />
         </div>
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="text-xs font-semibold text-y2k-ink">Senha</label>
             <span class="font-mono text-[10px] text-y2k-muted">LOCAL SESSION</span>
           </div>
-          <input type="password" id="authPassInput" required value="••••••••••••" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink transition" />
+          <input type="password" id="authPassInput" required value="••••••••••••" placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink transition" />
         </div>
 
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs tracking-wide hover:bg-y2k-ink/90 transition shadow-retro">
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs tracking-wide hover:bg-y2k-ink/90 transition shadow-retro">
           Entrar no worK.space
         </button>
       </form>
@@ -167,7 +194,8 @@
         <div class="border-t border-y2k-border w-full"></div>
       </div>
 
-      <button type="button" onclick="loginAsDemo()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft hover:brightness-95 border-[1.5px] border-y2k-border text-y2k-ink font-display font-bold text-xs shadow-retro transition flex items-center justify-center gap-2">
+      <button type="button" onclick="loginAsDemo()"
+        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft hover:brightness-95 border-[1.5px] border-y2k-border text-y2k-ink font-display font-bold text-xs shadow-retro transition flex items-center justify-center gap-2">
         <span>✦ Entrar com Conta Demo (Karol)</span>
       </button>
     </div>
@@ -180,10 +208,11 @@
     <header class="sticky top-0 z-30 glass-card border-b-[1.5px] border-y2k-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 gap-3">
-          
+
           <!-- Brand Logo -->
           <div class="flex items-center gap-2.5 shrink-0">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft flex items-center justify-center border-[1.5px] border-y2k-border shadow-retro">
+            <div
+              class="w-9 h-9 rounded-xl bg-gradient-to-tr from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft flex items-center justify-center border-[1.5px] border-y2k-border shadow-retro">
               <span class="font-display font-bold text-base brand-k">K</span>
             </div>
             <div>
@@ -199,33 +228,35 @@
 
           <!-- Global Search -->
           <div class="relative flex-1 max-w-md">
-            <input 
-              type="text" 
-              id="globalSearch"
-              oninput="handleGlobalSearch(this.value)"
+            <input type="text" id="globalSearch" oninput="handleGlobalSearch(this.value)"
               placeholder="Buscar demanda, disciplina, cliente, CNPJ ou meta 2027..."
-              class="w-full pl-9 pr-8 py-2 rounded-xl bg-white/85 border-[1.5px] border-y2k-border text-xs text-y2k-ink placeholder:text-y2k-muted/70 focus:outline-none focus:border-y2k-ink/40 focus:bg-white transition"
-            />
-            <svg class="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              class="w-full pl-9 pr-8 py-2 rounded-xl bg-white/85 border-[1.5px] border-y2k-border text-xs text-y2k-ink placeholder:text-y2k-muted/70 focus:outline-none focus:border-y2k-ink/40 focus:bg-white transition" />
+            <svg class="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-2.5" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
-            <button id="clearSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-2 text-xs text-y2k-muted hover:text-y2k-ink font-mono">×</button>
+            <button id="clearSearchBtn" onclick="clearGlobalSearch()"
+              class="hidden absolute right-2.5 top-2 text-xs text-y2k-muted hover:text-y2k-ink font-mono">×</button>
           </div>
 
           <!-- Right Actions -->
           <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <button onclick="openNewDemandModal()" class="px-3.5 py-2 rounded-xl bg-y2k-ink hover:bg-y2k-ink/90 text-white font-display font-semibold text-xs transition shadow-retro flex items-center gap-1.5">
+            <button onclick="openNewDemandModal()"
+              class="px-3.5 py-2 rounded-xl bg-y2k-ink hover:bg-y2k-ink/90 text-white font-display font-semibold text-xs transition shadow-retro flex items-center gap-1.5">
               <span>+</span>
               <span class="hidden sm:inline">Nova Demanda</span>
               <span class="sm:hidden">Nova</span>
             </button>
 
-            <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border-[1.5px] border-y2k-border">
+            <div
+              class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border-[1.5px] border-y2k-border">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               <span id="headerUserName" class="text-xs font-semibold text-y2k-ink">Karol Menezes</span>
             </div>
 
-            <button onclick="logoutWorkspace()" title="Sair do worK.space" class="px-3 py-2 rounded-xl bg-white/85 hover:bg-y2k-pinkSoft border-[1.5px] border-y2k-border text-y2k-ink font-display font-semibold text-xs transition flex items-center gap-1">
+            <button onclick="logoutWorkspace()" title="Sair do worK.space"
+              class="px-3 py-2 rounded-xl bg-white/85 hover:bg-y2k-pinkSoft border-[1.5px] border-y2k-border text-y2k-ink font-display font-semibold text-xs transition flex items-center gap-1">
               <span>Sair</span>
             </button>
           </div>
@@ -233,16 +264,20 @@
 
         <!-- 4 MAIN NAVIGATION TABS -->
         <nav class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5">
-          <button onclick="switchMainTab('hub')" id="nav-hub" class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-semibold bg-y2k-ink text-white shadow-retro whitespace-nowrap transition">
+          <button onclick="switchMainTab('hub')" id="nav-hub"
+            class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-semibold bg-y2k-ink text-white shadow-retro whitespace-nowrap transition">
             ✦ Hub Central
           </button>
-          <button onclick="switchMainTab('academic')" id="nav-academic" class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border-[1.5px] border-y2k-border whitespace-nowrap transition">
+          <button onclick="switchMainTab('academic')" id="nav-academic"
+            class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border-[1.5px] border-y2k-border whitespace-nowrap transition">
             🎓 Vertente Acadêmica & Rotina
           </button>
-          <button onclick="switchMainTab('work')" id="nav-work" class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border-[1.5px] border-y2k-border whitespace-nowrap transition">
+          <button onclick="switchMainTab('work')" id="nav-work"
+            class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border-[1.5px] border-y2k-border whitespace-nowrap transition">
             💼 Vertente Trabalho (Contábil & Fiscal)
           </button>
-          <button onclick="switchMainTab('vision2027')" id="nav-vision2027" class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border-[1.5px] border-y2k-border whitespace-nowrap transition">
+          <button onclick="switchMainTab('vision2027')" id="nav-vision2027"
+            class="main-nav-btn px-3.5 py-1.5 rounded-full text-xs font-display font-medium bg-white/75 hover:bg-white text-y2k-muted hover:text-y2k-ink border-[1.5px] border-y2k-border whitespace-nowrap transition">
             🚀 Mapa de Visão 2027
           </button>
         </nav>
@@ -256,23 +291,27 @@
       <div id="searchResultsBanner" class="hidden mb-6 glass-card rounded-2xl p-4 shadow-retro">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
-            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-y2k-lilacSoft border border-y2k-border text-y2k-ink font-semibold">BUSCA GLOBAL</span>
+            <span
+              class="font-mono text-[10px] px-2 py-0.5 rounded bg-y2k-lilacSoft border border-y2k-border text-y2k-ink font-semibold">BUSCA
+              GLOBAL</span>
             <span id="searchQueryLabel" class="text-xs font-semibold text-y2k-ink"></span>
           </div>
-          <button onclick="clearGlobalSearch()" class="text-xs text-y2k-muted hover:text-y2k-ink underline">Limpar</button>
+          <button onclick="clearGlobalSearch()"
+            class="text-xs text-y2k-muted hover:text-y2k-ink underline">Limpar</button>
         </div>
         <div id="globalSearchGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
       <!-- ==================== TAB 1: HUB CENTRAL (TUDO EM UM) ==================== -->
       <section id="tab-hub" class="animate-tab space-y-6">
-        
+
         <!-- 4 Executive Metrics -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           <div class="glass-card rounded-2xl p-4 shadow-retro flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-medium text-y2k-muted">Tarefas Totais</span>
-              <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">WORKSPACE</span>
+              <span
+                class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">WORKSPACE</span>
             </div>
             <div class="flex items-baseline gap-2">
               <span id="hubMetricTotal" class="font-display text-2xl sm:text-3xl font-bold text-y2k-ink">0</span>
@@ -284,7 +323,9 @@
           <div class="glass-card rounded-2xl p-4 shadow-retro-pink flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-medium text-y2k-muted">Concluídas</span>
-              <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60">FEITO ★</span>
+              <span
+                class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60">FEITO
+                ★</span>
             </div>
             <div class="flex items-baseline gap-2">
               <span id="hubMetricDone" class="font-display text-2xl sm:text-3xl font-bold text-y2k-ink">0</span>
@@ -296,21 +337,26 @@
           <div class="glass-card rounded-2xl p-4 shadow-retro flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-medium text-y2k-muted">Progresso Geral</span>
-              <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">STATUS</span>
+              <span
+                class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">STATUS</span>
             </div>
             <div class="flex items-baseline gap-2">
               <span id="hubMetricPct" class="font-display text-2xl sm:text-3xl font-bold text-y2k-ink">0%</span>
               <span id="hubMetricPctSub" class="font-mono text-[11px] text-y2k-muted">0/0</span>
             </div>
             <div class="w-full bg-y2k-lilacSoft h-1.5 rounded-full mt-2.5 overflow-hidden">
-              <div id="hubOverallBar" class="bg-gradient-to-r from-y2k-pink via-y2k-lilac to-y2k-cyan h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div id="hubOverallBar"
+                class="bg-gradient-to-r from-y2k-pink via-y2k-lilac to-y2k-cyan h-full rounded-full transition-all duration-500"
+                style="width: 0%"></div>
             </div>
           </div>
 
           <div class="glass-card rounded-2xl p-4 shadow-retro-cyan flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-medium text-y2k-muted">Foco Acadêmico</span>
-              <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70">PROVA 06/10</span>
+              <span
+                class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70">PROVA
+                06/10</span>
             </div>
             <div class="flex items-baseline gap-2">
               <span class="font-display text-2xl sm:text-3xl font-bold text-y2k-ink">LFC</span>
@@ -322,13 +368,14 @@
 
         <!-- SISTEMA DOS 3 POTES (GESTÃO POR MENOR ATRITO) -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          
+
           <!-- Pote 1: Must-Do -->
           <div class="glass-card rounded-2xl p-5 shadow-retro-pink flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/70 font-semibold text-y2k-ink">
-                  🍯 POTE 1 • MUST-DO DE HOJE
+                <span
+                  class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/70 font-semibold text-y2k-ink">
+                  POTE 1 • MUST-DO DE HOJE
                 </span>
                 <span id="pote1Counter" class="font-mono text-xs text-y2k-muted">0/3</span>
               </div>
@@ -339,8 +386,11 @@
             </div>
 
             <div class="mt-4 pt-3 border-t border-y2k-border flex gap-1.5">
-              <input type="text" id="newPote1Input" placeholder="Nova ação (máx 3 ativas)..." onkeypress="if(event.key==='Enter') addPote1Item()" class="w-full px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
-              <button onclick="addPote1Item()" class="px-3 py-1.5 rounded-xl bg-y2k-pinkSoft hover:bg-y2k-pink/40 border-[1.5px] border-y2k-pink text-xs font-bold text-y2k-ink">+</button>
+              <input type="text" id="newPote1Input" placeholder="Nova ação (máx 3 ativas)..."
+                onkeypress="if(event.key==='Enter') addPote1Item()"
+                class="w-full px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+              <button onclick="addPote1Item()"
+                class="px-3 py-1.5 rounded-xl bg-y2k-pinkSoft hover:bg-y2k-pink/40 border-[1.5px] border-y2k-pink text-xs font-bold text-y2k-ink">+</button>
             </div>
           </div>
 
@@ -348,25 +398,32 @@
           <div class="glass-card rounded-2xl p-5 shadow-retro-cyan flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70 font-semibold text-y2k-ink">
-                  🧪 POTE 2 • MICRODOSE DIÁRIA
+                <span
+                  class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70 font-semibold text-y2k-ink">
+                  POTE 2 • MICRODOSE DIÁRIA
                 </span>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white border border-y2k-border">30–40 MIN</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white border border-y2k-border">30–40
+                  MIN</span>
               </div>
               <h2 class="font-display text-base font-bold text-y2k-ink mb-1">Estudo Ativo Sem Surto</h2>
               <p class="text-xs text-y2k-muted mb-3.5">Fatiar LFC e Engenharia de Dados antes da prova de 06/10.</p>
 
-              <div class="p-4 rounded-2xl bg-gradient-to-r from-y2k-cyanSoft/70 via-white to-y2k-lilacSoft/70 border-[1.5px] border-y2k-border text-center mb-3">
+              <div
+                class="p-4 rounded-2xl bg-gradient-to-r from-y2k-cyanSoft/70 via-white to-y2k-lilacSoft/70 border-[1.5px] border-y2k-border text-center mb-3">
                 <span class="font-mono text-[10px] text-y2k-muted uppercase block mb-1">POMODORO LFC / ENG. DADOS</span>
-                <div id="hubTimerDisplay" class="font-mono text-4xl font-bold text-y2k-ink tracking-wider mb-3">30:00</div>
+                <div id="hubTimerDisplay" class="font-mono text-4xl font-bold text-y2k-ink tracking-wider mb-3">30:00
+                </div>
                 <div class="flex items-center justify-center gap-2">
-                  <button onclick="togglePomodoro()" id="hubTimerToggleBtn" class="px-4 py-1.5 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs hover:bg-y2k-ink/90 transition">
+                  <button onclick="togglePomodoro()" id="hubTimerToggleBtn"
+                    class="px-4 py-1.5 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs hover:bg-y2k-ink/90 transition">
                     ▶ Play
                   </button>
-                  <button onclick="pausePomodoro()" class="px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-y2k-ink font-mono text-xs hover:bg-y2k-pinkSoft transition">
+                  <button onclick="pausePomodoro()"
+                    class="px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-y2k-ink font-mono text-xs hover:bg-y2k-pinkSoft transition">
                     ⏸ Pause
                   </button>
-                  <button onclick="resetPomodoro()" class="px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-y2k-ink font-mono text-xs hover:bg-y2k-lilacSoft transition">
+                  <button onclick="resetPomodoro()"
+                    class="px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-y2k-ink font-mono text-xs hover:bg-y2k-lilacSoft transition">
                     ↺ Reset
                   </button>
                 </div>
@@ -379,7 +436,8 @@
 
             <div class="mt-4 pt-3 border-t border-y2k-border flex items-center justify-between text-[11px]">
               <span class="text-y2k-muted">Provas: 06/10</span>
-              <button onclick="switchMainTab('academic')" class="font-display font-semibold text-y2k-ink hover:underline">Ver Grade & Matérias →</button>
+              <button onclick="switchMainTab('academic')"
+                class="font-display font-semibold text-y2k-ink hover:underline">Ver Grade & Matérias →</button>
             </div>
           </div>
 
@@ -387,39 +445,55 @@
           <div class="glass-card rounded-2xl p-5 shadow-retro flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-lilac/80 font-semibold text-y2k-ink">
-                  🅿️ POTE 3 • ESTACIONAMENTO
+                <span
+                  class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-lilac/80 font-semibold text-y2k-ink">
+                  POTE 3 • ESTACIONAMENTO
                 </span>
                 <span id="parkingCount" class="font-mono text-xs text-y2k-muted">0 itens</span>
               </div>
               <h2 class="font-display text-base font-bold text-y2k-ink mb-1">Em Espera (Sem Culpa)</h2>
-              <p class="text-xs text-y2k-muted mb-3.5">Ideias e demandas futuras anotadas para não roubar foco agora.</p>
+              <p class="text-xs text-y2k-muted mb-3.5">Ideias e demandas futuras anotadas para não roubar foco agora.
+              </p>
 
               <div id="parkingLotList" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
             </div>
 
             <div class="mt-4 pt-3 border-t border-y2k-border flex gap-1.5">
-              <input type="text" id="newParkingInput" placeholder="Adicionar ideia ao estacionamento..." onkeypress="if(event.key==='Enter') addParkingItem()" class="w-full px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
-              <button onclick="addParkingItem()" class="px-3 py-1.5 rounded-xl bg-y2k-lilacSoft hover:bg-y2k-lilac/40 border-[1.5px] border-y2k-lilac text-xs font-bold text-y2k-ink">+</button>
+              <input type="text" id="newParkingInput" placeholder="Adicionar ideia ao estacionamento..."
+                onkeypress="if(event.key==='Enter') addParkingItem()"
+                class="w-full px-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+              <button onclick="addParkingItem()"
+                class="px-3 py-1.5 rounded-xl bg-y2k-lilacSoft hover:bg-y2k-lilac/40 border-[1.5px] border-y2k-lilac text-xs font-bold text-y2k-ink">+</button>
             </div>
           </div>
         </div>
 
         <!-- FEED UNIFICADO DE PENDÊNCIAS & PRAZOS -->
         <div class="glass-card rounded-2xl p-5 shadow-retro">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-y2k-border">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-y2k-border">
             <div>
               <h3 class="font-display text-base font-bold text-y2k-ink flex items-center gap-2">
                 <span>Feed Unificado de Pendências & Prazos</span>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">TUDO EM UM</span>
+                <span
+                  class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">TUDO
+                  EM UM</span>
               </h3>
-              <p class="text-xs text-y2k-muted">Demandas urgentes do trabalho, faculdade e pessoal — conclua direto daqui.</p>
+              <p class="text-xs text-y2k-muted">Demandas urgentes do trabalho, faculdade e pessoal — conclua direto
+                daqui.</p>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <button onclick="filterHubFeed('Todas')" class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-semibold bg-y2k-ink text-white">Todas</button>
-              <button onclick="filterHubFeed('Acadêmico')" class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">🎓 Acadêmico</button>
-              <button onclick="filterHubFeed('Trabalho')" class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">💼 Trabalho</button>
-              <button onclick="filterHubFeed('Pessoal')" class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">✨ Pessoal</button>
+              <button onclick="filterHubFeed('Todas')"
+                class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-semibold bg-y2k-ink text-white">Todas</button>
+              <button onclick="filterHubFeed('Acadêmico')"
+                class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">🎓
+                Acadêmico</button>
+              <button onclick="filterHubFeed('Trabalho')"
+                class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">💼
+                Trabalho</button>
+              <button onclick="filterHubFeed('Pessoal')"
+                class="hub-feed-filter px-3 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">✨
+                Pessoal</button>
             </div>
           </div>
 
@@ -429,29 +503,36 @@
 
       <!-- ==================== TAB 2: VERTENTE ACADÊMICA & ROTINA ==================== -->
       <section id="tab-academic" class="hidden animate-tab space-y-6">
-        
+
         <!-- Grade Semanal & Janelas Reais -->
         <div class="glass-card rounded-2xl p-5 shadow-retro">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-y2k-border">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-y2k-border">
             <div>
               <div class="flex items-center gap-2">
                 <h2 class="font-display text-lg font-bold text-y2k-ink">Grade Semanal & Janelas Reais</h2>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70">SEG–DOM</span>
+                <span
+                  class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70">SEG–DOM</span>
               </div>
-              <p class="text-xs text-y2k-muted">Mapeamento realista de trabalho, deslocamento UFS, aulas e janelas de microdose.</p>
+              <p class="text-xs text-y2k-muted">Mapeamento realista de trabalho, deslocamento UFS, aulas e janelas de
+                microdose.</p>
             </div>
-            <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-amber-100/90 border border-amber-300 text-amber-900 font-semibold self-start sm:self-auto">
+            <span
+              class="font-mono text-[11px] px-3 py-1 rounded-full bg-amber-100/90 border border-amber-300 text-amber-900 font-semibold self-start sm:self-auto">
               ★ Destaque Ouro: Segunda sem aula à noite!
             </span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
             <!-- Segunda (Ouro) -->
-            <div class="rounded-xl bg-gradient-to-b from-amber-50/90 to-white border-[1.5px] border-amber-300 p-3 flex flex-col justify-between">
+            <div
+              class="rounded-xl bg-gradient-to-b from-amber-50/90 to-white border-[1.5px] border-amber-300 p-3 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-amber-200">
                   <span class="font-display font-bold text-xs text-y2k-ink">Segunda</span>
-                  <span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-amber-200/80 text-amber-950 font-bold">OURO ★</span>
+                  <span
+                    class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-amber-200/80 text-amber-950 font-bold">OURO
+                    ★</span>
                 </div>
                 <div class="space-y-2 text-[11px]">
                   <div class="p-2 rounded-lg bg-white/90 border border-y2k-border">
@@ -597,7 +678,8 @@
             </div>
 
             <!-- Domingo -->
-            <div class="rounded-xl bg-gradient-to-b from-y2k-pinkSoft/60 to-white border-[1.5px] border-y2k-pink/70 p-3 flex flex-col justify-between">
+            <div
+              class="rounded-xl bg-gradient-to-b from-y2k-pinkSoft/60 to-white border-[1.5px] border-y2k-pink/70 p-3 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-y2k-border">
                   <span class="font-display font-bold text-xs text-y2k-ink">Domingo</span>
@@ -621,15 +703,17 @@
 
         <!-- Disciplinas & Foco do Semestre + Ritual 15 Minutos -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          
+
           <!-- Disciplinas & Foco do Semestre (7 Cols) -->
           <div class="lg:col-span-7 glass-card rounded-2xl p-5 shadow-retro">
             <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-y2k-border">
               <div>
                 <h3 class="font-display text-base font-bold text-y2k-ink">Disciplinas & Foco do Semestre (UFS)</h3>
-                <p class="text-xs text-y2k-muted">Clique para registrar progresso de estudo ou marcar revisão concluída.</p>
+                <p class="text-xs text-y2k-muted">Clique para registrar progresso de estudo ou marcar revisão concluída.
+                </p>
               </div>
-              <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">5 MATÉRIAS</span>
+              <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border">5
+                MATÉRIAS</span>
             </div>
 
             <div id="subjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -643,7 +727,9 @@
                   <h3 class="font-display text-base font-bold text-y2k-ink">Ritual "Minha Rotina em Ordem"</h3>
                   <p class="text-xs text-y2k-muted">Checklist semanal rápido de 15 minutos.</p>
                 </div>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60 font-bold">15 MIN</span>
+                <span
+                  class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60 font-bold">15
+                  MIN</span>
               </div>
 
               <div id="weeklyRitualList" class="space-y-2.5"></div>
@@ -651,7 +737,8 @@
 
             <div class="mt-4 pt-3 border-t border-y2k-border flex items-center justify-between">
               <span class="font-mono text-[10px] text-y2k-muted">Feito é melhor que perfeito ★</span>
-              <button onclick="resetWeeklyRitual()" class="font-mono text-[11px] text-y2k-ink hover:underline">Desmarcar ritual</button>
+              <button onclick="resetWeeklyRitual()" class="font-mono text-[11px] text-y2k-ink hover:underline">Desmarcar
+                ritual</button>
             </div>
           </div>
         </div>
@@ -659,27 +746,36 @@
 
       <!-- ==================== TAB 3: VERTENTE TRABALHO (CONTÁBIL & FISCAL) ==================== -->
       <section id="tab-work" class="hidden animate-tab space-y-5">
-        
+
         <!-- Sub-navigation & Status Filters -->
-        <div class="glass-card rounded-2xl p-4 shadow-retro flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div
+          class="glass-card rounded-2xl p-4 shadow-retro flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button onclick="switchWorkSubtab('schedule')" id="workSub-schedule" class="work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-y2k-ink text-white transition">
+            <button onclick="switchWorkSubtab('schedule')" id="workSub-schedule"
+              class="work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-y2k-ink text-white transition">
               📅 Cronograma por Prazo
             </button>
-            <button onclick="switchWorkSubtab('kanban')" id="workSub-kanban" class="work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-medium bg-white border-[1.5px] border-y2k-border text-y2k-muted hover:text-y2k-ink transition">
+            <button onclick="switchWorkSubtab('kanban')" id="workSub-kanban"
+              class="work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-medium bg-white border-[1.5px] border-y2k-border text-y2k-muted hover:text-y2k-ink transition">
               🗂 Quadro Kanban
             </button>
-            <button onclick="switchWorkSubtab('vault')" id="workSub-vault" class="work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-medium bg-white border-[1.5px] border-y2k-border text-y2k-muted hover:text-y2k-ink transition">
+            <button onclick="switchWorkSubtab('vault')" id="workSub-vault"
+              class="work-sub-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-medium bg-white border-[1.5px] border-y2k-border text-y2k-muted hover:text-y2k-ink transition">
               🔐 Cofre de Clientes & Acessos
             </button>
           </div>
 
           <!-- Status Filter Pills -->
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button onclick="setWorkStatusFilter('all')" class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-y2k-lilacSoft border border-y2k-lilac text-y2k-ink">Todas</button>
-            <button onclick="setWorkStatusFilter('pending')" class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">Pendentes</button>
-            <button onclick="setWorkStatusFilter('in-progress')" class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">Em Andamento</button>
-            <button onclick="setWorkStatusFilter('completed')" class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">Concluídas</button>
+            <button onclick="setWorkStatusFilter('all')"
+              class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-y2k-lilacSoft border border-y2k-lilac text-y2k-ink">Todas</button>
+            <button onclick="setWorkStatusFilter('pending')"
+              class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">Pendentes</button>
+            <button onclick="setWorkStatusFilter('in-progress')"
+              class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">Em
+              Andamento</button>
+            <button onclick="setWorkStatusFilter('completed')"
+              class="work-status-pill px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink">Concluídas</button>
           </div>
         </div>
 
@@ -687,17 +783,36 @@
         <div id="workView-schedule" class="space-y-4">
           <div class="glass-card rounded-2xl p-3 flex items-center gap-1.5 overflow-x-auto">
             <span class="font-mono text-[10px] text-y2k-muted px-2 shrink-0">DATAS:</span>
-            <button onclick="setWorkDateFilter('all')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs font-semibold bg-y2k-ink text-white shrink-0">Todos</button>
-            <button onclick="setWorkDateFilter('01')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia 01</button>
-            <button onclick="setWorkDateFilter('01-05')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">01-05</button>
-            <button onclick="setWorkDateFilter('03')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia 03</button>
-            <button onclick="setWorkDateFilter('05')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia 05</button>
-            <button onclick="setWorkDateFilter('10')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia 10</button>
-            <button onclick="setWorkDateFilter('15')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia 15</button>
-            <button onclick="setWorkDateFilter('20')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia 20</button>
-            <button onclick="setWorkDateFilter('25')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia 25</button>
-            <button onclick="setWorkDateFilter('30')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia 30</button>
-            <button onclick="setWorkDateFilter('recorrente')" class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Recorrentes</button>
+            <button onclick="setWorkDateFilter('all')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs font-semibold bg-y2k-ink text-white shrink-0">Todos</button>
+            <button onclick="setWorkDateFilter('01')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              01</button>
+            <button onclick="setWorkDateFilter('01-05')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">01-05</button>
+            <button onclick="setWorkDateFilter('03')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              03</button>
+            <button onclick="setWorkDateFilter('05')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              05</button>
+            <button onclick="setWorkDateFilter('10')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              10</button>
+            <button onclick="setWorkDateFilter('15')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              15</button>
+            <button onclick="setWorkDateFilter('20')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              20</button>
+            <button onclick="setWorkDateFilter('25')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              25</button>
+            <button onclick="setWorkDateFilter('30')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Dia
+              30</button>
+            <button onclick="setWorkDateFilter('recorrente')"
+              class="work-date-pill px-2.5 py-1 rounded-lg font-mono text-xs bg-white border border-y2k-border text-y2k-ink hover:bg-y2k-lilacSoft shrink-0">Recorrentes</button>
           </div>
 
           <div id="workScheduleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -711,7 +826,8 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-y2k-pink"></span>
                 <h3 class="font-display font-bold text-sm text-y2k-ink">A Fazer / Pendente</h3>
               </div>
-              <span id="kbCount-pending" class="font-mono text-xs px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60">0</span>
+              <span id="kbCount-pending"
+                class="font-mono text-xs px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60">0</span>
             </div>
             <div id="kbCol-pending" class="space-y-3 flex-1 overflow-y-auto pr-1"></div>
           </div>
@@ -722,7 +838,8 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-y2k-cyan"></span>
                 <h3 class="font-display font-bold text-sm text-y2k-ink">Em Andamento</h3>
               </div>
-              <span id="kbCount-in-progress" class="font-mono text-xs px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/60">0</span>
+              <span id="kbCount-in-progress"
+                class="font-mono text-xs px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/60">0</span>
             </div>
             <div id="kbCol-in-progress" class="space-y-3 flex-1 overflow-y-auto pr-1"></div>
           </div>
@@ -733,7 +850,8 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                 <h3 class="font-display font-bold text-sm text-y2k-ink">Concluído</h3>
               </div>
-              <span id="kbCount-completed" class="font-mono text-xs px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">0</span>
+              <span id="kbCount-completed"
+                class="font-mono text-xs px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">0</span>
             </div>
             <div id="kbCol-completed" class="space-y-3 flex-1 overflow-y-auto pr-1"></div>
           </div>
@@ -744,12 +862,17 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
               <h3 class="font-display text-base font-bold text-y2k-ink">Cofre de Clientes & Credenciais Fiscais</h3>
-              <p class="text-xs text-y2k-muted">Senhas GOV/e-CAC mascaradas por segurança. Clique no olhinho para revelar ou copie com 1 clique.</p>
+              <p class="text-xs text-y2k-muted">Senhas GOV/e-CAC mascaradas por segurança. Clique no olhinho para
+                revelar ou copie com 1 clique.</p>
             </div>
             <div class="relative w-full sm:w-64">
-              <input type="text" id="vaultSearchInput" oninput="renderVaultTable(this.value)" placeholder="Filtrar cliente, CNPJ ou CPF..." class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
-              <svg class="w-3.5 h-3.5 text-y2k-muted absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              <input type="text" id="vaultSearchInput" oninput="renderVaultTable(this.value)"
+                placeholder="Filtrar cliente, CNPJ ou CPF..."
+                class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+              <svg class="w-3.5 h-3.5 text-y2k-muted absolute left-2.5 top-2" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
           </div>
@@ -774,12 +897,14 @@
 
       <!-- ==================== TAB 4: MAPA DE VISÃO 2027 ==================== -->
       <section id="tab-vision2027" class="hidden animate-tab space-y-6">
-        
+
         <!-- Banner -->
-        <div class="glass-card rounded-2xl p-5 shadow-retro-pink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div
+          class="glass-card rounded-2xl p-5 shadow-retro-pink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 mb-1">
-              <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/70 font-semibold text-y2k-ink">
+              <span
+                class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/70 font-semibold text-y2k-ink">
                 STRATEGIC HORIZON // 2027
               </span>
               <span class="font-mono text-[10px] text-y2k-muted">/workáspace/</span>
@@ -787,9 +912,11 @@
             <h2 class="font-display text-xl font-bold text-y2k-ink">
               wor<span class="brand-k">K</span>.space // Vision Board & Roadmap 2027 ✦
             </h2>
-            <p class="text-xs text-y2k-muted">Planejamento anual por pilares estratégicos, semestres, trimestres e visão mensal.</p>
+            <p class="text-xs text-y2k-muted">Planejamento anual por pilares estratégicos, semestres, trimestres e visão
+              mensal.</p>
           </div>
-          <div class="flex items-center gap-2 bg-white/90 px-3.5 py-2 rounded-xl border-[1.5px] border-y2k-border shadow-retro">
+          <div
+            class="flex items-center gap-2 bg-white/90 px-3.5 py-2 rounded-xl border-[1.5px] border-y2k-border shadow-retro">
             <span class="font-mono text-xs text-y2k-muted">Metas 2027:</span>
             <span id="visionProgressBadge" class="font-mono text-sm font-bold text-y2k-ink">0/0</span>
           </div>
@@ -800,19 +927,24 @@
 
         <!-- Temporal Horizon Selector -->
         <div class="glass-card rounded-2xl p-5 shadow-retro">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-y2k-border">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-y2k-border">
             <div>
               <h3 class="font-display text-base font-bold text-y2k-ink">Desdobramento Temporal 2027</h3>
               <p class="text-xs text-y2k-muted">Marque entregas concluídas ou adicione novas metas em cada período.</p>
             </div>
-            <div class="flex items-center gap-1 p-1 rounded-xl bg-y2k-lilacSoft/80 border-[1.5px] border-y2k-border self-start sm:self-auto">
-              <button onclick="switchRoadmapScale('semesters')" id="rmScale-semesters" class="rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-semibold bg-white text-y2k-ink shadow-xs">
+            <div
+              class="flex items-center gap-1 p-1 rounded-xl bg-y2k-lilacSoft/80 border-[1.5px] border-y2k-border self-start sm:self-auto">
+              <button onclick="switchRoadmapScale('semesters')" id="rmScale-semesters"
+                class="rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-semibold bg-white text-y2k-ink shadow-xs">
                 Semestres (2027.1 / 2027.2)
               </button>
-              <button onclick="switchRoadmapScale('quarters')" id="rmScale-quarters" class="rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-medium text-y2k-muted hover:text-y2k-ink">
+              <button onclick="switchRoadmapScale('quarters')" id="rmScale-quarters"
+                class="rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-medium text-y2k-muted hover:text-y2k-ink">
                 Trimestres (Q1–Q4)
               </button>
-              <button onclick="switchRoadmapScale('months')" id="rmScale-months" class="rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-medium text-y2k-muted hover:text-y2k-ink">
+              <button onclick="switchRoadmapScale('months')" id="rmScale-months"
+                class="rm-scale-btn px-3 py-1 rounded-lg text-xs font-display font-medium text-y2k-muted hover:text-y2k-ink">
                 Visão Mensal (Jan–Dez)
               </button>
             </div>
@@ -825,13 +957,15 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-y2k-muted border-t border-y2k-border/60">
+    <footer
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-y2k-muted border-t border-y2k-border/60">
       <div class="flex items-center gap-2 font-mono">
         <span>wor<strong class="text-y2k-ink">K</strong>.space (/workáspace/)</span>
         <span>•</span>
         <span>Dados salvos localmente (localStorage)</span>
       </div>
-      <button onclick="openResetModal()" class="font-mono text-[11px] px-3 py-1 rounded-lg bg-white/80 hover:bg-y2k-pinkSoft border-[1.5px] border-y2k-border text-y2k-muted hover:text-y2k-ink transition">
+      <button onclick="openResetModal()"
+        class="font-mono text-[11px] px-3 py-1 rounded-lg bg-white/80 hover:bg-y2k-pinkSoft border-[1.5px] border-y2k-border text-y2k-muted hover:text-y2k-ink transition">
         ↺ Restaurar Dados Iniciais
       </button>
     </footer>
@@ -839,11 +973,13 @@
   </div>
 
   <!-- ==================== MODAL: CREATE / EDIT TASK ==================== -->
-  <div id="demandModal" class="fixed inset-0 z-50 hidden bg-y2k-ink/30 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="demandModal"
+    class="fixed inset-0 z-50 hidden bg-y2k-ink/30 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="glass-card bg-white rounded-3xl w-full max-w-lg p-6 shadow-retro">
       <div class="flex items-center justify-between mb-4 pb-3 border-b border-y2k-border">
         <div class="flex items-center gap-2">
-          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-y2k-pinkSoft border border-y2k-pink/60 font-bold">✦ worK.space</span>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-y2k-pinkSoft border border-y2k-pink/60 font-bold">✦
+            worK.space</span>
           <h3 id="demandModalTitle" class="font-display font-bold text-base text-y2k-ink">Nova Demanda</h3>
         </div>
         <button onclick="closeDemandModal()" class="text-y2k-muted hover:text-y2k-ink text-lg leading-none">×</button>
@@ -854,7 +990,8 @@
 
         <div id="demandAreaWrapper">
           <label class="block text-xs font-semibold text-y2k-ink mb-1">Vertente / Destino *</label>
-          <select id="demandArea" class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs font-medium focus:outline-none focus:border-y2k-ink/40">
+          <select id="demandArea"
+            class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs font-medium focus:outline-none focus:border-y2k-ink/40">
             <option value="Trabalho">💼 Vertente Trabalho (Contábil & Fiscal)</option>
             <option value="Acadêmico">🎓 Vertente Acadêmica (Pote 1 / Estudo)</option>
             <option value="Pessoal">✨ Pessoal & Estacionamento (Pote 3)</option>
@@ -863,33 +1000,40 @@
 
         <div>
           <label class="block text-xs font-semibold text-y2k-ink mb-1">Título da Tarefa / Demanda *</label>
-          <input type="text" id="demandTitle" required placeholder="Ex: Emissão de Certidões / Estudar Autômatos..." class="w-full px-3.5 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+          <input type="text" id="demandTitle" required placeholder="Ex: Emissão de Certidões / Estudar Autômatos..."
+            class="w-full px-3.5 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-y2k-ink mb-1">Prazo / Data *</label>
-            <input type="text" id="demandDeadline" required placeholder="Ex: 01, 01-05, 20, Hoje..." class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink/40" />
+            <input type="text" id="demandDeadline" required placeholder="Ex: 01, 01-05, 20, Hoje..."
+              class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink/40" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-y2k-ink mb-1">Categoria</label>
-            <input type="text" id="demandCategory" placeholder="Ex: Certidões, Notas Fiscais, LFC..." class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+            <input type="text" id="demandCategory" placeholder="Ex: Certidões, Notas Fiscais, LFC..."
+              class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-y2k-ink mb-1">Sub-itens / Empresas (um por linha)</label>
-          <textarea id="demandSubitems" rows="4" placeholder="Empresa A&#10;Empresa B (CNPJ: 00.000.000/0001-00)" class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink/40"></textarea>
+          <textarea id="demandSubitems" rows="4" placeholder="Empresa A&#10;Empresa B (CNPJ: 00.000.000/0001-00)"
+            class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink/40"></textarea>
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-y2k-ink mb-1">Observações</label>
-          <input type="text" id="demandNotes" placeholder="Instruções ou detalhes adicionais..." class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
+          <input type="text" id="demandNotes" placeholder="Instruções ou detalhes adicionais..."
+            class="w-full px-3 py-2 rounded-xl bg-white border-[1.5px] border-y2k-border text-xs focus:outline-none focus:border-y2k-ink/40" />
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2 border-t border-y2k-border">
-          <button type="button" onclick="closeDemandModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-y2k-muted hover:bg-slate-100 transition">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro hover:bg-y2k-ink/90 transition">
+          <button type="button" onclick="closeDemandModal()"
+            class="px-4 py-2 rounded-xl text-xs font-medium text-y2k-muted hover:bg-slate-100 transition">Cancelar</button>
+          <button type="submit"
+            class="px-5 py-2 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro hover:bg-y2k-ink/90 transition">
             Salvar ✦
           </button>
         </div>
@@ -898,23 +1042,29 @@
   </div>
 
   <!-- ==================== MODAL: CONFIRM DELETE / RESET ==================== -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-y2k-ink/30 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="confirmModal"
+    class="fixed inset-0 z-50 hidden bg-y2k-ink/30 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="glass-card bg-white rounded-3xl w-full max-w-sm p-6 text-center shadow-retro-pink">
-      <div id="confirmModalIcon" class="w-10 h-10 rounded-full bg-y2k-pinkSoft border border-y2k-pink flex items-center justify-center mx-auto mb-3 text-base">
+      <div id="confirmModalIcon"
+        class="w-10 h-10 rounded-full bg-y2k-pinkSoft border border-y2k-pink flex items-center justify-center mx-auto mb-3 text-base">
         ✦
       </div>
       <h3 id="confirmModalTitle" class="font-display font-bold text-base text-y2k-ink mb-1">Confirmar Ação</h3>
       <p id="confirmModalDesc" class="text-xs text-y2k-muted mb-5">Tem certeza que deseja continuar?</p>
       <div class="flex items-center gap-2">
-        <button onclick="closeConfirmModal()" class="flex-1 py-2 rounded-xl bg-slate-100 text-xs font-semibold text-y2k-ink hover:bg-slate-200 transition">Cancelar</button>
-        <button id="confirmModalActionBtn" class="flex-1 py-2 rounded-xl bg-y2k-ink text-white text-xs font-semibold hover:bg-y2k-ink/90 transition">Confirmar</button>
+        <button onclick="closeConfirmModal()"
+          class="flex-1 py-2 rounded-xl bg-slate-100 text-xs font-semibold text-y2k-ink hover:bg-slate-200 transition">Cancelar</button>
+        <button id="confirmModalActionBtn"
+          class="flex-1 py-2 rounded-xl bg-y2k-ink text-white text-xs font-semibold hover:bg-y2k-ink/90 transition">Confirmar</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="glass-card bg-white/95 px-4 py-2.5 rounded-2xl shadow-retro flex items-center gap-2 text-xs font-medium text-y2k-ink">
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <div
+      class="glass-card bg-white/95 px-4 py-2.5 rounded-2xl shadow-retro flex items-center gap-2 text-xs font-medium text-y2k-ink">
       <span class="brand-k font-bold">✦</span>
       <span id="toastMsg">Ação concluída!</span>
     </div>
@@ -1829,8 +1979,8 @@
         const statusBadge = task.status === 'completed'
           ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">✓ CONCLUÍDA</span>`
           : task.status === 'in-progress'
-          ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan text-y2k-ink">EM ANDAMENTO</span>`
-          : `<span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60 text-y2k-ink">PENDENTE</span>`;
+            ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan text-y2k-ink">EM ANDAMENTO</span>`
+            : `<span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/60 text-y2k-ink">PENDENTE</span>`;
 
         return `
           <div class="glass-card rounded-2xl p-4 shadow-retro flex flex-col justify-between group">
@@ -2005,8 +2155,8 @@
         const tagStyle = pil.color === 'pink'
           ? 'bg-y2k-pinkSoft border-y2k-pink/60'
           : pil.color === 'cyan'
-          ? 'bg-y2k-cyanSoft border-y2k-cyan/60'
-          : 'bg-y2k-lilacSoft border-y2k-lilac/60';
+            ? 'bg-y2k-cyanSoft border-y2k-cyan/60'
+            : 'bg-y2k-lilacSoft border-y2k-lilac/60';
 
         return `
           <div class="glass-card rounded-2xl p-4 shadow-retro flex flex-col justify-between">
@@ -2339,4 +2489,5 @@
     });
   </script>
 </body>
+
 </html>

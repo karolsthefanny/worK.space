@@ -2,10 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --y2k-ink: #2D223C;
+  --y2k-muted: #685B7E;
+  --y2k-border: #E5D9F8;
+  --y2k-pink-soft: #FFF0F5;
+  --y2k-cyan-soft: #E6FCFF;
+  --y2k-lilac-soft: #F5F0FF;
+  --shadow-retro: 3px 3px 0px #E9D5FF;
+  --shadow-retro-pink: 3px 3px 0px #FFD1E6;
+  --shadow-retro-cyan: 3px 3px 0px #C3F3FA;
+}
+
+html.dark {
+  --y2k-ink: #F4F0FF;
+  --y2k-muted: #A99EC9;
+  --y2k-border: #382E5C;
+  --y2k-pink-soft: rgba(255, 166, 206, 0.16);
+  --y2k-cyan-soft: rgba(122, 226, 240, 0.14);
+  --y2k-lilac-soft: rgba(203, 178, 254, 0.16);
+  --shadow-retro: 3px 3px 0px #382E5C;
+  --shadow-retro-pink: 3px 3px 0px rgba(255, 166, 206, 0.28);
+  --shadow-retro-cyan: 3px 3px 0px rgba(122, 226, 240, 0.25);
+}
+
 body {
   background: linear-gradient(135deg, #FFF5F9 0%, #F6F2FF 50%, #EEFCFF 100%);
   background-attachment: fixed;
-  color: #2D223C;
+  color: var(--y2k-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+  background: radial-gradient(circle at top left, #241A42 0%, #161224 48%, #131B2E 100%);
+  background-attachment: fixed;
 }
 
 .glass-card {
@@ -13,6 +43,59 @@ body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid #E5D9F8;
+}
+
+html.dark .glass-card {
+  background: rgba(33, 27, 54, 0.88);
+  border: 1px solid #382E5C;
+}
+
+/* Smooth dark-mode surface harmonization for inner cards and form controls */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/85,
+html.dark .bg-white\/80,
+html.dark .bg-white\/75 {
+  background-color: #211B36 !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-100 {
+  background-color: #2A2245 !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-100,
+html.dark .bg-amber-100\/90 {
+  background-color: rgba(251, 191, 36, 0.14) !important;
+  color: #FDE68A !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: rgba(52, 211, 153, 0.14) !important;
+  color: #A7F3D0 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/75,
+html.dark .bg-rose-100 {
+  background-color: rgba(251, 113, 133, 0.16) !important;
+  color: #FECDD3 !important;
+  border-color: rgba(251, 113, 133, 0.35) !important;
+}
+
+html.dark .bg-y2k-ink {
+  background-color: #CBB2FE !important;
+  color: #161224 !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color: #F4F0FF;
 }
 
 .brand-k {
@@ -36,8 +119,13 @@ body {
   flex-shrink: 0;
 }
 
+html.dark .clean-checkbox {
+  background-color: #161224;
+  border-color: #6B5B9E;
+}
+
 .clean-checkbox:hover {
-  border-color: #2D223C;
+  border-color: var(--y2k-ink);
 }
 
 .clean-checkbox:checked {
@@ -68,6 +156,10 @@ body {
   border-radius: 9999px;
 }
 
+html.dark ::-webkit-scrollbar-thumb {
+  background: #463A70;
+}
+
 ::-webkit-scrollbar-thumb:hover {
   background: #B79CED;
 }
@@ -85,4 +177,17 @@ body {
 
 .animate-tab {
   animation: fadeSlide 0.22s ease-out forwards;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(122, 226, 240, 0.5), 0 0 28px rgba(203, 178, 254, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 166, 206, 0.65), 0 0 42px rgba(122, 226, 240, 0.55);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 2.2s ease-in-out infinite;
 }

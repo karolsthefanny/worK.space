@@ -1,4 +1,4 @@
-# KarolOS // worK.space
+# worK.space
 
 Aplicacao Full-Stack construida com **Next.js (App Router)**, **TypeScript**, **Tailwind CSS** e **Supabase (PostgreSQL + Supabase Auth)**, mantendo o design system Clean Pastel Y2K sem emojis.
 
@@ -8,7 +8,7 @@ Aplicacao Full-Stack construida com **Next.js (App Router)**, **TypeScript**, **
 - **Protecao de Rotas (Middleware)**: `src/middleware.ts` valida a sessao do Supabase e redireciona usuarios nao autenticados que tentarem acessar `/workspace` para `/login`.
 - **PostgreSQL + Row Level Security (RLS)**: `supabase/schema.sql` cria as tabelas `profiles`, `tasks`, `task_subitems`, `client_vault` e `vision_items` com politicas `auth.uid() = user_id` (e `auth.uid() = id` em `profiles`) para isolamento completo de dados.
 - **Cofre de Clientes com AES-256-GCM**: `src/lib/crypto.ts` e `src/app/actions/vault.ts` criptografam o campo `password` com AES-256-GCM (`VAULT_ENCRYPTION_KEY`) antes de gravar no banco. O payload inicial da pagina nunca expoe senhas; a descriptografia ocorre apenas sob demanda no servidor ao clicar em revelar ou copiar.
-- **Seed Automatico para Novos Usuarios**: Trigger `on_auth_user_created` em `supabase/schema.sql` popula automaticamente Grade Semanal, Sistema dos 3 Potes, Disciplinas, Ritual Semanal, Blocos Fiscais e Mapa de Visao 2027. Na primeira abertura de `/workspace`, `src/lib/seed.ts` tambem popula `client_vault` com senhas ja criptografadas em AES-256-GCM.
+- **Seed Automatico para Novos Usuarios**: Trigger `on_auth_user_created` em `supabase/schema.sql` popula automaticamente Grade Semanal, Sistema dos 3 Potes, Disciplinas, Ritual Semanal, Blocos Fiscais e Mapa de Visão 2027. Na primeira abertura de `/workspace`, `src/lib/seed.ts` tambem popula `client_vault` com senhas ja criptografadas em AES-256-GCM.
 
 ## Configuracao Local
 

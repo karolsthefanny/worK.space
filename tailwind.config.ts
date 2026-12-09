@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+  darkMode: 'class',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -10,15 +11,15 @@ const config: Config = {
     extend: {
       colors: {
         y2k: {
-          ink: '#2D223C',
-          muted: '#685B7E',
-          border: '#E5D9F8',
+          ink: 'var(--y2k-ink)',
+          muted: 'var(--y2k-muted)',
+          border: 'var(--y2k-border)',
           pink: '#FFA6CE',
-          pinkSoft: '#FFF0F5',
+          pinkSoft: 'var(--y2k-pink-soft)',
           cyan: '#7AE2F0',
-          cyanSoft: '#E6FCFF',
+          cyanSoft: 'var(--y2k-cyan-soft)',
           lilac: '#CBB2FE',
-          lilacSoft: '#F5F0FF',
+          lilacSoft: 'var(--y2k-lilac-soft)',
         },
       },
       fontFamily: {
@@ -27,9 +28,9 @@ const config: Config = {
         mono: ['var(--font-jetbrains-mono)', 'monospace'],
       },
       boxShadow: {
-        retro: '3px 3px 0px #E9D5FF',
-        'retro-pink': '3px 3px 0px #FFD1E6',
-        'retro-cyan': '3px 3px 0px #C3F3FA',
+        retro: 'var(--shadow-retro)',
+        'retro-pink': 'var(--shadow-retro-pink)',
+        'retro-cyan': 'var(--shadow-retro-cyan)',
         'soft-lilac': '0 10px 30px -8px rgba(203, 178, 254, 0.35)',
       },
     },
