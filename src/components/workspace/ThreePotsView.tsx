@@ -115,9 +115,8 @@ export default function ThreePotsView({
             className="text-left text-xs min-w-0 flex-1"
           >
             <span
-              className={`font-semibold block leading-snug hover:underline ${
-                v.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'
-              }`}
+              className={`font-semibold block leading-snug hover:underline ${v.done ? 'line-through text-y2k-muted' : 'text-y2k-ink'
+                }`}
             >
               {v.task.title}
             </span>
@@ -127,9 +126,8 @@ export default function ThreePotsView({
               </span>
               {v.date && rel && (
                 <span
-                  className={`font-mono text-[10px] ${
-                    rel.tone === 'overdue' && !v.done ? 'text-rose-700 font-semibold' : 'text-y2k-muted'
-                  }`}
+                  className={`font-mono text-[10px] ${rel.tone === 'overdue' && !v.done ? 'text-rose-700 font-semibold' : 'text-y2k-muted'
+                    }`}
                 >
                   / {formatDayMonth(v.date)} ({rel.label})
                 </span>
@@ -169,7 +167,7 @@ export default function ThreePotsView({
             <div className="flex items-center justify-between mb-3">
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink/70 font-semibold text-y2k-ink">
                 <Target className="w-3 h-3" />
-                POTE 1 / MUST-DO
+                POTE 1
               </span>
               <span className="font-mono text-xs text-y2k-muted">
                 {byPot.must_do.filter((v) => !v.done).length}/{MUST_DO_LIMIT}
@@ -219,7 +217,7 @@ export default function ThreePotsView({
               <div className="flex items-center justify-between mb-3">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70 font-semibold text-y2k-ink">
                   <FlaskConical className="w-3 h-3" />
-                  POTE 2 / MICRODOSE
+                  POTE 2
                 </span>
                 <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-white border border-y2k-border text-y2k-muted">
                   15M - 2H
@@ -266,7 +264,7 @@ export default function ThreePotsView({
             <div className="flex items-center justify-between mb-3">
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-lilac/80 font-semibold text-y2k-ink">
                 <Archive className="w-3 h-3" />
-                POTE 3 / ESTACIONAMENTO
+                POTE 3
               </span>
               <span className="font-mono text-xs text-y2k-muted">
                 {byPot.parking.length} itens
