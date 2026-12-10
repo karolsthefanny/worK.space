@@ -158,22 +158,23 @@ export default function VisionPanel({
         </div>
       </div>
 
-      {/* Pillars Grid */}
-      {snapshot.pillars.length === 0 ? (
-        <div className="glass-card rounded-2xl p-8 text-center border-dashed space-y-2">
-          <p className="text-xs text-y2k-muted">
-            Nenhum pilar estrategico criado ainda.
-          </p>
-          <button
-            type="button"
-            onClick={openNewPillar}
-            className="px-4 py-1.5 rounded-xl bg-y2k-lilacSoft border border-y2k-border text-xs font-display font-semibold text-y2k-ink"
-          >
-            Criar primeiro pilar 2027
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Pillars Grid Container */}
+      <div className={`relative ${pillarModal ? 'min-h-[340px]' : ''}`}>
+        {snapshot.pillars.length === 0 ? (
+          <div className="glass-card rounded-2xl p-8 text-center border-dashed space-y-2 min-h-[220px] flex flex-col items-center justify-center">
+            <p className="text-xs text-y2k-muted">
+              Nenhum pilar estrategico criado ainda.
+            </p>
+            <button
+              type="button"
+              onClick={openNewPillar}
+              className="px-4 py-1.5 rounded-xl bg-y2k-lilacSoft border border-y2k-border text-xs font-display font-semibold text-y2k-ink"
+            >
+              Criar primeiro pilar 2027
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {snapshot.pillars.map((pil) => {
             const goals = pillarGoals.filter((g) => g.pillar_id === pil.id);
             const tone = TONE_META[pil.color] ?? TONE_META.lilac;
@@ -280,7 +281,85 @@ export default function VisionPanel({
             );
           })}
         </div>
-      )}
+        )}
+
+        {/* Pillar Modal centered inside the Pillars div */}
+        {pillarModal && (
+          <div
+            className="absolute inset-0 z-30 rounded-2xl bg-y2k-lilacSoft/45 backdrop-blur-[2px] flex items-center justify-center p-4"
+            onClick={() => setPillarModal(false)}
+          >
+            <div
+              className="glass-card bg-white rounded-3xl w-full max-w-md p-6 shadow-retro"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between mb-4 pb-3 border-b border-y2k-border">
+                <h3 className="font-display font-bold text-base text-y2k-ink">
+                  {editingPillar ? 'Editar Pilar' : 'Novo Pilar Estrategico'}
+                </h3>
+                <button type="button" onClick={() => setPillarModal(false)}>
+                  <X className="w-4 h-4 text-y2k-muted" />
+                </button>
+              </div>
+              <form onSubmit={submitPillar} className="space-y-3">
+                <div>
+                  <label className="block text-xs font-semibold text-y2k-ink mb-1">Titulo *</label>
+                  <input
+                    type="text"
+                    required
+                    autoFocus
+                    value={pTitle}
+                    onChange={(e) => setPTitle(e.target.value)}
+                    placeholder="Ex: Carreira Tech"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-y2k-border text-xs"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-y2k-ink mb-1">Tag</label>
+                    <input
+                      type="text"
+                      value={pTag}
+                      onChange={(e) => setPTag(e.target.value)}
+                      placeholder="UI/UX & PRODUTO"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-y2k-border text-xs font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-y2k-ink mb-1">Cor</label>
+                    <select
+                      value={pColor}
+                      onChange={(e) => setPColor(e.target.value as Tone)}
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-y2k-border text-xs"
+                    >
+                      {TONES.map((t) => (
+                        <option key={t} value={t}>
+                          {TONE_META[t].label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <div className="pt-2 flex justify-end gap-2 border-t border-y2k-border">
+                  <button
+                    type="button"
+                    onClick={() => setPillarModal(false)}
+                    className="px-4 py-2 rounded-xl text-xs font-medium text-y2k-muted hover:bg-slate-100"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-5 py-2 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro"
+                  >
+                    Salvar
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Temporal Horizon */}
       <div className="glass-card rounded-2xl p-5 shadow-retro">
@@ -410,76 +489,6 @@ export default function VisionPanel({
           })}
         </div>
       </div>
-
-      {/* Pillar Modal */}
-      {pillarModal && (
-        <div className="fixed inset-0 z-50 bg-y2k-ink/30 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="glass-card bg-white rounded-3xl w-full max-w-md p-6 shadow-retro">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-y2k-border">
-              <h3 className="font-display font-bold text-base text-y2k-ink">
-                {editingPillar ? 'Editar Pilar' : 'Novo Pilar Estrategico'}
-              </h3>
-              <button type="button" onClick={() => setPillarModal(false)}>
-                <X className="w-4 h-4 text-y2k-muted" />
-              </button>
-            </div>
-            <form onSubmit={submitPillar} className="space-y-3">
-              <div>
-                <label className="block text-xs font-semibold text-y2k-ink mb-1">Titulo *</label>
-                <input
-                  type="text"
-                  required
-                  value={pTitle}
-                  onChange={(e) => setPTitle(e.target.value)}
-                  placeholder="Ex: Carreira Tech"
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border border-y2k-border text-xs"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-y2k-ink mb-1">Tag</label>
-                  <input
-                    type="text"
-                    value={pTag}
-                    onChange={(e) => setPTag(e.target.value)}
-                    placeholder="UI/UX & PRODUTO"
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-y2k-border text-xs font-mono"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-y2k-ink mb-1">Cor</label>
-                  <select
-                    value={pColor}
-                    onChange={(e) => setPColor(e.target.value as Tone)}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-y2k-border text-xs"
-                  >
-                    {TONES.map((t) => (
-                      <option key={t} value={t}>
-                        {TONE_META[t].label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-              <div className="pt-2 flex justify-end gap-2 border-t border-y2k-border">
-                <button
-                  type="button"
-                  onClick={() => setPillarModal(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-medium text-y2k-muted hover:bg-slate-100"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro"
-                >
-                  Salvar
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* Goal Edit Modal */}
       {editingGoal && (

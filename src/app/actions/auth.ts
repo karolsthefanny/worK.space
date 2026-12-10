@@ -1,7 +1,11 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { isSupabaseConfigured } from '@/lib/env';
 import { createClient } from '@/lib/supabase/server';
+
+const MISSING_ENV_MSG =
+  'Supabase nao configurado neste ambiente. Defina NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY nas Environment Variables da Vercel e faca um Redeploy.';
 
 export interface AuthActionResult {
   error?: string;
@@ -12,6 +16,7 @@ export async function signInWithEmail(
   email: string,
   password: string
 ): Promise<AuthActionResult> {
+  if (!isSupabaseConfigured()) return { error: MISSING_ENV_MSG };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({
     email: email.trim(),
@@ -30,6 +35,7 @@ export async function signUpWithEmail(
   email: string,
   password: string
 ): Promise<AuthActionResult> {
+  if (!isSupabaseConfigured()) return { error: MISSING_ENV_MSG };
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email: email.trim(),
@@ -56,6 +62,7 @@ export async function signUpWithEmail(
 }
 
 export async function signInAsDemo(): Promise<AuthActionResult> {
+  if (!isSupabaseConfigured()) return { error: MISSING_ENV_MSG };
   const demoEmail = process.env.DEMO_USER_EMAIL?.trim();
   const demoPassword = process.env.DEMO_USER_PASSWORD?.trim();
 

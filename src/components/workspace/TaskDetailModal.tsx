@@ -201,7 +201,7 @@ export default function TaskDetailModal({
                     )}
                     {rel && task.status !== 'completed' && (
                       <span
-                        className={`font-mono text-[10px] px-2 py-0.5 rounded-full border ${
+                        className={`font-mono text-[10px] px-2 py-0.5 rounded-md border ${
                           rel.tone === 'overdue'
                             ? 'bg-rose-100 border-rose-200 text-rose-800'
                             : 'bg-y2k-pinkSoft border-y2k-pink text-y2k-ink'

@@ -215,7 +215,7 @@ function KanbanCard({
         <div className="flex items-center gap-1.5 flex-wrap">
           {effDate && rel && (
             <span
-              className={`inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 rounded-full border ${dueClass}`}
+              className={`inline-flex items-center gap-1 font-mono text-[10px] px-2 py-0.5 rounded-md border ${dueClass}`}
             >
               <Calendar className="w-2.5 h-2.5" />
               <span>{formatDayMonth(effDate)}</span>
@@ -444,7 +444,7 @@ export default function KanbanBoard({
     let movedTask: Task;
     if (isRecurring(draggedView.task) && targetStatus === 'completed' && draggedView.date) {
       movedTask = withOccurrenceDone(draggedView.task, draggedView.date, true);
-      showToast('Ocorrencia concluida e proxima data projetada.');
+      showToast('Tarefa concluida.');
     } else {
       movedTask = {
         ...draggedView.task,
