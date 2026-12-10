@@ -11,13 +11,11 @@ import {
 } from 'react';
 import { getTodayISO } from '@/lib/dates';
 import { newId } from '@/lib/id';
-import { createLocalRepository } from '@/lib/repository/local';
 import { createSupabaseRepository } from '@/lib/repository/supabase';
 import type { WorkspaceRepository } from '@/lib/repository/types';
 import { isRecurring, withOccurrenceDone } from '@/lib/tasks';
 import { resolveTemplate, type WorkspaceTemplate } from '@/lib/template';
 import type {
-  RepositoryMode,
   ScheduleAnchor,
   Subject,
   Task,
@@ -38,7 +36,6 @@ export interface WorkspaceUser {
 }
 
 interface WorkspaceContextValue {
-  mode: RepositoryMode;
   user: WorkspaceUser;
   today: string;
   loading: boolean;
@@ -110,18 +107,13 @@ const EMPTY_SNAPSHOT: WorkspaceSnapshot = {
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 
 export function WorkspaceProvider({
-  mode,
   user,
   children,
 }: {
-  mode: RepositoryMode;
   user: WorkspaceUser;
   children: ReactNode;
 }) {
-  const repo: WorkspaceRepository = useMemo(
-    () => (mode === 'supabase' ? createSupabaseRepository() : createLocalRepository()),
-    [mode]
-  );
+  const repo: WorkspaceRepository = useMemo(() => createSupabaseRepository(), []);
 
   const [snapshot, setSnapshot] = useState<WorkspaceSnapshot>(EMPTY_SNAPSHOT);
   const [loading, setLoading] = useState(true);
@@ -764,7 +756,6 @@ export function WorkspaceProvider({
     const payload = {
       exported_at: new Date().toISOString(),
       app: 'worK.space',
-      mode,
       data: snapshot,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -777,18 +768,14 @@ export function WorkspaceProvider({
     a.click();
     URL.revokeObjectURL(url);
     showToast('Backup JSON exportado.');
-  }, [mode, showToast, snapshot, today]);
+  }, [showToast, snapshot, today]);
 
   const clearLocalData = useCallback(async () => {
     await repo.clearAllLocal();
-    if (mode === 'local') {
-      setSnapshot({ ...EMPTY_SNAPSHOT, profile: { ...DEFAULT_PROFILE, full_name: user.name, email: user.email } });
-    }
-    showToast('Dados locais limpos.');
-  }, [mode, repo, showToast, user.email, user.name]);
+    showToast('Cache local limpo.');
+  }, [repo, showToast]);
 
   const value: WorkspaceContextValue = {
-    mode,
     user,
     today,
     loading,
