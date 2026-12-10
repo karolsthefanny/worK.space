@@ -30,7 +30,7 @@ O **worK.space** foi projetado sob a filosofia de **gestao por menor atrito**:
 - **Visualizacao Detalhada de Dias e Tarefas:** modal expandido por dia (com opcao de marcar dias de folga para antecipar entregas fiscais) e modal expandido por tarefa com barra de progresso, edicao inline de subtasks/empresas e copia de CNPJ em um clique.
 - **Cofre de Clientes com Criptografia AES-256-GCM:** senhas nunca trafegam em texto puro na listagem inicial. A criptografia ocorre no servidor via Node `crypto` (`VAULT_ENCRYPTION_KEY`) antes de gravar no PostgreSQL, e a descriptografia ocorre apenas sob demanda ao clicar em revelar ou copiar.
 - **Timer de Foco Personalizavel:** atalhos rapidos (`15m` a `2h`), seletor rolavel (`Horas : Minutos : Segundos`), persistencia contra recarregamento acidental da pagina (`F5`), alerta visual silencioso ao concluir e registro automatico no historico de minutos focados do perfil.
-- **Perfil, Temas e Controle de Dados:** alternancia imediata entre **Clean Pastel Y2K (Modo Claro)** e **Cyber Pastel Y2K (Modo Escuro)** persistida no perfil, edicao de `@username` e avatar, exportacao completa de backup em `.json` e modo opcional em `localStorage` para testes rapidos sem banco.
+- **Perfil, Temas e Controle de Dados:** alternancia imediata entre **Clean Pastel Y2K (Modo Claro)** e **Cyber Pastel Y2K (Modo Escuro)** persistida no perfil, edicao de `@username` e avatar, e exportacao completa de backup em `.json`.
 
 ---
 
@@ -62,8 +62,6 @@ npm install
 NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anon-publica
 VAULT_ENCRYPTION_KEY=gere-64-caracteres-hex-de-32-bytes
-DEMO_USER_EMAIL=demo@karolos.work.space
-DEMO_USER_PASSWORD=sua-senha-demo
 ```
 
 Para gerar uma chave segura de 32 bytes para `VAULT_ENCRYPTION_KEY`:
@@ -85,5 +83,5 @@ Acesse `http://localhost:3000`.
 ## Deploy na Vercel
 
 1. Conecte o repositorio GitHub na Vercel.
-2. Em **Project Settings > Environment Variables**, cadastre as 5 variaveis (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `VAULT_ENCRYPTION_KEY`, `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD`).
+2. Em **Project Settings > Environment Variables**, cadastre as 3 variaveis (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `VAULT_ENCRYPTION_KEY`).
 3. **Importante:** caso voce adicione ou altere `NEXT_PUBLIC_SUPABASE_URL` ou `NEXT_PUBLIC_SUPABASE_ANON_KEY` *depois* do primeiro deploy, va na aba **Deployments** da Vercel e clique em **Redeploy** para que o Next.js embuta as chaves publicas no bundle de producao.

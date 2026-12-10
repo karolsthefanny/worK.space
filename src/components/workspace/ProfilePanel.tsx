@@ -5,7 +5,6 @@ import {
   Sun,
   Moon,
   Download,
-  Trash2,
   Clock,
   Check,
   ArrowLeft,
@@ -19,12 +18,10 @@ import type { AvatarStyle, ThemeMode } from '@/types/workspace';
 
 export default function ProfilePanel({
   onBack,
-  onConfirmClearLocal,
 }: {
   onBack: () => void;
-  onConfirmClearLocal: () => void;
 }) {
-  const { mode, snapshot, updateProfile, exportBackupJson } = useWorkspace();
+  const { snapshot, updateProfile, exportBackupJson } = useWorkspace();
   const profile = snapshot.profile;
 
   const [fullName, setFullName] = useState(profile.full_name);
@@ -286,31 +283,12 @@ export default function ProfilePanel({
 
               <button
                 type="button"
-                onClick={onConfirmClearLocal}
-                className="w-full py-2.5 px-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-display font-semibold text-xs inline-flex items-center justify-center gap-2 hover:bg-rose-100 transition"
+                onClick={() => signOut()}
+                className="w-full py-2.5 px-4 rounded-xl bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink font-display font-medium text-xs inline-flex items-center justify-center gap-2 transition"
               >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span>Limpar Dados Locais</span>
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Encerrar Sessao</span>
               </button>
-
-              {mode === 'supabase' ? (
-                <button
-                  type="button"
-                  onClick={() => signOut()}
-                  className="w-full py-2 px-4 rounded-xl bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink font-display font-medium text-xs inline-flex items-center justify-center gap-2 transition"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span>Encerrar Sessao</span>
-                </button>
-              ) : (
-                <a
-                  href="/login"
-                  className="w-full py-2 px-4 rounded-xl bg-white border border-y2k-border text-y2k-ink font-display font-semibold text-xs inline-flex items-center justify-center gap-2 hover:bg-y2k-lilacSoft transition"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span>Ir para Login (Supabase Auth)</span>
-                </a>
-              )}
             </div>
           </div>
         </div>

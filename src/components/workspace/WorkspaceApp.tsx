@@ -36,7 +36,7 @@ import TaskDetailModal from './TaskDetailModal';
 import DayDetailModal from './DayDetailModal';
 import AnchorModal from './AnchorModal';
 import ImportModal from './ImportModal';
-import type { BoardDomain, RepositoryMode, ScheduleAnchor, Task } from '@/types/workspace';
+import type { BoardDomain, ScheduleAnchor, Task } from '@/types/workspace';
 
 type MainTab = 'hub' | 'academic' | 'work' | 'personal';
 
@@ -72,7 +72,6 @@ const SUBTABS: Record<MainTab, SubTabDef[]> = {
 
 function WorkspaceInner() {
   const {
-    mode,
     today,
     loading,
     snapshot,
@@ -360,25 +359,14 @@ function WorkspaceInner() {
             Carregando seu worK.space...
           </div>
         ) : profileOpen ? (
-          <ProfilePanel
-            onBack={() => setProfileOpen(false)}
-            onConfirmClearLocal={() =>
-              confirmAction(
-                'Limpar Dados Locais?',
-                'Isso removera todos os registros salvos localmente neste navegador.',
-                () => {
-                  void clearLocalData();
-                }
-              )
-            }
-          />
+          <ProfilePanel onBack={() => setProfileOpen(false)} />
         ) : (
           <div className="space-y-5 animate-tab">
             {/* Optional Empty State Banner */}
             {isEmptyWorkspace && (
               <div className="glass-card rounded-2xl p-6 shadow-retro-pink text-center space-y-3">
                 <h2 className="font-display text-lg font-bold text-y2k-ink">
-                  Seu worK.space comeca limpo e 100% seu
+                  Seu worK.space começa limpo e 100% seu!!!
                 </h2>
                 <p className="text-xs text-y2k-muted max-w-lg mx-auto">
                   Nenhum dado estatico esta fixo no codigo. Crie sua primeira tarefa,
@@ -563,9 +551,7 @@ function WorkspaceInner() {
             wor<strong className="text-y2k-ink">K</strong>.space
           </span>
           <span>/</span>
-          <span>
-            {mode === 'supabase' ? 'Supabase PostgreSQL + RLS + AES-256-GCM' : 'Modo Local (localStorage)'}
-          </span>
+          <span>Supabase PostgreSQL + RLS + AES-256-GCM</span>
         </div>
 
         <button
@@ -695,14 +681,12 @@ function WorkspaceInner() {
 }
 
 export default function WorkspaceApp({
-  mode,
   user,
 }: {
-  mode: RepositoryMode;
   user: WorkspaceUser;
 }) {
   return (
-    <WorkspaceProvider mode={mode} user={user}>
+    <WorkspaceProvider user={user}>
       <WorkspaceInner />
     </WorkspaceProvider>
   );

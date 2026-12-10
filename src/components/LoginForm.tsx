@@ -1,12 +1,8 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { Lock, Mail, User, ShieldCheck, ArrowRight, Sparkles, AlertTriangle } from 'lucide-react';
-import {
-  signInAsDemo,
-  signInWithEmail,
-  signUpWithEmail,
-} from '@/app/actions/auth';
+import { Lock, Mail, User, ShieldCheck, ArrowRight, AlertTriangle } from 'lucide-react';
+import { signInWithEmail, signUpWithEmail } from '@/app/actions/auth';
 
 export default function LoginForm({
   supabaseConfigured = true,
@@ -40,17 +36,6 @@ export default function LoginForm({
     });
   }
 
-  function handleDemoLogin() {
-    setError(null);
-    setInfo(null);
-    startTransition(async () => {
-      const result = await signInAsDemo();
-      if (result?.error) {
-        setError(result.error);
-      }
-    });
-  }
-
   return (
     <div className="relative min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#FFF5F9] via-[#F6F2FF] to-[#EEFCFF] overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(#CBB2FE_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none" />
@@ -73,7 +58,7 @@ export default function LoginForm({
         </div>
 
         <h1 className="font-display text-2xl font-bold text-y2k-ink mb-1">
-          {mode === 'login' ? 'Bem-vinda ao work.space' : 'Criar conta no KarolOS'}
+          {mode === 'login' ? 'Bem-vinda ao work.space' : 'Criar conta no worK.space'}
         </h1>
         <p className="text-xs text-y2k-muted mb-5">
           Central unificada de rotina academica, gestao de trabalho e visao estrategica.
@@ -117,7 +102,7 @@ export default function LoginForm({
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Karol Menezes"
+                  placeholder="Seu nome"
                   className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white/90 border border-y2k-border text-xs font-sans focus:outline-none focus:border-y2k-ink transition"
                 />
               </div>
@@ -178,25 +163,7 @@ export default function LoginForm({
           </button>
         </form>
 
-        <div className="relative my-5 flex items-center justify-center">
-          <div className="border-t border-y2k-border w-full" />
-          <span className="bg-white/90 px-3 text-[10px] font-mono text-y2k-muted uppercase whitespace-nowrap">
-            acesso instantaneo
-          </span>
-          <div className="border-t border-y2k-border w-full" />
-        </div>
-
-        <button
-          type="button"
-          onClick={handleDemoLogin}
-          disabled={isPending}
-          className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft hover:brightness-95 disabled:opacity-60 border border-y2k-border text-y2k-ink font-display font-bold text-xs shadow-retro transition flex items-center justify-center gap-2"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-y2k-ink" />
-          <span>Entrar com Conta Demo</span>
-        </button>
-
-        <div className="mt-5 pt-4 border-t border-y2k-border flex flex-col items-center gap-2">
+        <div className="mt-5 pt-4 border-t border-y2k-border text-center">
           <button
             type="button"
             onClick={() => {
@@ -210,12 +177,6 @@ export default function LoginForm({
               ? 'Ainda nao tem conta? Criar acesso gratuito'
               : 'Ja possui conta? Voltar para o login'}
           </button>
-          <a
-            href="/workspace?mode=local"
-            className="font-mono text-[11px] text-y2k-muted hover:text-y2k-ink underline"
-          >
-            Abrir em Modo Local (localStorage)
-          </a>
         </div>
       </div>
     </div>

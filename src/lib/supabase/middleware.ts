@@ -7,18 +7,9 @@ export async function updateSession(request: NextRequest) {
   });
 
   const pathname = request.nextUrl.pathname;
-  const isLocalMode = request.nextUrl.searchParams.get('mode') === 'local';
-
-  // Allow explicit local mode testing ONLY when ?mode=local is in the URL
-  if (isLocalMode && pathname.startsWith('/workspace')) {
-    return supabaseResponse;
-  }
-
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 
-  // If Supabase env vars are missing on the deployment, send / and /workspace to /login
-  // (never force ?mode=local automatically)
   if (!supabaseUrl || !supabaseAnonKey) {
     if (pathname === '/' || pathname.startsWith('/workspace')) {
       const url = request.nextUrl.clone();
@@ -68,6 +59,7 @@ export async function updateSession(request: NextRequest) {
   if (user && (pathname === '/login' || pathname === '/')) {
     const url = request.nextUrl.clone();
     url.pathname = '/workspace';
+    url.search = '';
     return NextResponse.redirect(url);
   }
 

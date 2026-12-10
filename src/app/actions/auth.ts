@@ -42,7 +42,7 @@ export async function signUpWithEmail(
     password,
     options: {
       data: {
-        full_name: fullName.trim() || 'Karol Menezes',
+        full_name: fullName.trim(),
       },
     },
   });
@@ -59,55 +59,6 @@ export async function signUpWithEmail(
     message:
       'Conta criada com sucesso. Verifique seu e-mail para confirmar o acesso ou faca login.',
   };
-}
-
-export async function signInAsDemo(): Promise<AuthActionResult> {
-  if (!isSupabaseConfigured()) return { error: MISSING_ENV_MSG };
-  const demoEmail = process.env.DEMO_USER_EMAIL?.trim();
-  const demoPassword = process.env.DEMO_USER_PASSWORD?.trim();
-
-  if (!demoEmail || !demoPassword) {
-    return {
-      error:
-        'Credenciais Demo nao configuradas. Defina DEMO_USER_EMAIL e DEMO_USER_PASSWORD no arquivo .env.local.',
-    };
-  }
-
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({
-    email: demoEmail,
-    password: demoPassword,
-  });
-
-  if (error) {
-    // Attempt to auto-provision demo user if it has not been created yet
-    const { data: signUpData, error: signUpError } = await supabase.auth.signUp(
-      {
-        email: demoEmail,
-        password: demoPassword,
-        options: {
-          data: { full_name: 'Karol Menezes (Demo)' },
-        },
-      }
-    );
-
-    if (signUpError) {
-      return {
-        error: `Nao foi possivel autenticar a Conta Demo: ${error.message}`,
-      };
-    }
-
-    if (signUpData.session) {
-      redirect('/workspace');
-    }
-
-    return {
-      error:
-        'Conta Demo criada no Supabase Auth. Desative a confirmacao de e-mail para a conta demo ou confirme o e-mail no painel do Supabase.',
-    };
-  }
-
-  redirect('/workspace');
 }
 
 export async function signOut(): Promise<void> {

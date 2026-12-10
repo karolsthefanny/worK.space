@@ -5,23 +5,7 @@ import WorkspaceApp from '@/components/workspace/WorkspaceApp';
 
 export const dynamic = 'force-dynamic';
 
-export default async function WorkspacePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ mode?: string }>;
-}) {
-  const params = await searchParams;
-
-  // Enter local mode ONLY when explicitly requested via ?mode=local
-  if (params?.mode === 'local') {
-    return (
-      <WorkspaceApp
-        mode="local"
-        user={{ name: 'Modo Local', email: 'local@work.space' }}
-      />
-    );
-  }
-
+export default async function WorkspacePage() {
   if (!isSupabaseConfigured()) {
     redirect('/login');
   }
@@ -42,7 +26,6 @@ export default async function WorkspacePage({
 
   return (
     <WorkspaceApp
-      mode="supabase"
       user={{ name: fullName, email: user.email ?? '' }}
     />
   );
