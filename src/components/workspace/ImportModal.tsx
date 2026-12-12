@@ -251,7 +251,7 @@ export default function ImportModal({
 
           <div className="sm:w-48">
             <label className="block text-[11px] font-semibold text-y2k-ink mb-1">
-              Vertente padrao
+              Linha padrao
             </label>
             <select
               value={domainFallback}

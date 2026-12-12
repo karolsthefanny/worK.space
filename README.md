@@ -13,7 +13,7 @@ Ferramentas genericas de produtividade costumam falhar nesse cenario por dois mo
 2. **Fragmentacao entre varias ferramentas:** planilhas soltas para clientes, documentos `.docx` com tabelas mensais de obrigacoes fiscais, blocos de notas inseguros para senhas de portais governamentais e outro aplicativo separado para a faculdade.
 
 O **worK.space** foi projetado sob a filosofia de **gestao por menor atrito**:
-- Limita o foco imediato ao que realmente destrava o dia (**Sistema dos 3 Potes**: no maximo 3 acoes criticas no *Must-Do*, blocos curtos de estudo/execucao com timer personalizavel na *Microdose* e um *Estacionamento* sem culpa para ideias futuras).
+- Limita o foco imediato ao que realmente destrava o dia (**Sistema dos 3 Potes**: no maximo 3 acoes criticas no *must-do-hoje*, blocos curtos de estudo/execucao com timer personalizavel na *Microdose* e um *Estacionamento* sem culpa para ideias futuras).
 - Trata **datas como calendario real**, projetando recorrencias semanais e mensais automaticamente e **antecipando entregas da vertente Trabalho** sempre que um vencimento cai em sabado, domingo, feriado nacional brasileiro ou dia marcado como folga.
 - Transforma relatorios reais em tarefas acionaveis com um **Motor de Importacao Estrutural** capaz de ler tabelas de arquivos `.docx`, `.xlsx`, `.csv`, `.pdf`, `.txt` e `.md`, agrupando multiplas empresas como subtasks de uma mesma obrigacao e extraindo credenciais diretamente para um **Cofre criptografado com AES-256-GCM**.
 

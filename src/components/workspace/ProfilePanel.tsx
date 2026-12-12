@@ -10,8 +10,9 @@ import {
   ArrowLeft,
   ShieldCheck,
   LogOut,
+  KeyRound,
 } from 'lucide-react';
-import { signOut } from '@/app/actions/auth';
+import { signOut, updateAccountPassword } from '@/app/actions/auth';
 import { useWorkspace } from './WorkspaceProvider';
 import AvatarBadge, { AVATAR_OPTIONS } from './AvatarBadge';
 import type { AvatarStyle, ThemeMode } from '@/types/workspace';
@@ -29,6 +30,11 @@ export default function ProfilePanel({
   const [avatar, setAvatar] = useState<AvatarStyle>(profile.avatar);
   const [defaultFocus, setDefaultFocus] = useState(profile.default_focus_minutes);
   const [saving, setSaving] = useState(false);
+
+  const [newPassword, setNewPassword] = useState('');
+  const [changingPass, setChangingPass] = useState(false);
+
+  const { showToast } = useWorkspace();
 
   useEffect(() => {
     setFullName(profile.full_name);
@@ -51,6 +57,23 @@ export default function ProfilePanel({
 
   async function handleThemeChange(theme: ThemeMode) {
     await updateProfile({ theme });
+  }
+
+  async function handleChangePassword(e: React.FormEvent) {
+    e.preventDefault();
+    if (newPassword.length < 8) {
+      showToast('Use uma senha forte e exclusiva com pelo menos 8 caracteres.');
+      return;
+    }
+    setChangingPass(true);
+    const res = await updateAccountPassword(newPassword);
+    setChangingPass(false);
+    if (res.error) {
+      showToast(res.error);
+    } else {
+      setNewPassword('');
+      showToast('Senha atualizada com sucesso.');
+    }
   }
 
   const totalHours = Math.floor(profile.total_focused_minutes / 60);
@@ -258,6 +281,42 @@ export default function ProfilePanel({
               </button>
             </div>
           </div>
+
+          {/* Data Control */}
+          <form
+            onSubmit={handleChangePassword}
+            className="glass-card rounded-2xl p-5 shadow-retro space-y-3"
+          >
+            <div className="flex items-center gap-2">
+              <KeyRound className="w-4 h-4 text-y2k-ink" />
+              <h3 className="font-display text-base font-bold text-y2k-ink">
+                Seguranca da Senha
+              </h3>
+            </div>
+            <p className="text-xs text-y2k-muted">
+              Para evitar o alerta de senha vazada do Google Chrome, use uma senha exclusiva (nao use senhas de teste como 123456).
+            </p>
+            <div className="flex items-center gap-2">
+              <input
+                type="password"
+                name="new_account_password"
+                autoComplete="new-password"
+                minLength={8}
+                required
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Nova senha forte (min. 8 caracteres)"
+                className="flex-1 px-3 py-2 rounded-xl bg-white border border-y2k-border text-xs font-mono"
+              />
+              <button
+                type="submit"
+                disabled={changingPass}
+                className="px-3.5 py-2 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro shrink-0"
+              >
+                {changingPass ? 'Salvando...' : 'Trocar'}
+              </button>
+            </div>
+          </form>
 
           {/* Data Control */}
           <div className="glass-card rounded-2xl p-5 shadow-retro-cyan space-y-3">

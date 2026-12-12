@@ -19,6 +19,7 @@ import {
   BookOpen,
   Shield,
   Compass,
+  BarChart3,
   type LucideIcon,
 } from 'lucide-react';
 import { deriveTaskView, matchesDomain } from '@/lib/tasks';
@@ -36,6 +37,7 @@ import TaskDetailModal from './TaskDetailModal';
 import DayDetailModal from './DayDetailModal';
 import AnchorModal from './AnchorModal';
 import ImportModal from './ImportModal';
+import ReportModal from './ReportModal';
 import type { BoardDomain, ScheduleAnchor, Task } from '@/types/workspace';
 
 type MainTab = 'hub' | 'academic' | 'work' | 'personal';
@@ -49,22 +51,23 @@ interface SubTabDef {
 const SUBTABS: Record<MainTab, SubTabDef[]> = {
   hub: [
     { id: 'pots', label: 'Resumo e 3 Potes', icon: Layers },
-    { id: 'calendar', label: 'Grade Semanal Unificada', icon: Calendar },
+    { id: 'calendar', label: 'Calendario Geral', icon: Calendar },
     { id: 'kanban', label: 'Kanban Geral', icon: Kanban },
   ],
   academic: [
     { id: 'pots', label: 'Visao Geral e Microdoses', icon: Layers },
-    { id: 'calendar', label: 'Calendario e Provas', icon: Calendar },
+    { id: 'calendar', label: 'Calendario Academico', icon: Calendar },
     { id: 'kanban', label: 'Kanban de Estudos', icon: Kanban },
     { id: 'subjects', label: 'Disciplinas', icon: BookOpen },
   ],
   work: [
-    { id: 'calendar', label: 'Checklist e Prazos Fiscais', icon: Calendar },
-    { id: 'kanban', label: 'Kanban de Entregas', icon: Kanban },
+    { id: 'calendar', label: 'Calendario Profissional', icon: Calendar },
+    { id: 'kanban', label: 'Kanban Profissional', icon: Kanban },
     { id: 'vault', label: 'Cofre de Senhas e Clientes', icon: Shield },
   ],
   personal: [
     { id: 'pots', label: 'Rotina e Bem-Estar', icon: Layers },
+    { id: 'calendar', label: 'Calendario Pessoal', icon: Calendar },
     { id: 'kanban', label: 'Kanban Pessoal', icon: Kanban },
     { id: 'vision', label: 'Mapa de Visao 2027', icon: Compass },
   ],
@@ -112,6 +115,7 @@ function WorkspaceInner() {
     weekday?: number;
   } | null>(null);
   const [importOpen, setImportOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [confirmState, setConfirmState] = useState<{
     title: string;
     desc: string;
@@ -161,7 +165,7 @@ function WorkspaceInner() {
 
     snapshot.vault.forEach((c) => {
       if (c.client_name.toLowerCase().includes(q) || c.cnpj.toLowerCase().includes(q)) {
-        results.push({ area: 'Cofre (Trabalho)', title: c.client_name, sub: c.cnpj || c.purpose });
+        results.push({ area: 'Cofre (Profissional)', title: c.client_name, sub: c.cnpj || c.purpose });
       }
     });
 
@@ -236,8 +240,18 @@ function WorkspaceInner() {
               </div>
             </div>
 
-            {/* Right Controls: Importar + Nova Tarefa + Avatar Perfil */}
+            {/* Right Controls: Relatorio + Importar + Nova Tarefa + Avatar Perfil */}
             <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setReportOpen(true)}
+                title="Emitir Relatorio Semanal ou Mensal"
+                className="px-3 py-2 rounded-xl bg-y2k-pinkSoft/80 hover:bg-y2k-pinkSoft border border-y2k-pink/70 text-y2k-ink font-display font-semibold text-xs transition inline-flex items-center gap-1.5"
+              >
+                <BarChart3 className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Relatorio</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => setImportOpen(true)}
@@ -291,7 +305,7 @@ function WorkspaceInner() {
               [
                 { id: 'hub', label: 'Hub Geral', icon: LayoutGrid },
                 { id: 'academic', label: 'Academico', icon: GraduationCap },
-                { id: 'work', label: 'Trabalho', icon: Briefcase },
+                { id: 'work', label: 'Profissional', icon: Briefcase },
                 { id: 'personal', label: 'Pessoal', icon: User },
               ] as const
             ).map((tab) => {
@@ -629,6 +643,8 @@ function WorkspaceInner() {
           onClose={() => setAnchorModal(null)}
         />
       )}
+
+      {reportOpen && <ReportModal onClose={() => setReportOpen(false)} />}
 
       {importOpen && (
         <ImportModal

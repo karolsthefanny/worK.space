@@ -67,7 +67,7 @@ export default function AnchorModal({
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ex: Aulas UFS, Trabalho Presencial..."
+              placeholder="Ex: Aulas UFS, Bloco Profissional..."
               className="w-full px-3.5 py-2 rounded-xl bg-white border border-y2k-border text-xs"
             />
           </div>
@@ -110,7 +110,7 @@ export default function AnchorModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-y2k-ink mb-1">Vertente</label>
+              <label className="block text-xs font-semibold text-y2k-ink mb-1">Linha</label>
               <select
                 value={domain}
                 onChange={(e) => setDomain(e.target.value as Domain)}

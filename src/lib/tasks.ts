@@ -18,8 +18,15 @@ export const DOMAINS: Domain[] = ['academic', 'work', 'personal'];
 
 export const DOMAIN_META: Record<Domain, { label: string; chip: string; dot: string }> = {
   academic: { label: 'Acadêmico', chip: 'bg-y2k-cyanSoft border-y2k-cyan/70', dot: 'bg-y2k-cyan' },
-  work: { label: 'Trabalho', chip: 'bg-y2k-lilacSoft border-y2k-lilac/80', dot: 'bg-y2k-lilac' },
+  work: { label: 'Profissional', chip: 'bg-y2k-lilacSoft border-y2k-lilac/80', dot: 'bg-y2k-lilac' },
   personal: { label: 'Pessoal', chip: 'bg-y2k-pinkSoft border-y2k-pink/70', dot: 'bg-y2k-pink' },
+};
+
+export const CALENDAR_TITLES: Record<BoardDomain, string> = {
+  all: 'Calendário Geral',
+  academic: 'Calendário Acadêmico',
+  work: 'Calendário Profissional',
+  personal: 'Calendário Pessoal',
 };
 
 export const STATUS_META: Record<TaskStatus, { label: string }> = {
@@ -31,7 +38,7 @@ export const STATUS_META: Record<TaskStatus, { label: string }> = {
 export const POTS: Pot[] = ['must_do', 'microdose', 'parking'];
 
 export const POT_META: Record<Pot, { label: string; short: string; description: string }> = {
-  must_do: { label: 'Must-Do de Hoje', short: 'Must-Do', description: 'Máximo de 3 ações críticas ativas.' },
+  must_do: { label: 'must-do-hoje', short: 'must-do-hoje', description: 'Máximo de 3 ações críticas ativas.' },
   microdose: { label: 'Microdose Diária', short: 'Microdose', description: 'Blocos curtos de 30 minutos, sem surto.' },
   parking: { label: 'Estacionamento', short: 'Estacionar', description: 'Ideias e demandas futuras, sem culpa.' },
 };

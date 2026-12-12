@@ -1,13 +1,13 @@
 {
   "anchors": [
-    { "weekday": 1, "start_time": "08:00", "end_time": "12:00", "title": "Trabalho Presencial", "domain": "work", "tone": "lilac", "notes": "Bloco principal de entregas fiscais" },
+    { "weekday": 1, "start_time": "08:00", "end_time": "12:00", "title": "Bloco Profissional Presencial", "domain": "work", "tone": "lilac", "notes": "Bloco principal de entregas fiscais" },
     { "weekday": 1, "start_time": "17:00", "end_time": "19:00", "title": "Bloco Ouro de Projeto", "domain": "academic", "tone": "amber", "notes": "Segunda sem aula a noite" },
     { "weekday": 2, "start_time": "08:00", "end_time": "12:00", "title": "Home Office + Microdose", "domain": "work", "tone": "lilac", "notes": "Disponivel para demandas + 30 min estudo" },
     { "weekday": 2, "start_time": "13:30", "end_time": "22:00", "title": "Aulas UFS", "domain": "academic", "tone": "cyan", "notes": "Tarde e noite no campus" },
-    { "weekday": 3, "start_time": "08:00", "end_time": "12:00", "title": "Trabalho Presencial", "domain": "work", "tone": "lilac", "notes": "Rotina contabil" },
+    { "weekday": 3, "start_time": "08:00", "end_time": "12:00", "title": "Bloco Profissional Presencial", "domain": "work", "tone": "lilac", "notes": "Rotina contabil" },
     { "weekday": 3, "start_time": "18:30", "end_time": "20:30", "title": "Estudo Dirigido", "domain": "academic", "tone": "cyan", "notes": "Teoria e revisao ativa" },
     { "weekday": 4, "start_time": "13:30", "end_time": "22:00", "title": "Aulas UFS", "domain": "academic", "tone": "cyan", "notes": "Tarde e noite + audio no trajeto" },
-    { "weekday": 5, "start_time": "08:00", "end_time": "12:00", "title": "Fechamento Semanal Trabalho", "domain": "work", "tone": "lilac", "notes": "Revisar pendencias da semana" },
+    { "weekday": 5, "start_time": "08:00", "end_time": "12:00", "title": "Fechamento Semanal Profissional", "domain": "work", "tone": "lilac", "notes": "Revisar pendencias da semana" },
     { "weekday": 5, "start_time": "19:00", "end_time": "22:00", "title": "Noite Livre", "domain": "personal", "tone": "emerald", "notes": "Descanso sem culpa" },
     { "weekday": 7, "start_time": "20:00", "end_time": "20:15", "title": "Ritual Semanal (15 min)", "domain": "personal", "tone": "pink", "notes": "Planejar proxima semana" }
   ],
