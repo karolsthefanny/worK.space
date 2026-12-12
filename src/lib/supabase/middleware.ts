@@ -49,6 +49,11 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
+  // Allow /auth/callback and /reset-password to proceed without interference
+  if (pathname.startsWith('/auth/callback') || pathname.startsWith('/reset-password')) {
+    return supabaseResponse;
+  }
+
   if (!user && pathname.startsWith('/workspace')) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';

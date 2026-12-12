@@ -11,8 +11,12 @@ import {
   ShieldCheck,
   LogOut,
   KeyRound,
+  Eye,
+  EyeOff,
+  Loader2,
 } from 'lucide-react';
-import { signOut, updateAccountPassword } from '@/app/actions/auth';
+import { createClient } from '@/lib/supabase/client';
+import { performFastLogout } from '@/lib/logout';
 import { useWorkspace } from './WorkspaceProvider';
 import AvatarBadge, { AVATAR_OPTIONS } from './AvatarBadge';
 import type { AvatarStyle, ThemeMode } from '@/types/workspace';
@@ -22,7 +26,7 @@ export default function ProfilePanel({
 }: {
   onBack: () => void;
 }) {
-  const { snapshot, updateProfile, exportBackupJson } = useWorkspace();
+  const { snapshot, updateProfile, exportBackupJson, showToast } = useWorkspace();
   const profile = snapshot.profile;
 
   const [fullName, setFullName] = useState(profile.full_name);
@@ -31,10 +35,18 @@ export default function ProfilePanel({
   const [defaultFocus, setDefaultFocus] = useState(profile.default_focus_minutes);
   const [saving, setSaving] = useState(false);
 
+  // In-app password reset state
   const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPass, setShowPass] = useState(false);
   const [changingPass, setChangingPass] = useState(false);
+  const [passNotice, setPassNotice] = useState<{
+    type: 'ok' | 'err';
+    text: string;
+  } | null>(null);
 
-  const { showToast } = useWorkspace();
+  // Instant single-click logout state
+  const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     setFullName(profile.full_name);
@@ -61,19 +73,58 @@ export default function ProfilePanel({
 
   async function handleChangePassword(e: React.FormEvent) {
     e.preventDefault();
+    setPassNotice(null);
+
     if (newPassword.length < 8) {
-      showToast('Use uma senha forte e exclusiva com pelo menos 8 caracteres.');
+      setPassNotice({
+        type: 'err',
+        text: 'A nova senha deve ter pelo menos 8 caracteres.',
+      });
       return;
     }
-    setChangingPass(true);
-    const res = await updateAccountPassword(newPassword);
-    setChangingPass(false);
-    if (res.error) {
-      showToast(res.error);
-    } else {
-      setNewPassword('');
-      showToast('Senha atualizada com sucesso.');
+    if (newPassword !== confirmPassword) {
+      setPassNotice({
+        type: 'err',
+        text: 'A confirmacao de senha nao confere.',
+      });
+      return;
     }
+
+    setChangingPass(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+
+      if (error) {
+        const msg = error.message.toLowerCase().includes('different')
+          ? 'A nova senha deve ser diferente da senha atual.'
+          : error.message;
+        setPassNotice({ type: 'err', text: msg });
+      } else {
+        setNewPassword('');
+        setConfirmPassword('');
+        setPassNotice({
+          type: 'ok',
+          text: 'Sua senha foi redefinida com sucesso.',
+        });
+        showToast('Senha redefinida com sucesso.');
+      }
+    } catch (err) {
+      setPassNotice({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Erro ao redefinir senha.',
+      });
+    } finally {
+      setChangingPass(false);
+    }
+  }
+
+  function handleLogoutClick() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    void performFastLogout();
   }
 
   const totalHours = Math.floor(profile.total_focused_minutes / 60);
@@ -91,11 +142,11 @@ export default function ProfilePanel({
                 Perfil e Preferencias
               </h2>
               <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-lilacSoft border border-y2k-border text-y2k-ink">
-                USO INDIVIDUAL
+                CONTA PESSOAL
               </span>
             </div>
             <p className="text-xs text-y2k-muted">
-              Personalize sua conta, aparencia, timer padrao e controle total dos seus dados.
+              Gerencie seus dados, redefina sua senha, escolha a aparencia e exporte backups.
             </p>
           </div>
         </div>
@@ -151,7 +202,7 @@ export default function ProfilePanel({
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value.replace(/^@+/, ''))}
-                  placeholder="karolmenezes"
+                  placeholder="seuusuario"
                   className="w-full pl-7 pr-3 py-2 rounded-xl bg-white border border-y2k-border text-xs font-mono"
                 />
               </div>
@@ -183,10 +234,11 @@ export default function ProfilePanel({
                     key={opt.key}
                     type="button"
                     onClick={() => setAvatar(opt.key)}
-                    className={`p-2 rounded-xl border flex flex-col items-center gap-1 transition ${selected
+                    className={`p-2 rounded-xl border flex flex-col items-center gap-1 transition ${
+                      selected
                         ? 'border-y2k-ink bg-y2k-lilacSoft/70 shadow-retro'
                         : 'border-y2k-border bg-white/80 hover:bg-y2k-lilacSoft/30'
-                      }`}
+                    }`}
                   >
                     <AvatarBadge avatar={opt.key} name={fullName || 'K'} size="sm" />
                     <span className="font-mono text-[9px] text-y2k-muted truncate w-full text-center">
@@ -230,7 +282,7 @@ export default function ProfilePanel({
           </div>
         </form>
 
-        {/* Appearance + Data Control (5 cols) */}
+        {/* Right Column: Appearance + In-App Password Reset + Session/Data (5 cols) */}
         <div className="lg:col-span-5 space-y-5">
           {/* Theme Switcher */}
           <div className="glass-card rounded-2xl p-5 shadow-retro-pink space-y-3">
@@ -238,17 +290,18 @@ export default function ProfilePanel({
               Aparencia
             </h3>
             <p className="text-xs text-y2k-muted">
-              Alterne entre Clean & Cyber.
+              Alterne entre Clean Pastel Y2K e Cyber Pastel Y2K.
             </p>
 
             <div className="grid grid-cols-2 gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => handleThemeChange('light')}
-                className={`p-3.5 rounded-2xl border text-left transition space-y-2 ${profile.theme === 'light'
+                className={`p-3.5 rounded-2xl border text-left transition space-y-2 ${
+                  profile.theme === 'light'
                     ? 'border-y2k-ink ring-2 ring-y2k-lilac bg-gradient-to-br from-[#FFF5F9] via-[#F6F2FF] to-[#EEFCFF]'
                     : 'border-y2k-border bg-white/80 hover:border-y2k-ink/40'
-                  }`}
+                }`}
               >
                 <Sun className="w-4 h-4 text-[#2D223C]" />
                 <div>
@@ -264,10 +317,11 @@ export default function ProfilePanel({
               <button
                 type="button"
                 onClick={() => handleThemeChange('dark')}
-                className={`p-3.5 rounded-2xl border text-left transition space-y-2 ${profile.theme === 'dark'
+                className={`p-3.5 rounded-2xl border text-left transition space-y-2 ${
+                  profile.theme === 'dark'
                     ? 'border-y2k-cyan ring-2 ring-y2k-cyan/60 bg-[#161224]'
                     : 'border-[#382E5C] bg-[#211B36] hover:border-y2k-lilac'
-                  }`}
+                }`}
               >
                 <Moon className="w-4 h-4 text-[#7AE2F0]" />
                 <div>
@@ -282,53 +336,90 @@ export default function ProfilePanel({
             </div>
           </div>
 
-          {/* Data Control */}
+          {/* Redefinir Senha Estando Logada */}
           <form
             onSubmit={handleChangePassword}
             className="glass-card rounded-2xl p-5 shadow-retro space-y-3"
           >
-            <div className="flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-y2k-ink" />
-              <h3 className="font-display text-base font-bold text-y2k-ink">
-                Seguranca da Senha
-              </h3>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <KeyRound className="w-4 h-4 text-y2k-ink" />
+                <h3 className="font-display text-base font-bold text-y2k-ink">
+                  Redefinir Senha
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPass((s) => !s)}
+                className="text-y2k-muted hover:text-y2k-ink p-1"
+                title={showPass ? 'Ocultar' : 'Mostrar'}
+              >
+                {showPass ? (
+                  <EyeOff className="w-3.5 h-3.5" />
+                ) : (
+                  <Eye className="w-3.5 h-3.5" />
+                )}
+              </button>
             </div>
+
             <p className="text-xs text-y2k-muted">
-              Para evitar o alerta de senha vazada do Google Chrome, use uma senha exclusiva (nao use senhas de teste como 123456).
+              Atualize sua senha diretamente aqui sem precisar sair da sua conta.
             </p>
-            <div className="flex items-center gap-2">
+
+            {passNotice && (
+              <div
+                className={`p-2.5 rounded-xl border text-xs ${
+                  passNotice.type === 'ok'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : 'bg-rose-50 border-rose-200 text-rose-800'
+                }`}
+              >
+                {passNotice.text}
+              </div>
+            )}
+
+            <div className="space-y-2">
               <input
-                type="password"
+                type={showPass ? 'text' : 'password'}
                 name="new_account_password"
                 autoComplete="new-password"
                 minLength={8}
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Nova senha forte (min. 8 caracteres)"
-                className="flex-1 px-3 py-2 rounded-xl bg-white border border-y2k-border text-xs font-mono"
+                placeholder="Nova senha (min. 8 caracteres)"
+                className="w-full px-3 py-2 rounded-xl bg-white border border-y2k-border text-xs font-mono"
               />
-              <button
-                type="submit"
-                disabled={changingPass}
-                className="px-3.5 py-2 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro shrink-0"
-              >
-                {changingPass ? 'Salvando...' : 'Trocar'}
-              </button>
+              <input
+                type={showPass ? 'text' : 'password'}
+                name="confirm_account_password"
+                autoComplete="new-password"
+                minLength={8}
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Confirmar nova senha"
+                className="w-full px-3 py-2 rounded-xl bg-white border border-y2k-border text-xs font-mono"
+              />
             </div>
+
+            <button
+              type="submit"
+              disabled={changingPass}
+              className="w-full py-2 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro disabled:opacity-60 transition"
+            >
+              {changingPass ? 'Atualizando senha...' : 'Redefinir minha senha'}
+            </button>
           </form>
 
-          {/* Data Control */}
+          {/* Data & Fast Logout */}
           <div className="glass-card rounded-2xl p-5 shadow-retro-cyan space-y-3">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-y2k-ink" />
               <h3 className="font-display text-base font-bold text-y2k-ink">
-                Controle Total dos Dados
+                Dados e Sessao
               </h3>
             </div>
-            <p className="text-xs text-y2k-muted">
-              Exporte todas as suas tarefas, metas 2027, disciplinas e configuracoes em JSON a qualquer momento.
-            </p>
 
             <div className="space-y-2 pt-1">
               <button
@@ -342,11 +433,16 @@ export default function ProfilePanel({
 
               <button
                 type="button"
-                onClick={() => signOut()}
-                className="w-full py-2.5 px-4 rounded-xl bg-white border border-y2k-border text-y2k-muted hover:text-y2k-ink font-display font-medium text-xs inline-flex items-center justify-center gap-2 transition"
+                disabled={loggingOut}
+                onClick={handleLogoutClick}
+                className="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-display font-semibold text-xs inline-flex items-center justify-center gap-2 disabled:opacity-60 transition"
               >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Encerrar Sessao</span>
+                {loggingOut ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <LogOut className="w-3.5 h-3.5" />
+                )}
+                <span>{loggingOut ? 'Saindo...' : 'Sair da Conta'}</span>
               </button>
             </div>
           </div>
