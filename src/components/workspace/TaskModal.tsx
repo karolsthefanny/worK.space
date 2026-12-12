@@ -135,7 +135,7 @@ export default function TaskModal({ task, defaults, onClose }: TaskModalProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-y2k-ink mb-1">Vertente</label>
+              <label className="block text-xs font-semibold text-y2k-ink mb-1">Linha</label>
               <select
                 value={domain}
                 onChange={(e) => setDomain(e.target.value as Domain)}

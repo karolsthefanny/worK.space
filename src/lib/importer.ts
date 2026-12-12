@@ -57,7 +57,7 @@ export interface SmartImportResult {
 const DATE_HEADER_RE = /data|prazo|dia|vencimento|per[ií]odo/i;
 const ACTIVITY_HEADER_RE = /atividade|tarefa|a[cç][aã]o|descri[cç][aã]o|servi[cç]o|t[ií]tulo|demanda/i;
 const SUBITEMS_HEADER_RE = /empresa|cliente|observa|detalhe|quem|cnpj|subitem|checklist/i;
-const DOMAIN_HEADER_RE = /vertente|domain|[áa]rea/i;
+const DOMAIN_HEADER_RE = /linha|vertente|domain|[áa]rea/i;
 const CATEGORY_HEADER_RE = /categoria|category|tag|tipo/i;
 const STATUS_HEADER_RE = /status|situa[cç][aã]o|estado/i;
 
@@ -89,7 +89,14 @@ function parseDomain(raw: string, fallback: Domain): Domain {
   if (s.includes('acad') || s.includes('estud') || s.includes('ufs') || s.includes('facul') || s.includes('prova')) {
     return 'academic';
   }
-  if (s.includes('trab') || s.includes('work') || s.includes('fisc') || s.includes('contab') || s.includes('mei')) {
+  if (
+    s.includes('prof') ||
+    s.includes('trab') ||
+    s.includes('work') ||
+    s.includes('fisc') ||
+    s.includes('contab') ||
+    s.includes('mei')
+  ) {
     return 'work';
   }
   if (s.includes('pess') || s.includes('vida') || s.includes('rotina')) {

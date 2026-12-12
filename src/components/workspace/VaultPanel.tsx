@@ -370,6 +370,8 @@ export default function VaultPanel({
                   </label>
                   <input
                     type="password"
+                    name="vault_client_secret"
+                    autoComplete="one-time-code"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full px-3 py-2 rounded-xl bg-white border border-y2k-border text-xs font-mono"

@@ -30,6 +30,10 @@ export default function LoginForm({
 
       if (result?.error) {
         setError(result.error);
+      } else if (result?.created) {
+        setMode('login');
+        setPassword('');
+        setInfo(result.message ?? 'Agora você ja pode logar na sua conta! ;)');
       } else if (result?.message) {
         setInfo(result.message);
       }
@@ -61,7 +65,7 @@ export default function LoginForm({
           {mode === 'login' ? 'Bem-vinda ao work.space' : 'Criar conta no worK.space'}
         </h1>
         <p className="text-xs text-y2k-muted mb-5">
-          Central unificada de rotina academica, gestao de trabalho e visao estrategica.
+          Central unificada de rotina academica, gestao profissional e visao estrategica.
         </p>
 
         {!supabaseConfigured && (
@@ -117,6 +121,8 @@ export default function LoginForm({
               <Mail className="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-3" />
               <input
                 type="email"
+                name="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -137,11 +143,17 @@ export default function LoginForm({
               <Lock className="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-3" />
               <input
                 type="password"
+                name="password"
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 required
-                minLength={6}
+                minLength={mode === 'signup' ? 8 : 6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minimo 6 caracteres"
+                placeholder={
+                  mode === 'signup'
+                    ? 'Min. 8 caracteres (senha exclusiva)'
+                    : 'Sua senha'
+                }
                 className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white/90 border border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink transition"
               />
             </div>

@@ -127,7 +127,7 @@ export default function DayDetailModal({
     showToast(
       isOffDay
         ? `${formatDayMonth(dateIso)} voltou a ser dia util.`
-        : `${formatDayMonth(dateIso)} marcado como folga. Tarefas de Trabalho foram antecipadas para o dia util anterior.`
+        : `${formatDayMonth(dateIso)} marcado como folga. Tarefas da linha Profissional foram antecipadas para o dia util anterior.`
     );
   }
 
@@ -158,9 +158,9 @@ export default function DayDetailModal({
                   Feriado: {holidayName}
                 </span>
               )}
-              {isOffDay && (
+              {domain === 'work' && isOffDay && (
                 <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-pinkSoft border border-y2k-pink text-y2k-ink font-semibold">
-                  Dia de Folga / Sem Trabalho
+                  Dia de Folga Profissional
                 </span>
               )}
             </div>
@@ -176,19 +176,19 @@ export default function DayDetailModal({
           </button>
         </div>
 
-        {/* Off-day / Pull-forward Control */}
-        {!isWeekend && !holidayName && (
+        {/* Off-day / Pull-forward Control (exclusively for Profissional line) */}
+        {domain === 'work' && !isWeekend && !holidayName && (
           <div className="mt-4 p-3.5 rounded-2xl bg-y2k-lilacSoft/40 border border-y2k-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="text-xs">
               <p className="font-semibold text-y2k-ink">
                 {isOffDay
-                  ? 'Este dia esta marcado como folga (sem trabalho).'
-                  : 'Nao vai trabalhar neste dia?'}
+                  ? 'Este dia esta marcado como folga profissional.'
+                  : 'Sem atividades profissionais neste dia?'}
               </p>
               <p className="text-[11px] text-y2k-muted">
                 {isOffDay
-                  ? 'Todas as tarefas de Trabalho previstas para hoje foram antecipadas automaticamente para o dia util anterior.'
-                  : 'Marque como folga para antecipar automaticamente as entregas de Trabalho deste dia.'}
+                  ? 'Todas as tarefas da linha Profissional previstas para hoje foram antecipadas automaticamente para o dia util anterior.'
+                  : 'Marque como folga para antecipar automaticamente as entregas da linha Profissional deste dia.'}
               </p>
             </div>
             <button
@@ -206,9 +206,9 @@ export default function DayDetailModal({
           </div>
         )}
 
-        {(isWeekend || holidayName) && (
+        {domain === 'work' && (isWeekend || holidayName) && (
           <div className="mt-4 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-            Tarefas da vertente <strong>Trabalho</strong> com vencimento neste dia ({holidayName || weekdayName}) sao antecipadas automaticamente para o dia util anterior.
+            Tarefas da linha <strong>Profissional</strong> com vencimento neste dia ({holidayName || weekdayName}) sao antecipadas automaticamente para o dia util anterior.
           </div>
         )}
 

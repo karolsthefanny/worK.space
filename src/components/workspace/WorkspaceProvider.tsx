@@ -6,10 +6,11 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
-import { getTodayISO } from '@/lib/dates';
+import { adjustWorkDate, getTodayISO } from '@/lib/dates';
 import { newId } from '@/lib/id';
 import { createSupabaseRepository } from '@/lib/repository/supabase';
 import type { WorkspaceRepository } from '@/lib/repository/types';
@@ -196,6 +197,42 @@ export function WorkspaceProvider({
       active = false;
     };
   }, [repo, showToast, user]);
+
+  const promotedIdsRef = useRef<Set<string>>(new Set());
+
+  // Automatically promote tasks scheduled for today into must-do-hoje when their day arrives
+  useEffect(() => {
+    if (loading) return;
+    const offDaySet = new Set(offDays);
+    const toPromote = snapshot.tasks.filter((t) => {
+      if (isRecurring(t) || t.status === 'completed' || t.pot === 'must_do' || !t.due_date) {
+        return false;
+      }
+      if (promotedIdsRef.current.has(`${today}:${t.id}`)) return false;
+      const effDate =
+        t.domain === 'work'
+          ? adjustWorkDate(t.due_date, offDaySet).effectiveDate
+          : t.due_date;
+      return effDate === today;
+    });
+
+    if (toPromote.length === 0) return;
+
+    const updated = toPromote.map((t) => {
+      promotedIdsRef.current.add(`${today}:${t.id}`);
+      return { ...t, pot: 'must_do' as const };
+    });
+    const byId = new Map(updated.map((u) => [u.id, u]));
+
+    setSnapshot((curr) => ({
+      ...curr,
+      tasks: curr.tasks.map((t) => byId.get(t.id) ?? t),
+    }));
+
+    void repo.upsert('tasks', updated).catch(() => {
+      // silent best-effort sync; ThreePotsView also computes effective pot dynamically
+    });
+  }, [loading, today, offDays, snapshot.tasks, repo]);
 
   // Apply theme to <html> immediately whenever profile.theme changes
   useEffect(() => {

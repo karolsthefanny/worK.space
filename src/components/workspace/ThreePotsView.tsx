@@ -12,7 +12,7 @@ import {
   History,
   AlertTriangle,
 } from 'lucide-react';
-import { formatDayMonth, relativeDue } from '@/lib/dates';
+import { adjustWorkDate, formatDayMonth, relativeDue } from '@/lib/dates';
 import {
   compareViews,
   createEmptyTask,
@@ -40,7 +40,8 @@ export default function ThreePotsView({
   onEditTask,
   onDeleteTask,
 }: ThreePotsViewProps) {
-  const { snapshot, today, saveTask, toggleTaskDone, showToast } = useWorkspace();
+  const { snapshot, today, offDays, saveTask, toggleTaskDone, showToast } = useWorkspace();
+  const offDaySet = useMemo(() => new Set(offDays), [offDays]);
 
   const [drafts, setDrafts] = useState<Record<Pot, string>>({
     must_do: '',
@@ -62,10 +63,22 @@ export default function ThreePotsView({
   const archived = views.filter((v) => v.archived);
   const overdue = active.filter((v) => v.overdue);
 
+  const resolveEffectivePot = (v: TaskView): Pot | null => {
+    if (v.task.pot === 'must_do') return 'must_do';
+    if (v.date) {
+      const effDate =
+        v.task.domain === 'work'
+          ? adjustWorkDate(v.date, offDaySet).effectiveDate
+          : v.date;
+      if (effDate === today) return 'must_do';
+    }
+    return v.task.pot;
+  };
+
   const byPot: Record<Pot, TaskView[]> = {
-    must_do: active.filter((v) => v.task.pot === 'must_do'),
-    microdose: active.filter((v) => v.task.pot === 'microdose'),
-    parking: active.filter((v) => v.task.pot === 'parking'),
+    must_do: active.filter((v) => resolveEffectivePot(v) === 'must_do'),
+    microdose: active.filter((v) => resolveEffectivePot(v) === 'microdose'),
+    parking: active.filter((v) => resolveEffectivePot(v) === 'parking'),
   };
 
   async function quickAdd(pot: Pot) {
@@ -75,7 +88,7 @@ export default function ThreePotsView({
     if (pot === 'must_do') {
       const openCount = byPot.must_do.filter((v) => !v.done).length;
       if (openCount >= MUST_DO_LIMIT) {
-        showToast('Regra do Pote 1: maximo de 3 acoes ativas. Conclua ou mova uma antes.');
+        showToast('Regra do must-do-hoje: maximo de 3 acoes ativas. Conclua ou mova uma antes.');
         return;
       }
     }
@@ -161,7 +174,7 @@ export default function ThreePotsView({
     <div className="space-y-5">
       {/* 3 Pots Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {/* Pote 1: Must-Do */}
+        {/* Pote 1: Must-do-hoje */}
         <div className="glass-card rounded-2xl p-5 shadow-retro-pink flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
@@ -170,7 +183,7 @@ export default function ThreePotsView({
                 POTE 1
               </span>
               <span className="font-mono text-xs text-y2k-muted">
-                {byPot.must_do.filter((v) => !v.done).length}/{MUST_DO_LIMIT}
+                {byPot.must_do.filter((v) => !v.done).length}/{Math.max(MUST_DO_LIMIT, byPot.must_do.filter((v) => !v.done).length)}
               </span>
             </div>
             <h3 className="font-display text-base font-bold text-y2k-ink mb-1">

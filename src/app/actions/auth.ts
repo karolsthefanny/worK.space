@@ -10,6 +10,7 @@ const MISSING_ENV_MSG =
 export interface AuthActionResult {
   error?: string;
   message?: string;
+  created?: boolean;
 }
 
 export async function signInWithEmail(
@@ -51,14 +52,30 @@ export async function signUpWithEmail(
     return { error: error.message };
   }
 
+  // Ensure the user returns to the login view cleanly instead of auto-entering
   if (data.session) {
-    redirect('/workspace');
+    await supabase.auth.signOut();
   }
 
   return {
-    message:
-      'Conta criada com sucesso. Verifique seu e-mail para confirmar o acesso ou faca login.',
+    created: true,
+    message: 'Agora você ja pode logar na sua conta! ;)',
   };
+}
+
+export async function updateAccountPassword(
+  newPassword: string
+): Promise<AuthActionResult> {
+  if (!isSupabaseConfigured()) return { error: MISSING_ENV_MSG };
+  if (newPassword.trim().length < 8) {
+    return { error: 'A nova senha deve ter pelo menos 8 caracteres.' };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({
+    password: newPassword,
+  });
+  if (error) return { error: error.message };
+  return { message: 'Senha alterada com sucesso.' };
 }
 
 export async function signOut(): Promise<void> {

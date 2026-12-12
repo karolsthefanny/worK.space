@@ -27,6 +27,7 @@ import {
   WEEKDAY_LABELS,
 } from '@/lib/dates';
 import {
+  CALENDAR_TITLES,
   DOMAIN_META,
   isOccurrenceDone,
   isRecurring,
@@ -112,7 +113,6 @@ export default function WeeklyCalendar({
           if (adj.effectiveDate < weekStart || adj.effectiveDate > weekEnd) return;
 
           const done = isOccurrenceDone(task, origDate);
-          if (done && adj.effectiveDate < today && weekStart >= currentWeekStart) return;
 
           const bucket = map.get(adj.effectiveDate);
           if (bucket) {
@@ -157,14 +157,16 @@ export default function WeeklyCalendar({
           <div className="flex items-center gap-2 flex-wrap">
             <Calendar className="w-4 h-4 text-y2k-ink" />
             <h3 className="font-display text-base font-bold text-y2k-ink">
-              Grade Semanal Dinamica
+              {CALENDAR_TITLES[domain]}
             </h3>
             <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-y2k-cyanSoft border border-y2k-cyan/70 text-y2k-ink font-semibold">
               {formatWeekRange(weekStart)}
             </span>
           </div>
           <p className="text-xs text-y2k-muted mt-0.5">
-            Clique em qualquer dia para expandir ou marcar folga. Entregas de Trabalho em fins de semana/feriados sao antecipadas automaticamente.
+            {domain === 'work'
+              ? 'Clique em qualquer dia para expandir ou marcar folga. Entregas em fins de semana/feriados sao antecipadas automaticamente.'
+              : 'Clique em qualquer dia para visualizar detalhes, agendar tarefas ou adicionar compromissos.'}
           </p>
         </div>
 
@@ -231,7 +233,7 @@ export default function WeeklyCalendar({
           const isToday = dateIso === today;
           const isPast = dateIso < today;
           const holidayName = getBrazilianHolidayName(dateIso);
-          const isOff = offDaySet.has(dateIso);
+          const isOff = domain === 'work' && offDaySet.has(dateIso);
           const dayAnchors = domainAnchors.filter((a) => a.weekday === weekday);
           const dayTasks = tasksByDate.get(dateIso) ?? [];
 
@@ -370,7 +372,11 @@ export default function WeeklyCalendar({
                     return (
                       <div
                         key={`${task.id}-${originalDate}`}
-                        className="p-2 rounded-xl bg-white/95 border border-y2k-border group hover:border-y2k-ink/40 transition"
+                        className={`p-2 rounded-xl border group hover:border-y2k-ink/40 transition ${
+                          done
+                            ? 'bg-emerald-50/45 border-emerald-200/80'
+                            : 'bg-white/95 border-y2k-border'
+                        }`}
                       >
                         <div className="flex items-start gap-1.5">
                           <input
@@ -395,7 +401,11 @@ export default function WeeklyCalendar({
                               {isRecurring(task) && (
                                 <Repeat className="w-2.5 h-2.5 text-y2k-muted" />
                               )}
-                              {!done && (
+                              {done ? (
+                                <span className="font-mono text-[9px] px-1.5 py-0.5 rounded-md border bg-emerald-50 border-emerald-200 text-emerald-700">
+                                  Feita
+                                </span>
+                              ) : (
                                 <span
                                   className={`font-mono text-[9px] px-1.5 py-0.5 rounded-md border ${badgeClass}`}
                                 >
