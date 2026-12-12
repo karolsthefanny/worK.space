@@ -1,20 +1,41 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { Lock, Mail, User, ShieldCheck, ArrowRight, AlertTriangle } from 'lucide-react';
-import { signInWithEmail, signUpWithEmail } from '@/app/actions/auth';
+import {
+  Lock,
+  Mail,
+  User,
+  ShieldCheck,
+  ArrowRight,
+  AlertTriangle,
+  ArrowLeft,
+  Eye,
+  EyeOff,
+} from 'lucide-react';
+import {
+  requestPasswordReset,
+  signInWithEmail,
+  signUpWithEmail,
+} from '@/app/actions/auth';
 
 export default function LoginForm({
   supabaseConfigured = true,
+  initialMode = 'login',
+  initialInfo = null,
+  initialError = null,
 }: {
   supabaseConfigured?: boolean;
+  initialMode?: 'login' | 'signup' | 'forgot';
+  initialInfo?: string | null;
+  initialError?: string | null;
 }) {
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const [mode, setMode] = useState<'login' | 'signup' | 'forgot'>(initialMode);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
+  const [showPass, setShowPass] = useState(false);
+  const [error, setError] = useState<string | null>(initialError);
+  const [info, setInfo] = useState<string | null>(initialInfo);
   const [isPending, startTransition] = useTransition();
 
   function handleSubmit(e: React.FormEvent) {
@@ -23,6 +44,13 @@ export default function LoginForm({
     setInfo(null);
 
     startTransition(async () => {
+      if (mode === 'forgot') {
+        const res = await requestPasswordReset(email);
+        if (res?.error) setError(res.error);
+        else if (res?.message) setInfo(res.message);
+        return;
+      }
+
       const result =
         mode === 'login'
           ? await signInWithEmail(email, password)
@@ -62,10 +90,16 @@ export default function LoginForm({
         </div>
 
         <h1 className="font-display text-2xl font-bold text-y2k-ink mb-1">
-          {mode === 'login' ? 'Bem-vinda ao work.space' : 'Criar conta no worK.space'}
+          {mode === 'login'
+            ? 'Bem-vinda ao work.space'
+            : mode === 'signup'
+              ? 'Criar conta no worK.space'
+              : 'Recuperar sua senha'}
         </h1>
         <p className="text-xs text-y2k-muted mb-5">
-          Central unificada de rotina academica, gestao profissional e visao estrategica.
+          {mode === 'forgot'
+            ? 'Digite o e-mail da sua conta para receber o link seguro de redefinicao de senha.'
+            : 'Central unificada de rotina academica, gestao profissional e visao estrategica.'}
         </p>
 
         {!supabaseConfigured && (
@@ -82,8 +116,32 @@ export default function LoginForm({
         )}
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">
-            {error}
+          <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 space-y-1.5">
+            <p>{error}</p>
+            {error.toLowerCase().includes('ja possui uma conta') && (
+              <div className="flex items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode('login');
+                    setError(null);
+                  }}
+                  className="font-display font-bold underline text-rose-900"
+                >
+                  Ir para Login
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode('forgot');
+                    setError(null);
+                  }}
+                  className="font-display font-bold underline text-rose-900"
+                >
+                  Esqueci minha senha
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -132,32 +190,60 @@ export default function LoginForm({
             </div>
           </div>
 
-          <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-semibold text-y2k-ink">Senha</label>
-              <span className="font-mono text-[10px] text-y2k-muted">
-                SESSAO SEGURA
-              </span>
+          {mode !== 'forgot' && (
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-xs font-semibold text-y2k-ink">Senha</label>
+                {mode === 'login' ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('forgot');
+                      setError(null);
+                      setInfo(null);
+                    }}
+                    className="text-[11px] font-medium text-y2k-muted hover:text-y2k-ink underline transition"
+                  >
+                    Esqueci minha senha
+                  </button>
+                ) : (
+                  <span className="font-mono text-[10px] text-y2k-muted">
+                    MIN. 8 CARACTERES
+                  </span>
+                )}
+              </div>
+              <div className="relative">
+                <Lock className="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-3" />
+                <input
+                  type={showPass ? 'text' : 'password'}
+                  name="password"
+                  autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                  required
+                  minLength={mode === 'signup' ? 8 : 6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={
+                    mode === 'signup'
+                      ? 'Min. 8 caracteres (senha exclusiva)'
+                      : 'Sua senha'
+                  }
+                  className="w-full pl-9 pr-9 py-2.5 rounded-xl bg-white/90 border border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink transition"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass((s) => !s)}
+                  className="absolute right-3 top-2.5 text-y2k-muted hover:text-y2k-ink"
+                  title={showPass ? 'Ocultar senha' : 'Ver senha'}
+                >
+                  {showPass ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
             </div>
-            <div className="relative">
-              <Lock className="w-3.5 h-3.5 text-y2k-muted absolute left-3 top-3" />
-              <input
-                type="password"
-                name="password"
-                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                required
-                minLength={mode === 'signup' ? 8 : 6}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={
-                  mode === 'signup'
-                    ? 'Min. 8 caracteres (senha exclusiva)'
-                    : 'Sua senha'
-                }
-                className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white/90 border border-y2k-border text-xs font-mono focus:outline-none focus:border-y2k-ink transition"
-              />
-            </div>
-          </div>
+          )}
 
           <button
             type="submit"
@@ -166,29 +252,48 @@ export default function LoginForm({
           >
             <span>
               {isPending
-                ? 'Autenticando...'
+                ? mode === 'forgot'
+                  ? 'Enviando link...'
+                  : 'Autenticando...'
                 : mode === 'login'
                   ? 'Entrar no worK.space'
-                  : 'Criar conta e iniciar workspace'}
+                  : mode === 'signup'
+                    ? 'Criar conta'
+                    : 'Enviar link de redefinicao'}
             </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </form>
 
         <div className="mt-5 pt-4 border-t border-y2k-border text-center">
-          <button
-            type="button"
-            onClick={() => {
-              setMode(mode === 'login' ? 'signup' : 'login');
-              setError(null);
-              setInfo(null);
-            }}
-            className="text-xs text-y2k-muted hover:text-y2k-ink font-medium transition"
-          >
-            {mode === 'login'
-              ? 'Ainda nao tem conta? Criar acesso gratuito'
-              : 'Ja possui conta? Voltar para o login'}
-          </button>
+          {mode === 'forgot' ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMode('login');
+                setError(null);
+                setInfo(null);
+              }}
+              className="text-xs text-y2k-muted hover:text-y2k-ink font-medium inline-flex items-center gap-1.5 transition"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Voltar para o login</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setMode(mode === 'login' ? 'signup' : 'login');
+                setError(null);
+                setInfo(null);
+              }}
+              className="text-xs text-y2k-muted hover:text-y2k-ink font-medium transition"
+            >
+              {mode === 'login'
+                ? 'Ainda nao tem conta? Criar acesso gratuito'
+                : 'Ja possui conta? Voltar para o login'}
+            </button>
+          )}
         </div>
       </div>
     </div>

@@ -20,8 +20,11 @@ import {
   Shield,
   Compass,
   BarChart3,
+  LogOut,
+  Loader2,
   type LucideIcon,
 } from 'lucide-react';
+import { performFastLogout } from '@/lib/logout';
 import { deriveTaskView, matchesDomain } from '@/lib/tasks';
 import { WorkspaceProvider, useWorkspace, type WorkspaceUser } from './WorkspaceProvider';
 import WeeklyCalendar from './WeeklyCalendar';
@@ -100,6 +103,7 @@ function WorkspaceInner() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [globalQuery, setGlobalQuery] = useState('');
   const [loadingTpl, setLoadingTpl] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   // Modals
   const [taskModal, setTaskModal] = useState<{ task: Task | null; defaults?: Partial<Task> } | null>(
@@ -295,6 +299,25 @@ function WorkspaceInner() {
                 <span className="hidden lg:inline text-xs font-semibold text-y2k-ink max-w-[110px] truncate">
                   {snapshot.profile.full_name || 'Perfil'}
                 </span>
+              </button>
+
+              <button
+                type="button"
+                disabled={loggingOut}
+                onClick={() => {
+                  if (loggingOut) return;
+                  setLoggingOut(true);
+                  void performFastLogout();
+                }}
+                title="Sair da conta"
+                className="px-2.5 py-2 rounded-xl bg-white/90 hover:bg-rose-50 border border-y2k-border text-y2k-muted hover:text-rose-700 text-xs font-display font-semibold inline-flex items-center gap-1.5 disabled:opacity-60 transition"
+              >
+                {loggingOut ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <LogOut className="w-3.5 h-3.5" />
+                )}
+                <span className="hidden xl:inline">{loggingOut ? 'Saindo...' : 'Sair'}</span>
               </button>
             </div>
           </div>
