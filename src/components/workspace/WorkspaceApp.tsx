@@ -562,10 +562,10 @@ function WorkspaceInner() {
       <footer className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-y2k-muted border-t border-y2k-border/60">
         <div className="flex items-center gap-2 font-mono">
           <span>
-            wor<strong className="text-y2k-ink">K</strong>.space
+            wor<strong className="text-y2k-ink">K.</strong>space
           </span>
           <span>/</span>
-          <span>Supabase PostgreSQL + RLS + AES-256-GCM</span>
+          <span>© 2026 Karol Menezes. Todos os direitos reservados.</span>
         </div>
 
         <button
