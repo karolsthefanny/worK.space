@@ -12,6 +12,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { useWorkspace } from './WorkspaceProvider';
+import ViewportModal from './ViewportModal';
 
 // Limites explicitos de escopo do Timer de Foco
 const MIN_FOCUS_SECONDS = 15 * 60; // minimo de 15 minutos
@@ -436,24 +437,28 @@ export default function CustomFocusTimer() {
         )}
       </div>
 
-      {/* Custom Scroll Picker Popover */}
+      {/* Custom Scroll Picker Modal — centered in device viewport */}
       {pickerOpen && (
-        <div className="mt-2 glass-card bg-white rounded-2xl p-4 shadow-soft-lilac border border-y2k-border space-y-3 z-20 relative">
-          <div className="flex items-center justify-between">
-            <span className="font-display font-bold text-xs text-y2k-ink">
+        <ViewportModal
+          onClose={() => setPickerOpen(false)}
+          maxWidthClass="max-w-sm"
+          cardClassName="p-5 space-y-4"
+        >
+          <div className="flex items-center justify-between pb-2.5 border-b border-y2k-border">
+            <span className="font-display font-bold text-sm text-y2k-ink">
               Personalizar Tempo (15m a 2h)
             </span>
             <button
               type="button"
               onClick={() => setPickerOpen(false)}
-              className="text-y2k-muted hover:text-y2k-ink"
+              className="p-1 rounded-lg text-y2k-muted hover:text-y2k-ink"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* 3 Scrollable Columns (HH : MM : SS) */}
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center justify-center gap-2.5">
             <WheelColumn
               label="Horas"
               values={HOURS_LIST}
@@ -483,8 +488,8 @@ export default function CustomFocusTimer() {
           </div>
 
           {/* Direct Minutes Input */}
-          <div className="flex items-center gap-2 pt-1">
-            <label className="font-mono text-[10px] text-y2k-muted whitespace-nowrap">
+          <div className="flex items-center gap-2 pt-2 border-t border-y2k-border">
+            <label className="font-mono text-[11px] text-y2k-muted whitespace-nowrap">
               Ou digite min:
             </label>
             <input
@@ -493,67 +498,69 @@ export default function CustomFocusTimer() {
               max={180}
               value={directMinutes}
               onChange={(e) => handleDirectMinutesChange(e.target.value)}
-              placeholder="Ex: 98"
-              className="w-full px-2.5 py-1 rounded-lg bg-white border border-y2k-border text-xs font-mono"
+              placeholder="Ex: 45"
+              className="w-full px-3 py-2 rounded-xl bg-white border border-y2k-border text-xs font-mono"
             />
             <button
               type="button"
               onClick={confirmPicker}
-              className="px-3 py-1 rounded-lg bg-y2k-ink text-white font-display font-semibold text-xs inline-flex items-center gap-1 shrink-0"
+              className="px-4 py-2 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs inline-flex items-center gap-1 shrink-0 shadow-retro"
             >
-              <Check className="w-3 h-3" />
+              <Check className="w-3.5 h-3.5" />
               <span>Aplicar</span>
             </button>
           </div>
-        </div>
+        </ViewportModal>
       )}
 
-      {/* Silent Visual Completion Alert Modal (No Audio) */}
+      {/* Silent Visual Completion Alert Modal (No Audio) — centered in device viewport */}
       {completedModal && (
-        <div className="fixed inset-0 z-50 bg-y2k-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="glass-card bg-white rounded-3xl w-full max-w-sm p-6 text-center animate-glow-pulse border-2 border-y2k-cyan space-y-4">
-            <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-gradient-to-r from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft border border-y2k-border text-y2k-ink">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Sessao Concluida!</span>
-            </div>
-
-            <div>
-              <h3 className="font-display text-2xl font-bold text-y2k-ink">
-                {formatHumanDuration(completedModal.focusedSeconds)} de foco
-              </h3>
-              <p className="text-xs text-y2k-muted mt-1">
-                Registre este bloco no seu historico de foco.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 pt-2">
-              <button
-                type="button"
-                onClick={async () => {
-                  const mins = Math.max(1, Math.round(completedModal.focusedSeconds / 60));
-                  setCompletedModal(null);
-                  resetTimer();
-                  await recordFocusSession(mins);
-                }}
-                className="flex-1 py-2.5 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro hover:opacity-90 transition"
-              >
-                Registrar e Fechar
-              </button>
-              <button
-                type="button"
-                onClick={async () => {
-                  const mins = Math.max(1, Math.round(completedModal.focusedSeconds / 60));
-                  setCompletedModal(null);
-                  await recordFocusSession(mins);
-                  startTimer(sessionSeconds);
-                }}
-                className="flex-1 py-2.5 rounded-xl bg-y2k-cyanSoft border border-y2k-cyan text-y2k-ink font-display font-semibold text-xs hover:brightness-95 transition"
-              >
-                Nova Sessao
-              </button>
-            </div>
+        <ViewportModal
+          onClose={() => setCompletedModal(null)}
+          maxWidthClass="max-w-sm"
+          cardClassName="p-6 text-center animate-glow-pulse border-2 border-y2k-cyan space-y-4"
+        >
+          <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-gradient-to-r from-y2k-pinkSoft via-y2k-lilacSoft to-y2k-cyanSoft border border-y2k-border text-y2k-ink">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Sessao Concluida!</span>
           </div>
-        </div>
+
+          <div>
+            <h3 className="font-display text-2xl font-bold text-y2k-ink">
+              {formatHumanDuration(completedModal.focusedSeconds)} de foco
+            </h3>
+            <p className="text-xs text-y2k-muted mt-1">
+              Registre este bloco no seu historico de foco.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 pt-2">
+            <button
+              type="button"
+              onClick={async () => {
+                const mins = Math.max(1, Math.round(completedModal.focusedSeconds / 60));
+                setCompletedModal(null);
+                resetTimer();
+                await recordFocusSession(mins);
+              }}
+              className="flex-1 py-2.5 rounded-xl bg-y2k-ink text-white font-display font-semibold text-xs shadow-retro hover:opacity-90 transition"
+            >
+              Registrar e Fechar
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                const mins = Math.max(1, Math.round(completedModal.focusedSeconds / 60));
+                setCompletedModal(null);
+                await recordFocusSession(mins);
+                startTimer(sessionSeconds);
+              }}
+              className="flex-1 py-2.5 rounded-xl bg-y2k-cyanSoft border border-y2k-cyan text-y2k-ink font-display font-semibold text-xs hover:brightness-95 transition"
+            >
+              Nova Sessao
+            </button>
+          </div>
+        </ViewportModal>
       )}
     </div>
   );

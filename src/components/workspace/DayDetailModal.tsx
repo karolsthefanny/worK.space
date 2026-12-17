@@ -32,6 +32,7 @@ import {
   TONE_META,
 } from '@/lib/tasks';
 import { useWorkspace } from './WorkspaceProvider';
+import ViewportModal from './ViewportModal';
 import type { BoardDomain, ScheduleAnchor, Task } from '@/types/workspace';
 
 interface DayDetailModalProps {
@@ -132,14 +133,11 @@ export default function DayDetailModal({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-y2k-ink/40 backdrop-blur-xs flex items-center justify-center p-4"
-      onClick={onClose}
+    <ViewportModal
+      onClose={onClose}
+      maxWidthClass="max-w-2xl"
+      cardClassName="p-4 sm:p-6 flex flex-col"
     >
-      <div
-        className="glass-card bg-white rounded-3xl w-full max-w-2xl p-6 shadow-soft-lilac flex flex-col max-h-[88vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 pb-4 border-b border-y2k-border">
           <div>
@@ -382,7 +380,6 @@ export default function DayDetailModal({
             )}
           </div>
         </div>
-      </div>
-    </div>
+      </ViewportModal>
   );
 }

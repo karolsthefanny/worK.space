@@ -29,16 +29,51 @@ html.dark {
   --shadow-retro-cyan: 3px 3px 0px rgba(122, 226, 240, 0.25);
 }
 
+html {
+  background-color: #F6F2FF;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.dark {
+  background-color: #161224;
+}
+
 body {
+  position: relative;
   background: linear-gradient(135deg, #FFF5F9 0%, #F6F2FF 50%, #EEFCFF 100%);
-  background-attachment: fixed;
   color: var(--y2k-ink);
   transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: hidden;
 }
 
 html.dark body {
   background: radial-gradient(circle at top left, #241A42 0%, #161224 48%, #131B2E 100%);
-  background-attachment: fixed;
+}
+
+/* iOS Safari fix: prevent auto-zoom on input focus (requires >= 16px on mobile) */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .glass-card {
@@ -170,16 +205,14 @@ html.dark ::-webkit-scrollbar-thumb {
 @keyframes fadeSlide {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .animate-tab {
-  animation: fadeSlide 0.22s ease-out forwards;
+  animation: fadeSlide 0.18s ease-out;
 }
 
 @keyframes glowPulse {

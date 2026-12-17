@@ -1,10 +1,25 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FFF5F9' },
+    { media: '(prefers-color-scheme: dark)', color: '#161224' },
+  ],
+};
 
 export const metadata: Metadata = {
   title: 'worK.space',
   description:
-    'Central unificada de rotina academica, gestao contabil e fiscal com cofre criptografado AES-256-GCM e mapa de visao 2027.',
+    'Central unificada de rotina academica, gestao profissional com cofre criptografado AES-256-GCM e mapa de visao 2027.',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'worK.space',
+  },
   icons: {
     icon: [
       { url: '/favicon.png?v=2', type: 'image/png' },
@@ -34,7 +49,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen font-sans antialiased selection:bg-y2k-pink/40 selection:text-y2k-ink">
+      <body className="min-h-[100dvh] font-sans antialiased overflow-x-hidden selection:bg-y2k-pink/40 selection:text-y2k-ink">
         {children}
       </body>
     </html>

@@ -22,6 +22,7 @@ import {
 } from '@/lib/importer';
 import { createEmptyTask, DOMAIN_META, DOMAINS } from '@/lib/tasks';
 import { useWorkspace } from './WorkspaceProvider';
+import ViewportModal from './ViewportModal';
 import type { Domain } from '@/types/workspace';
 
 export default function ImportModal({
@@ -194,8 +195,11 @@ export default function ImportModal({
   const selectedVaultCount = vaultClients.filter((v) => v.selected).length;
 
   return (
-    <div className="fixed inset-0 z-50 bg-y2k-ink/35 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="glass-card bg-white rounded-3xl w-full max-w-5xl p-6 shadow-retro flex flex-col max-h-[90vh]">
+    <ViewportModal
+      onClose={onClose}
+      maxWidthClass="max-w-5xl"
+      cardClassName="p-4 sm:p-6 flex flex-col"
+    >
         {/* Header */}
         <div className="flex items-center justify-between mb-4 pb-3 border-b border-y2k-border">
           <div className="flex items-center gap-2 flex-wrap">
@@ -613,7 +617,6 @@ export default function ImportModal({
             </button>
           </div>
         </div>
-      </div>
-    </div>
+    </ViewportModal>
   );
 }

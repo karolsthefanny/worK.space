@@ -14,6 +14,7 @@ import {
   Eye,
   EyeOff,
   Loader2,
+  Sparkles,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { performFastLogout } from '@/lib/logout';
@@ -23,8 +24,10 @@ import type { AvatarStyle, ThemeMode } from '@/types/workspace';
 
 export default function ProfilePanel({
   onBack,
+  onRequestLoadTemplate,
 }: {
   onBack: () => void;
+  onRequestLoadTemplate?: () => void;
 }) {
   const { snapshot, updateProfile, exportBackupJson, showToast } = useWorkspace();
   const profile = snapshot.profile;
@@ -430,6 +433,17 @@ export default function ProfilePanel({
                 <Download className="w-3.5 h-3.5" />
                 <span>Exportar Backup (JSON)</span>
               </button>
+
+              {onRequestLoadTemplate && (
+                <button
+                  type="button"
+                  onClick={onRequestLoadTemplate}
+                  className="w-full py-2.5 px-4 rounded-xl bg-y2k-lilacSoft/70 hover:bg-y2k-lilacSoft border border-y2k-border text-y2k-ink font-display font-semibold text-xs inline-flex items-center justify-center gap-2 transition"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Carregar Template de Exemplo</span>
+                </button>
+              )}
 
               <button
                 type="button"

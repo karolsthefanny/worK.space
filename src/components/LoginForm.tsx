@@ -69,7 +69,7 @@ export default function LoginForm({
   }
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#FFF5F9] via-[#F6F2FF] to-[#EEFCFF] overflow-hidden">
+    <div className="relative min-h-[100dvh] flex items-center justify-center p-4 safe-top safe-bottom bg-gradient-to-br from-[#FFF5F9] via-[#F6F2FF] to-[#EEFCFF] overflow-x-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(#CBB2FE_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none" />
       <div className="absolute top-16 left-1/4 w-72 h-72 bg-y2k-pink/25 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-16 right-1/4 w-72 h-72 bg-y2k-cyan/25 rounded-full blur-3xl pointer-events-none" />
