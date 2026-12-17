@@ -92,7 +92,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#FFF5F9] via-[#F6F2FF] to-[#EEFCFF] overflow-hidden">
+    <div className="relative min-h-[100dvh] flex items-center justify-center p-4 safe-top safe-bottom bg-gradient-to-br from-[#FFF5F9] via-[#F6F2FF] to-[#EEFCFF] overflow-x-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(#CBB2FE_1px,transparent_1px)] [background-size:24px_24px] opacity-30 pointer-events-none" />
 
       <div className="relative w-full max-w-md glass-card rounded-3xl p-7 sm:p-8 shadow-retro space-y-5">

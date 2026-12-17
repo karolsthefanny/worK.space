@@ -190,13 +190,20 @@ export function deriveTaskView(task: Task, today: string): TaskView {
     return { task, date, done, overdue: !done && !!date && date < today, archived, recurring: false };
   }
 
+  const completedDay = task.completed_at ? toISODate(new Date(task.completed_at)) : null;
+  const weekEnd = addDays(weekStart, 6);
+  const weekOccs = occurrencesInRange(task, weekStart, weekEnd);
+  const doneThisWeek =
+    (weekOccs.length > 0 && weekOccs.every((d) => task.completed_occurrences.includes(d))) ||
+    (task.status === 'completed' && Boolean(completedDay && completedDay >= weekStart));
+
   const prev = previousOccurrence(task, today);
-  if (prev && !task.completed_occurrences.includes(prev)) {
+  if (prev && !task.completed_occurrences.includes(prev) && !doneThisWeek) {
     return {
       task,
       date: prev,
-      done: task.status === 'completed',
-      overdue: task.status !== 'completed',
+      done: false,
+      overdue: true,
       archived: false,
       recurring: true,
     };
@@ -204,7 +211,7 @@ export function deriveTaskView(task: Task, today: string): TaskView {
   return {
     task,
     date: firstPendingOccurrence(task, today),
-    done: task.status === 'completed',
+    done: doneThisWeek,
     overdue: false,
     archived: false,
     recurring: true,
@@ -212,6 +219,9 @@ export function deriveTaskView(task: Task, today: string): TaskView {
 }
 
 export function kanbanStatus(view: TaskView): TaskStatus {
+  if (view.recurring) {
+    return view.done ? 'completed' : view.task.status === 'in-progress' ? 'in-progress' : 'pending';
+  }
   return view.task.status;
 }
 

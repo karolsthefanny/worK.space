@@ -29,6 +29,7 @@ import {
 } from '@/lib/dates';
 import { DOMAIN_META, DOMAINS, isOccurrenceDone, occurrencesInRange } from '@/lib/tasks';
 import { useWorkspace } from './WorkspaceProvider';
+import ViewportModal from './ViewportModal';
 import type { Domain } from '@/types/workspace';
 
 type ReportScope = 'weekly' | 'monthly';
@@ -552,14 +553,11 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
       : `${totalFocused}m`;
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-y2k-ink/45 backdrop-blur-xs flex items-center justify-center p-4"
-      onClick={onClose}
+    <ViewportModal
+      onClose={onClose}
+      maxWidthClass="max-w-2xl"
+      cardClassName="p-4 sm:p-6 flex flex-col"
     >
-      <div
-        className="glass-card bg-white rounded-3xl w-full max-w-2xl p-5 sm:p-6 shadow-soft-lilac flex flex-col max-h-[94vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
         {/* Top Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-y2k-border">
           <div>
@@ -997,7 +995,6 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
             </span>
           </button>
         </div>
-      </div>
-    </div>
+    </ViewportModal>
   );
 }
